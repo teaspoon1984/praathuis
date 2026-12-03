@@ -41,18 +41,11 @@ footer). It is also off automatically for visitors whose device asks for reduced
 
 ## Designs
 
-Nine designs, all with the same content. "Single page" designs put everything on one long page;
-"separate pages" designs use a short home page with a page per topic.
+Three designs, all with the same content:
 
-| Link | Variant | Structure |
+| Link | Design | Structure |
 | --- | --- | --- |
-| `/?ontwerp=roze` | Roze huis – the original | one page |
-| `/?ontwerp=portret` | Portret – the drawn house at the top, Barbara's photo further down | one page |
-| `/?ontwerp=bogen` | Bogen – arch shape on cards and sections | one page |
-| `/?ontwerp=getekend` | Getekend – a house that draws itself | separate pages |
-| `/?ontwerp=deur` | Deur – a door opens on arrival | separate pages |
-| `/?ontwerp=stil` | Stil – minimal: white, hairlines, very little motion | one page |
-| `/?ontwerp=papier` | Papier – minimal: ecru paper, big type, black-and-white photos | separate pages |
+| `/?ontwerp=portret` | Roze huis – soft pink, a drawn house at the top | one page |
 | `/?ontwerp=mos` | Mos – sage green, Fraunces headings, a swaying branch | one page |
 | `/?ontwerp=horizon` | Horizon – sky and sand, Cormorant headings, a rising sun | separate pages |
 

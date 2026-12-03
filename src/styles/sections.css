@@ -78,25 +78,24 @@
 }
 .line {
   animation: rise 1.1s var(--ease) both;
-  animation-delay: calc(var(--intro, 0s) + 0.2s + var(--i) * 0.35s);
+  animation-delay: calc(0.2s + var(--i) * 0.35s);
 }
 .hero-eyebrow {
   animation: track-in 1.4s var(--ease) both;
-  animation-delay: var(--intro, 0s);
 }
 .hero .lead {
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.2rem;
   color: var(--accent);
-  animation: rise 1.1s calc(var(--intro, 0s) + 1.3s) var(--ease) both;
+  animation: rise 1.1s 1.3s var(--ease) both;
 }
 .actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
   margin-top: 1.5rem;
-  animation: rise 1.1s calc(var(--intro, 0s) + 1.55s) var(--ease) both;
+  animation: rise 1.1s 1.55s var(--ease) both;
 }
 @keyframes rise {
   from {
@@ -118,46 +117,6 @@
   to {
     opacity: 1;
     letter-spacing: 0.18em;
-  }
-}
-
-/* Hero photo: unveils, then floats very gently */
-.hero-img-float {
-  animation:
-    unveil 1.6s 0.4s var(--ease) both,
-    float 10s 2s ease-in-out infinite;
-}
-.hero-img img {
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: var(--hero-img-radius);
-}
-@keyframes unveil {
-  from {
-    clip-path: inset(100% 0 0 0);
-    opacity: 0.3;
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-    opacity: 1;
-  }
-}
-@keyframes float {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-10px) rotate(0.4deg);
-  }
-}
-@media (max-width: 859px) {
-  .hero-img img {
-    aspect-ratio: 16 / 10;
-  }
-  :root[data-design='roze'] .hero-img img {
-    border-radius: var(--radius);
   }
 }
 
@@ -723,8 +682,8 @@ address {
 
 /* Parts that only some variants use */
 .hero-drawing,
-.door-stage,
-.page-head-drawing {
+.hero-branch,
+.horizon-art {
   display: none;
 }
 
@@ -1213,388 +1172,16 @@ html.show-cta .sticky-cta {
 }
 
 /* =====================================================================
-   Variant: Portret — the drawn house in the hero (as in Getekend);
-   Barbara's photo stays in the "Gesprekspartner" section
+   Variant: Portret (Roze huis) — the drawn house in the hero;
+   Barbara's photo is in the "Gesprekspartner" section
    ===================================================================== */
-
-/* =====================================================================
-   Variant: Bogen — the arch as a recurring shape
-   ===================================================================== */
-:root[data-design='bogen'] {
-  --arch: 999px 999px var(--radius) var(--radius);
-}
-:root[data-design='bogen'] :is(.card, .price-card, .teaser, .contact-card, .contact-form) {
-  border-radius: 160px 160px var(--radius) var(--radius);
-  padding-top: 3.25rem;
-}
-:root[data-design='bogen'] :is(.card, .price-card, .teaser, .contact-card) {
-  text-align: center;
-}
-:root[data-design='bogen'] .card .tags {
-  justify-content: center;
-}
-:root[data-design='bogen'] .teaser .icon {
-  margin-inline: auto;
-}
-:root[data-design='bogen'] .split-img img {
-  border-radius: var(--arch);
-}
-:root[data-design='bogen'] .orb {
-  border-radius: 999px 999px 40% 40%;
-}
-:root[data-design='bogen'] .aanbod {
-  border-radius: 50% 50% 0 0 / 90px 90px 0 0;
-  margin-top: 2rem;
-}
-:root[data-design='bogen'] .aanbod-img {
-  border-radius: 0 0 50% 50% / 0 0 90px 90px;
-}
-:root[data-design='bogen'] .quote {
-  border-radius: 50% 50% 0 0 / 110px 110px 0 0;
-}
-:root[data-design='bogen'] .step-num {
-  border-radius: 999px 999px 8px 8px;
-}
-:root[data-design='bogen'] .good-to-know {
-  border-radius: 120px 120px var(--radius) var(--radius);
-  text-align: center;
-  padding-top: 2.5rem;
-}
-
-/* =====================================================================
-   Variant: Getekend — a drawn house instead of a photo
-   ===================================================================== */
-:root:is([data-design='getekend'], [data-design='portret']) .hero-photo {
-  display: none;
-}
-:root:is([data-design='getekend'], [data-design='portret']) .hero-drawing,
-:root[data-design='getekend'] .page-head-drawing {
+:root[data-design='portret'] .hero-drawing {
   display: block;
-}
-:root:is([data-design='getekend'], [data-design='portret']) .hero-drawing {
   max-width: 440px;
   margin-inline: auto;
 }
-:root[data-design='getekend'] .page-head-drawing {
-  max-width: 260px;
-  justify-self: center;
-}
-:root:is([data-design='getekend'], [data-design='portret']) .hero-img {
+:root[data-design='portret'] .hero-img {
   min-width: 0;
-}
-/* Icons draw themselves once they scroll into view */
-:root[data-design='getekend'].js .teaser .icon path {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  transition: stroke-dashoffset 1.2s var(--ease);
-  transition-delay: calc(var(--delay, 0s) + 0.3s + var(--n) * 0.25s);
-}
-:root[data-design='getekend'].js .teaser.is-visible .icon path {
-  stroke-dashoffset: 0;
-}
-:root[data-design='getekend'] .step-num {
-  background: transparent;
-  border: 2px solid var(--accent);
-}
-@media (max-width: 859px) {
-  :root[data-design='getekend'] .page-head-drawing {
-    display: none;
-  }
-}
-
-/* =====================================================================
-   Variant: Deur — the door swings open to let you in
-   ===================================================================== */
-:root[data-design='deur'] {
-  --intro: 1.4s;
-}
-:root[data-design='deur'] .hero-grid {
-  grid-template-columns: 1fr;
-  text-align: center;
-  justify-items: center;
-}
-:root[data-design='deur'] .hero h1 {
-  margin-inline: auto;
-}
-:root[data-design='deur'] .hero .actions {
-  justify-content: center;
-}
-:root[data-design='deur'] .hero-img {
-  display: none;
-}
-:root[data-design='deur'] .hero-grid {
-  padding-block: clamp(4rem, 10vw, 7rem) clamp(3rem, 7vw, 4.5rem);
-}
-:root[data-design='deur'] .door-stage {
-  display: flex;
-  position: absolute;
-  inset: 0;
-  z-index: 5;
-  perspective: 1600px;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  animation: door-stage 3.4s var(--ease) both;
-}
-.leaf {
-  flex: 1;
-  height: 100%;
-  overflow: hidden;
-  background: var(--door) center / cover no-repeat var(--blush);
-  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
-}
-.leaf > span {
-  display: block;
-  height: 100%;
-}
-.leaf-l {
-  transform-origin: left center;
-  background-position: left center;
-  animation: leaf-l 2.6s 0.5s cubic-bezier(0.6, 0, 0.3, 1) both;
-}
-.leaf-r {
-  transform-origin: right center;
-  background-position: right center;
-  animation: leaf-r 2.6s 0.5s cubic-bezier(0.6, 0, 0.3, 1) both;
-}
-/* A warm light falling through the gap */
-.leaf-l > span {
-  background: linear-gradient(90deg, transparent 85%, rgba(255, 240, 230, 0.6));
-}
-.leaf-r > span {
-  background: linear-gradient(270deg, transparent 85%, rgba(255, 240, 230, 0.6));
-}
-@keyframes leaf-l {
-  from {
-    transform: rotateY(0);
-  }
-  to {
-    transform: rotateY(-82deg);
-  }
-}
-@keyframes leaf-r {
-  from {
-    transform: rotateY(0);
-  }
-  to {
-    transform: rotateY(82deg);
-  }
-}
-@keyframes door-stage {
-  0%,
-  75% {
-    opacity: 1;
-    visibility: visible;
-  }
-  100% {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-/* Without animation there is no intro to wait for */
-html.no-motion[data-design='deur'] {
-  --intro: 0s;
-}
-html.no-motion .door-stage {
-  display: none !important;
-}
-@media (prefers-reduced-motion: reduce) {
-  html:not(.motion-ok) .door-stage {
-    display: none !important;
-  }
-}
-
-/* Illustrations used by only some designs */
-.hero-branch,
-.horizon-art {
-  display: none;
-}
-
-/* =====================================================================
-   Variant: Stil — minimal, white, hairlines, very little movement
-   ===================================================================== */
-:root[data-design='stil'] {
-  --bg: #ffffff;
-  --surface: #ffffff;
-  --blush: #f2ebe8;
-  --blush-soft: #faf7f6;
-  --terracotta: #d4b8af;
-  --accent: #8a5a4c;
-  --accent-hover: #6f4639;
-  --text: #2e2a28;
-  --muted: #6f6865;
-  --border: #ebe5e2;
-  --footer-bg: #ffffff;
-  --band-bg: #faf7f6;
-  --hero-bg: #ffffff;
-  --radius: 4px;
-  --heading-weight: 400;
-}
-:root[data-design='stil'] :is(.blobs, .waves, .halo) {
-  display: none;
-}
-:root[data-design='stil'] .hero-photo {
-  display: none;
-}
-:root[data-design='stil'] .hero-drawing {
-  display: block;
-  max-width: 380px;
-  margin-inline: auto;
-}
-:root[data-design='stil'] .hd-lines path {
-  stroke-width: 1.6;
-}
-:root[data-design='stil'] .hd-fill {
-  fill: none;
-}
-:root[data-design='stil'] .hero {
-  border-bottom: 1px solid var(--border);
-}
-:root[data-design='stil'] .band {
-  border-bottom: 1px solid var(--border);
-}
-:root[data-design='stil'] .hero h1 {
-  font-weight: 400;
-}
-/* Cards become open blocks with a hairline on top */
-:root[data-design='stil'] :is(.card, .price-card, .teaser, .contact-card, .good-to-know) {
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--text);
-  border-radius: 0;
-  padding-inline: 0;
-  box-shadow: none;
-}
-:root[data-design='stil'] .price-card::before {
-  display: none;
-}
-:root[data-design='stil'] .aanbod {
-  background: var(--bg);
-}
-:root[data-design='stil'] .tags li {
-  background: transparent;
-  border: 1px solid var(--border);
-}
-:root[data-design='stil'] .werkwijze li {
-  background: transparent;
-  border-left-width: 1px;
-}
-:root[data-design='stil'] .split-img img,
-:root[data-design='stil'] .aanbod-img img {
-  border-radius: 0;
-  animation: none;
-}
-:root[data-design='stil'] .step-num {
-  background: transparent;
-  border: 1px solid var(--accent);
-  font-weight: 400;
-}
-:root[data-design='stil'] .btn {
-  border-radius: 2px;
-}
-:root[data-design='stil'] .contact-form {
-  border-radius: 0;
-}
-:root[data-design='stil'] .quote::after {
-  background: rgba(255, 255, 255, 0.55);
-}
-
-/* =====================================================================
-   Variant: Papier — minimal, ecru paper, big type, black-and-white photos
-   ===================================================================== */
-:root[data-design='papier'] {
-  --bg: #f7f4ee;
-  --surface: #fbf9f5;
-  --blush: #ebe5da;
-  --blush-soft: #f1ede5;
-  --terracotta: #b9ab98;
-  --accent: #5a4636;
-  --accent-hover: #3f3125;
-  --text: #1f1d1b;
-  --muted: #5f5a54;
-  --border: #ddd6ca;
-  --logo-main: #1f1d1b;
-  --logo-tag: #5a4636;
-  --footer-bg: #f1ede5;
-  --footer-text: #4a443d;
-  --band-bg: #f1ede5;
-  --band-text: #1f1d1b;
-  --hero-bg: var(--bg);
-  --radius: 2px;
-  --btn-radius: 2px;
-  --heading-weight: 400;
-}
-:root[data-design='papier'] :is(.blobs, .waves, .halo, .hero-img) {
-  display: none;
-}
-:root[data-design='papier'] .hero-grid {
-  grid-template-columns: 1fr;
-  padding-block: clamp(4rem, 11vw, 8rem) clamp(3rem, 7vw, 5rem);
-}
-:root[data-design='papier'] .hero h1 {
-  font-weight: 400;
-  font-size: clamp(2rem, 4.8vw, 3.4rem);
-  line-height: 1.15;
-  max-width: 24ch;
-}
-:root[data-design='papier'] :is(.hero, .band, .page-head) {
-  border-bottom: 1px solid var(--border);
-}
-:root[data-design='papier'] .page-head-inner {
-  padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 3.5rem);
-}
-:root[data-design='papier'] .page-head h1 {
-  font-weight: 400;
-  font-size: clamp(2.4rem, 6vw, 4rem);
-}
-:root[data-design='papier'] .eyebrow::before {
-  content: '';
-  display: inline-block;
-  width: 2rem;
-  height: 1px;
-  background: currentColor;
-  vertical-align: middle;
-  margin-right: 0.75rem;
-}
-:root[data-design='papier'] img {
-  filter: grayscale(1) contrast(0.95) brightness(1.04);
-}
-:root[data-design='papier'] :is(.split-img img, .aanbod-img img) {
-  border-radius: 0;
-  animation: none;
-}
-:root[data-design='papier'] :is(.card, .price-card, .teaser, .contact-card, .contact-form, .good-to-know) {
-  border-radius: 0;
-  box-shadow: none;
-}
-:root[data-design='papier'] .price-card::before {
-  display: none;
-}
-:root[data-design='papier'] :is(.tags li, .choices label) {
-  border-radius: 2px;
-}
-:root[data-design='papier'] .step-num {
-  background: transparent;
-  border-radius: 0;
-  width: auto;
-  height: auto;
-  font-size: 2rem;
-  font-weight: 400;
-  color: var(--terracotta);
-}
-:root[data-design='papier'] .step:not(:last-child)::after {
-  display: none;
-}
-:root[data-design='papier'] .orb {
-  background: var(--blush);
-  box-shadow: none;
-}
-:root[data-design='papier'] .sticky-cta {
-  border-radius: 2px;
-}
-:root[data-design='papier'] .icon {
-  stroke: var(--text);
-  stroke-width: 2;
 }
 
 /* =====================================================================
@@ -1624,9 +1211,6 @@ html.no-motion .door-stage {
   --radius: 28px;
   --serif: 'Fraunces Variable', Georgia, serif;
   --heading-weight: 500;
-}
-:root[data-design='mos'] .hero-photo {
-  display: none;
 }
 :root[data-design='mos'] .hero-branch {
   display: block;

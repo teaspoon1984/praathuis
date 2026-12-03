@@ -1,6 +1,4 @@
 ---
-import { Image, getImage } from 'astro:assets';
-import deur from '../../assets/img/deur.jpg';
 import Blobs from '../Blobs.astro';
 import Waves from '../Waves.astro';
 import Branch from '../Branch.astro';
@@ -8,18 +6,10 @@ import HorizonArt from '../HorizonArt.astro';
 import HouseDrawing from '../HouseDrawing.astro';
 import { BOOKING_URL } from '../../data/content';
 
-// Background for the opening double doors in the "Deur" variant.
-const doorBg = await getImage({ src: deur, width: 1200, format: 'webp' });
 ---
 
 <section class="hero">
   <Blobs />
-
-  <!-- "Deur" variant: two doors that swing open on arrival -->
-  <div class="door-stage" aria-hidden="true" style={`--door: url(${doorBg.src})`}>
-    <span class="leaf leaf-l"><span></span></span>
-    <span class="leaf leaf-r"><span></span></span>
-  </div>
 
   <div class="container hero-grid">
     <div class="hero-text">
@@ -38,18 +28,6 @@ const doorBg = await getImage({ src: deur, width: 1200, format: 'webp' });
     </div>
 
     <div class="hero-img">
-      <div class="hero-photo" data-parallax="-0.05">
-        <div class="hero-img-float">
-          <Image
-            class="img-door"
-            src={deur}
-            alt="Een zachtroze voordeur met een smeedijzeren klink"
-            widths={[480, 800, 1200]}
-            sizes="(min-width: 860px) 460px, 100vw"
-            loading="eager"
-          />
-        </div>
-      </div>
       <div class="hero-drawing">
         <HouseDrawing />
       </div>
