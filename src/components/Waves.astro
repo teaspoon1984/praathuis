@@ -1,0 +1,14 @@
+---
+// Two layers of gently sliding waves. Colour comes from --wave-fill on the parent.
+const WAVE =
+  'M0,60 C240,105 480,15 720,60 C960,105 1200,15 1440,60 C1680,105 1920,15 2160,60 C2400,105 2640,15 2880,60 L2880,120 L0,120 Z';
+---
+
+<div class="waves" aria-hidden="true">
+  <svg class="wave wave-back" viewBox="0 0 2880 120" preserveAspectRatio="none">
+    <path d={WAVE}></path>
+  </svg>
+  <svg class="wave wave-front" viewBox="0 0 2880 120" preserveAspectRatio="none">
+    <path d={WAVE}></path>
+  </svg>
+</div>

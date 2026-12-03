@@ -1,0 +1,115 @@
+---
+import { FORM_ENDPOINT } from '../config';
+import { EMAIL } from '../data/content';
+---
+
+<form class="contact-form" data-endpoint={FORM_ENDPOINT} data-email={EMAIL}>
+  <h3>Stuur een bericht</h3>
+  <p class="form-intro">Velden met een * zijn nodig om je te kunnen antwoorden.</p>
+
+  <div class="field-row">
+    <div class="field">
+      <label for="cf-voornaam">Voornaam *</label>
+      <input id="cf-voornaam" name="voornaam" autocomplete="given-name" required />
+    </div>
+    <div class="field">
+      <label for="cf-naam">Naam *</label>
+      <input id="cf-naam" name="naam" autocomplete="family-name" required />
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field">
+      <label for="cf-email">E-mail *</label>
+      <input id="cf-email" name="email" type="email" autocomplete="email" required />
+    </div>
+    <div class="field">
+      <label for="cf-telefoon">Telefoon</label>
+      <input id="cf-telefoon" name="telefoon" type="tel" autocomplete="tel" />
+    </div>
+  </div>
+
+  <fieldset class="field">
+    <legend>Hoe antwoord ik je het liefst?</legend>
+    <div class="choices">
+      <label><input type="radio" name="voorkeur" value="E-mail" checked /> Per e-mail</label>
+      <label><input type="radio" name="voorkeur" value="Telefoon" /> Telefonisch</label>
+      <label><input type="radio" name="voorkeur" value="Sms / WhatsApp" /> Sms of WhatsApp</label>
+    </div>
+  </fieldset>
+
+  <div class="field">
+    <label for="cf-bericht">Bericht *</label>
+    <textarea
+      id="cf-bericht"
+      name="bericht"
+      rows="5"
+      required
+      placeholder="Een paar zinnen is genoeg. Je hoeft nog niet alles uit te leggen."></textarea>
+  </div>
+
+  <!-- Spam trap: hidden from people, bots tend to fill it in -->
+  <div class="hp" aria-hidden="true">
+    <label for="cf-website">Website</label>
+    <input id="cf-website" name="website" tabindex="-1" autocomplete="off" />
+  </div>
+
+  <p class="privacy">
+    Je gegevens worden alleen gebruikt om je te antwoorden en worden nooit gedeeld.
+  </p>
+  <button type="submit" class="btn">Verstuur bericht</button>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('.contact-form').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('.form-status')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const endpoint = form.dataset.endpoint || '';
+    const email = form.dataset.email || '';
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = new FormData(form);
+      if (data.get('website')) return; // spam trap
+      status.className = 'form-status';
+
+      if (!endpoint) {
+        // No form service configured yet: open the visitor's e-mail program instead.
+        const name = `${data.get('voornaam')} ${data.get('naam')}`.trim();
+        const body = [
+          String(data.get('bericht') || ''),
+          '',
+          '—',
+          `Naam: ${name}`,
+          `E-mail: ${data.get('email')}`,
+          `Telefoon: ${data.get('telefoon') || '-'}`,
+          `Liefst antwoord via: ${data.get('voorkeur')}`,
+        ].join('\n');
+        const subject = `Bericht via praathuis.be van ${name}`;
+        window.location.href = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        status.textContent = `Je e-mailprogramma opent nu met je bericht. Verstuur het daar, dan komt het bij Barbara terecht. Lukt dat niet? Mail dan rechtstreeks naar ${email}.`;
+        status.classList.add('is-ok');
+        return;
+      }
+
+      button.disabled = true;
+      status.textContent = 'Je bericht wordt verstuurd…';
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          body: data,
+          headers: { Accept: 'application/json' },
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        form.reset();
+        status.textContent = 'Bedankt voor je bericht! Ik neem zo snel mogelijk contact met je op.';
+        status.classList.add('is-ok');
+      } catch {
+        status.textContent = `Er ging iets mis bij het versturen. Mail gerust rechtstreeks naar ${email}.`;
+        status.classList.add('is-error');
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+</script>

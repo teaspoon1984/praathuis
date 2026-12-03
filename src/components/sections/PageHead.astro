@@ -1,0 +1,25 @@
+---
+import Blobs from '../Blobs.astro';
+import Waves from '../Waves.astro';
+import HouseDrawing from '../HouseDrawing.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+}
+const { eyebrow, title, intro } = Astro.props;
+---
+
+<section class="page-head">
+  <Blobs />
+  <div class="container page-head-inner">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h1>{title}</h1>
+      {intro && <p class="page-intro">{intro}</p>}
+    </div>
+    <HouseDrawing class="page-head-drawing" />
+  </div>
+  <Waves />
+</section>

@@ -1,12 +1,19 @@
 ---
 import Logo from './Logo.astro';
 
-const links = [
+const sectionLinks = [
   { href: '/#gesprekspartner', label: 'Gesprekspartner' },
   { href: '/#aanbod', label: 'Aanbod' },
   { href: '/#tarieven', label: 'Tarieven | Afspraak' },
   { href: '/#contact', label: 'Contact' },
 ];
+const pageLinks = [
+  { href: '/over-mij', label: 'Over mij' },
+  { href: '/aanbod', label: 'Aanbod' },
+  { href: '/tarieven', label: 'Tarieven | Afspraak' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="site-header">
@@ -14,8 +21,17 @@ const links = [
     <a href="/" class="home" aria-label="Praathuis — naar de startpagina">
       <Logo class="header-logo" />
     </a>
-    <nav aria-label="Hoofdmenu">
-      {links.map((l) => <a href={l.href}>{l.label}</a>)}
+    <nav aria-label="Hoofdmenu" class="s-only">
+      {sectionLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+    </nav>
+    <nav aria-label="Hoofdmenu" class="p-only">
+      {
+        pageLinks.map((l) => (
+          <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
+            {l.label}
+          </a>
+        ))
+      }
     </nav>
   </div>
 </header>
@@ -82,8 +98,12 @@ const links = [
   nav a:hover {
     color: var(--text);
   }
-  nav a:hover::after {
+  nav a:hover::after,
+  nav a[aria-current='page']::after {
     transform: scaleX(1);
+  }
+  nav a[aria-current='page'] {
+    color: var(--text);
   }
   @media (max-width: 640px) {
     .inner {

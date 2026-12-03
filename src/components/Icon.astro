@@ -1,0 +1,20 @@
+---
+// Simple line icons. Strokes use pathLength=1 so they can "draw" themselves.
+interface Props {
+  name: 'persoon' | 'praten' | 'agenda' | 'brief';
+}
+const { name } = Astro.props;
+const paths: Record<Props['name'], string[]> = {
+  persoon: ['M32 30 A10 10 0 1 0 32 10 A10 10 0 1 0 32 30', 'M14 54 C14 42 22 35 32 35 C42 35 50 42 50 54'],
+  praten: [
+    'M10 14 H40 A6 6 0 0 1 46 20 V32 A6 6 0 0 1 40 38 H22 L14 45 V38 H10 A6 6 0 0 1 4 32 V20 A6 6 0 0 1 10 14 Z',
+    'M50 24 H54 A6 6 0 0 1 60 30 V42 A6 6 0 0 1 54 48 H52 V55 L44 48 H32 A6 6 0 0 1 26 44',
+  ],
+  agenda: ['M10 14 H54 V54 H10 Z', 'M10 26 H54', 'M22 8 V18', 'M42 8 V18', 'M20 36 H26 M30 36 H36 M40 36 H46 M20 44 H26 M30 44 H36'],
+  brief: ['M8 16 H56 V50 H8 Z', 'M8 18 L32 36 L56 18'],
+};
+---
+
+<svg class="icon" viewBox="0 0 64 64" aria-hidden="true">
+  {paths[name].map((d, i) => <path d={d} pathLength="1" style={`--n:${i}`}></path>)}
+</svg>

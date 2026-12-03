@@ -13,12 +13,19 @@ Website built with [Astro](https://astro.build), deployed on Vercel.
 
 ## Where things live
 
-- `src/pages/index.astro` – the whole one-page site (all text, prices and contact details live here)
-- `src/layouts/Layout.astro` – shared page shell, page title/description, scroll-reveal script
-- `src/components/` – header, footer and the Praathuis logo (inline SVG)
+- `src/data/content.ts` – all of Barbara's text, prices and contact details (one place for every page)
+- `src/pages/` – `index.astro` plus `over-mij`, `aanbod`, `tarieven` and `contact` (used by the multi-page designs)
+- `src/components/sections/` – the building blocks (hero, aanbod, tarieven, eerste gesprek, contact …)
+- `src/components/ContactForm.astro` – contact form; `StickyCta.astro` – floating "Maak een afspraak" button
+- `src/layouts/Layout.astro` – shared page shell, scroll-reveal and parallax script
 - `src/assets/img/` – photos (Astro optimises and resizes them automatically)
-- `src/styles/global.css` – house colours (blush, terracotta, antraciet), fonts (Noto Serif + Inter), animation styles
-- Video: put short clips in `public/`, host longer ones on YouTube/Vimeo and embed them
+- `src/styles/global.css` – house colours and fonts; `src/styles/sections.css` – section styles and the design variants
+
+## Contact form
+
+Set `FORM_ENDPOINT` in `src/config.ts` to a form-service URL (e.g. Formspree or Web3Forms) so messages
+arrive by e-mail directly. While it is empty, the form opens the visitor's own e-mail program with
+the message filled in.
 
 ## Animations
 
@@ -34,11 +41,17 @@ footer). It is also off automatically for visitors whose device asks for reduced
 
 ## Designs
 
-The site has five light designs (Roze huis, Salie, Lucht, Zand, Puur) that share the same content.
+Five variants of "Roze huis", all with the same content. The first three put everything on one long
+page; the last two use a short home page with separate pages per topic.
 
-- A bar at the top lets visitors switch between them. Each one also has its own link,
-  e.g. `/?ontwerp=salie`, `/?ontwerp=lucht`, `/?ontwerp=zand`, `/?ontwerp=puur`.
-- Colours and fonts per design: `src/styles/designs.css`. Layout differences: the
-  "Design variants" block at the bottom of `src/pages/index.astro`.
-- Once a design is chosen: set `DEFAULT_DESIGN` to it and `SHOW_DESIGN_PICKER` to `false`
-  in `src/config.ts`.
+| Link | Variant | Structure |
+| --- | --- | --- |
+| `/?ontwerp=roze` | Roze huis – the original | one page |
+| `/?ontwerp=portret` | Portret – Barbara's photo in the arch | one page |
+| `/?ontwerp=bogen` | Bogen – arch shape on cards and sections | one page |
+| `/?ontwerp=getekend` | Getekend – a house that draws itself | separate pages |
+| `/?ontwerp=deur` | Deur – a door opens on arrival | separate pages |
+
+- Variants are listed in `src/config.ts`; their styles are at the bottom of `src/styles/sections.css`.
+- Once a design is chosen: set `DEFAULT_DESIGN` to it and `SHOW_DESIGN_PICKER` to `false`.
+- The "Zo verloopt een eerste gesprek" copy is a placeholder (`stappen` in `content.ts`).

@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import bloemen from '../../assets/img/bloemen.jpg';
+import { praten, coaching } from '../../data/content';
+
+interface Props {
+  id?: string;
+  showHeading?: boolean;
+}
+const { id = 'aanbod', showHeading = true } = Astro.props;
+---
+
+<section id={id} class="aanbod">
+  <div class="container section">
+    {
+      showHeading && (
+        <>
+          <p class="eyebrow" data-reveal>Aanbod</p>
+          <h2 data-reveal>Waarvoor kun je bij mij terecht</h2>
+        </>
+      )
+    }
+    <div class="aanbod-grid">
+      <article class="card" data-reveal="zoom">
+        <h3>Om te praten</h3>
+        <ul class="tags">{praten.map((p, i) => <li style={`--i:${i}`}>{p}</li>)}</ul>
+      </article>
+      <article class="card" data-reveal="zoom" style="--delay:0.15s">
+        <h3>ADHD- en autismecoaching</h3>
+        <p class="card-intro">Voor hulp en ondersteuning bij:</p>
+        <ul class="tags">{coaching.map((c, i) => <li style={`--i:${i}`}>{c}</li>)}</ul>
+      </article>
+    </div>
+  </div>
+  <div class="aanbod-img">
+    <Image
+      src={bloemen}
+      alt="Roze cosmea-bloemen tegen een lichte lucht"
+      widths={[800, 1200, 1600]}
+      sizes="100vw"
+    />
+  </div>
+</section>

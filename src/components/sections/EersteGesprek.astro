@@ -1,0 +1,36 @@
+---
+import { stappen, goedOmTeWeten } from '../../data/content';
+
+interface Props {
+  id?: string;
+}
+const { id } = Astro.props;
+---
+
+<section id={id} class="container section eerste">
+  <p class="eyebrow" data-reveal>Stap voor stap</p>
+  <h2 data-reveal>Zo verloopt een eerste gesprek</h2>
+  <p data-reveal>
+    Iets nieuws beginnen kan spannend zijn. Daarom hier precies wat je kunt verwachten — zonder
+    verrassingen.
+  </p>
+  <ol class="steps">
+    {
+      stappen.map((s, i) => (
+        <li class="step" data-reveal style={`--delay:${i * 0.15}s`}>
+          <span class="step-num" aria-hidden="true">
+            {i + 1}
+          </span>
+          <div>
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="good-to-know" data-reveal="zoom">
+    <h3>Goed om te weten</h3>
+    <ul>{goedOmTeWeten.map((g) => <li>{g}</li>)}</ul>
+  </div>
+</section>

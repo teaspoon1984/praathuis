@@ -1,0 +1,45 @@
+---
+// Line drawing of the Praathuis house (after the logo) with a speech bubble.
+// Each stroke draws itself in turn (see .house-drawing in sections.css).
+interface Props {
+  class?: string;
+}
+const { class: className = '' } = Astro.props;
+---
+
+<svg
+  class={`house-drawing ${className}`}
+  viewBox="0 0 400 360"
+  role="img"
+  aria-label="Een getekend huisje met een tekstballon"
+>
+  <path class="hd-fill" d="M80 330 V172 L170 86 L260 172 V330 Z"></path>
+  <g class="hd-lines">
+    <path style="--n:0" pathLength="1" d="M20 330 H380"></path>
+    <path style="--n:1" pathLength="1" d="M80 330 V172"></path>
+    <path style="--n:1" pathLength="1" d="M260 330 V172"></path>
+    <path style="--n:2" pathLength="1" d="M58 190 L170 82 L282 190"></path>
+    <path style="--n:3" pathLength="1" d="M218 128 V92 H242 V150"></path>
+    <path style="--n:4" pathLength="1" d="M146 330 V262 Q170 236 194 262 V330"></path>
+    <path style="--n:5" pathLength="1" d="M100 244 V214 Q115 196 130 214 V244 Z"></path>
+    <path style="--n:5" pathLength="1" d="M210 244 V214 Q225 196 240 214 V244 Z"></path>
+    <path style="--n:6" pathLength="1" d="M44 330 C44 306 46 292 52 276"></path>
+    <path
+      style="--n:6"
+      pathLength="1"
+      d="M46 304 C32 300 27 288 29 282 C39 285 46 293 46 304 Z M50 288 C60 280 70 280 74 283 C70 292 60 294 50 288 Z"
+    ></path>
+    <path
+      style="--n:7"
+      pathLength="1"
+      d="M300 52 H364 A14 14 0 0 1 378 66 V100 A14 14 0 0 1 364 114 H322 L306 130 V114 H300 A14 14 0 0 1 286 100 V66 A14 14 0 0 1 300 52 Z"
+    ></path>
+  </g>
+  <circle class="hd-knob" cx="184" cy="298" r="3.5"></circle>
+  <g class="hd-dots">
+    <circle cx="314" cy="83" r="5"></circle>
+    <circle cx="332" cy="83" r="5"></circle>
+    <circle cx="350" cy="83" r="5"></circle>
+  </g>
+  <path class="hd-smoke" d="M231 82 C223 68 241 60 233 46 C227 36 242 28 238 16"></path>
+</svg>

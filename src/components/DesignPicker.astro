@@ -31,6 +31,7 @@ import { DESIGNS } from '../config';
     select.addEventListener('change', () => {
       const id = select.value;
       root.dataset.design = id;
+      root.dataset.structure = (designs.find((x) => x.id === id) || designs[0]).structure;
       try {
         localStorage.setItem('praathuis-ontwerp', id);
       } catch (e) {}

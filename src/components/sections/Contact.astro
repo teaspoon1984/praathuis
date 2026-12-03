@@ -1,0 +1,62 @@
+---
+import ContactForm from '../ContactForm.astro';
+import { BOOKING_URL, EMAIL, MAPS_URL, PHONE, PHONE_LINK } from '../../data/content';
+
+interface Props {
+  id?: string;
+  showHeading?: boolean;
+}
+const { id = 'contact', showHeading = true } = Astro.props;
+---
+
+<section id={id} class="container section contact">
+  {
+    showHeading && (
+      <>
+        <p class="eyebrow" data-reveal>Contact</p>
+        <h2 data-reveal>Neem contact op</h2>
+      </>
+    )
+  }
+  <p data-reveal>
+    Stuur gerust een berichtje, of bel. Een paar zinnen is genoeg — je hoeft nog niet alles uit te
+    leggen.
+  </p>
+  <div class="contact-layout">
+    <div class="contact-form-wrap" data-reveal="left">
+      <ContactForm />
+    </div>
+    <div class="contact-side">
+      <div class="contact-card" data-reveal="right">
+        <h3>Bereikbaar via</h3>
+        <ul>
+          <li>
+            <span class="label">E-mail</span>
+            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+          </li>
+          <li>
+            <span class="label">Telefoon</span>
+            <a href={PHONE_LINK}>{PHONE}</a>
+          </li>
+          <li>
+            <span class="label">Afspraak</span>
+            <a href={BOOKING_URL} target="_blank" rel="noopener">Online een afspraak maken</a>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-card" data-reveal="right" style="--delay:0.12s">
+        <h3>Praktijk</h3>
+        <address>
+          Praathuis<br />
+          Leliestraat 7/1<br />
+          8310 Assebroek
+        </address>
+        <p><a href={MAPS_URL} target="_blank" rel="noopener">Bekijk op Google Maps</a></p>
+        <p class="small">
+          KBC BE80 7370 7184 1677<br />
+          BTW BE1000.330.811
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

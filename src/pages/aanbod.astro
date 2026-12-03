@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/sections/PageHead.astro';
+import Aanbod from '../components/sections/Aanbod.astro';
+import EersteGesprek from '../components/sections/EersteGesprek.astro';
+import CtaBand from '../components/sections/CtaBand.astro';
+---
+
+<Layout
+  title="Aanbod · Praathuis"
+  description="Gesprekken over wat je bezighoudt, en ADHD- en autismecoaching bij Praathuis in Assebroek."
+>
+  <PageHead
+    eyebrow="Aanbod"
+    title="Waarvoor kun je bij mij terecht"
+    intro="Om te praten over wat je bezighoudt, of voor ADHD- en autismecoaching."
+  />
+  <Aanbod showHeading={false} />
+  <EersteGesprek />
+  <CtaBand />
+</Layout>

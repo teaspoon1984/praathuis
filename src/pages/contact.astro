@@ -1,0 +1,19 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/sections/PageHead.astro';
+import Contact from '../components/sections/Contact.astro';
+import Quote from '../components/sections/Quote.astro';
+---
+
+<Layout
+  title="Contact · Praathuis"
+  description="Neem contact op met Praathuis: vraag@praathuis.be, 0456 67 48 29, Leliestraat 7/1, 8310 Assebroek."
+>
+  <PageHead
+    eyebrow="Contact"
+    title="Neem contact op"
+    intro="Mail, bel of stuur hieronder een bericht. Wat voor jou het makkelijkst voelt."
+  />
+  <Contact showHeading={false} />
+  <Quote />
+</Layout>

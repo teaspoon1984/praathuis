@@ -1,0 +1,66 @@
+---
+import { Image, getImage } from 'astro:assets';
+import deur from '../../assets/img/deur.jpg';
+import barbara from '../../assets/img/barbara.jpg';
+import Blobs from '../Blobs.astro';
+import Waves from '../Waves.astro';
+import HouseDrawing from '../HouseDrawing.astro';
+import { BOOKING_URL } from '../../data/content';
+
+// Background for the opening double doors in the "Deur" variant.
+const doorBg = await getImage({ src: deur, width: 1200, format: 'webp' });
+---
+
+<section class="hero">
+  <Blobs />
+
+  <!-- "Deur" variant: two doors that swing open on arrival -->
+  <div class="door-stage" aria-hidden="true" style={`--door: url(${doorBg.src})`}>
+    <span class="leaf leaf-l"><span></span></span>
+    <span class="leaf leaf-r"><span></span></span>
+  </div>
+
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <p class="eyebrow hero-eyebrow">Omdat praten helpt</p>
+      <h1>
+        <span class="line" style="--i:0">Soms zit je hoofd vol.</span>
+        <span class="line" style="--i:1">Soms weet je het even niet meer.</span>
+        <span class="line" style="--i:2">Soms heb je gewoon iemand nodig die luistert.</span>
+      </h1>
+      <p class="lead">Je hoeft niet te wachten tot het écht niet meer gaat.</p>
+      <div class="actions">
+        <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">Maak een afspraak</a>
+        <a href="/#contact" class="btn btn-secondary s-only">Neem contact op</a>
+        <a href="/contact" class="btn btn-secondary p-only">Neem contact op</a>
+      </div>
+    </div>
+
+    <div class="hero-img">
+      <div class="hero-photo" data-parallax="-0.05">
+        <div class="hero-img-float">
+          <Image
+            class="img-door"
+            src={deur}
+            alt="Een zachtroze voordeur met een smeedijzeren klink"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 860px) 460px, 100vw"
+            loading="eager"
+          />
+          <Image
+            class="img-portrait"
+            src={barbara}
+            alt="Barbara Somers, gesprekspartner bij Praathuis"
+            widths={[480, 800]}
+            sizes="(min-width: 860px) 460px, 100vw"
+          />
+        </div>
+      </div>
+      <div class="hero-drawing">
+        <HouseDrawing />
+      </div>
+    </div>
+  </div>
+
+  <Waves />
+</section>

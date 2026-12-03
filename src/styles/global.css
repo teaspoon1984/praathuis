@@ -3,7 +3,7 @@
 @import '@fontsource/noto-serif/400-italic.css';
 @import '@fontsource/noto-serif/600.css';
 
-/* Default design: "Roze huis". Other designs override these tokens in designs.css.
+/* Default design: "Roze huis". Variants are in sections.css.
    The site is always light: positive and serene, regardless of device dark mode. */
 :root {
   --bg: #fffaf8;

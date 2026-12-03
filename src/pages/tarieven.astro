@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHead from '../components/sections/PageHead.astro';
+import Tarieven from '../components/sections/Tarieven.astro';
+import EersteGesprek from '../components/sections/EersteGesprek.astro';
+import Quote from '../components/sections/Quote.astro';
+---
+
+<Layout
+  title="Tarieven en afspraak · Praathuis"
+  description="Opstartgesprek € 40, individueel gesprek € 50, huisbezoek € 60 per uur. Plan zelf online een afspraak bij Praathuis."
+>
+  <PageHead
+    eyebrow="Tarieven | Afspraak"
+    title="Een afspraak maken"
+    intro="Kies het soort gesprek dat bij je past en plan zelf online een moment in."
+  />
+  <Tarieven showHeading={false} />
+  <Quote />
+  <EersteGesprek />
+</Layout>
