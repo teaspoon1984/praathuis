@@ -33,6 +33,30 @@ export const DESIGNS = [
     structure: 'pages',
     note: 'De deur gaat open om je binnen te laten · aparte pagina’s',
   },
+  {
+    id: 'stil',
+    name: 'Stil',
+    structure: 'single',
+    note: 'Minimaal: wit, dunne lijnen, bijna geen beweging · één pagina',
+  },
+  {
+    id: 'papier',
+    name: 'Papier',
+    structure: 'pages',
+    note: 'Minimaal: grote letters op ecru papier, foto’s in zwart-wit · aparte pagina’s',
+  },
+  {
+    id: 'mos',
+    name: 'Mos',
+    structure: 'single',
+    note: 'Salie en mos, een takje dat zacht meewiegt · één pagina',
+  },
+  {
+    id: 'horizon',
+    name: 'Horizon',
+    structure: 'pages',
+    note: 'Hemel en zand, een zon die langzaam opkomt · aparte pagina’s',
+  },
 ] as const;
 
 export type DesignId = (typeof DESIGNS)[number]['id'];

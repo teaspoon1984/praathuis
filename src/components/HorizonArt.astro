@@ -1,0 +1,28 @@
+---
+// A sun rising slowly over a calm horizon (design "Horizon").
+---
+
+<div class="horizon-art" aria-hidden="true">
+  <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice">
+    <defs>
+      <radialGradient id="sun-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#f6dcc0"></stop>
+        <stop offset="60%" stop-color="#f3d2b3"></stop>
+        <stop offset="100%" stop-color="#f3d2b3" stop-opacity="0"></stop>
+      </radialGradient>
+      <clipPath id="above-horizon"><rect x="0" y="0" width="1200" height="170"></rect></clipPath>
+    </defs>
+    <g clip-path="url(#above-horizon)">
+      <g class="sun">
+        <circle class="sun-halo" cx="600" cy="170" r="150" fill="url(#sun-glow)"></circle>
+        <circle cx="600" cy="170" r="74" fill="#f2c9a2"></circle>
+      </g>
+    </g>
+    <line class="horizon-line" x1="0" y1="170" x2="1200" y2="170"></line>
+    <g class="ripples">
+      <path d="M470 190 H560 M640 190 H730"></path>
+      <path d="M520 206 H580 M620 206 H680"></path>
+      <path d="M560 221 H640"></path>
+    </g>
+  </svg>
+</div>

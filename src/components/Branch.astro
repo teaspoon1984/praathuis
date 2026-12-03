@@ -1,0 +1,30 @@
+---
+// A drawn branch with leaves that sways gently (design "Mos").
+const leaves = [
+  { x: 150, y: 330, r: -40 },
+  { x: 152, y: 290, r: 215 },
+  { x: 148, y: 250, r: -48 },
+  { x: 152, y: 212, r: 222 },
+  { x: 150, y: 176, r: -55 },
+  { x: 154, y: 142, r: 228 },
+  { x: 156, y: 112, r: -62 },
+  { x: 160, y: 86, r: 235 },
+];
+const LEAF = 'M0 0 C 18 -22 58 -24 82 0 C 58 24 18 22 0 0 Z';
+---
+
+<svg class="branch" viewBox="0 0 300 420" aria-hidden="true">
+  <g class="branch-sway">
+    <path class="branch-stem" d="M150 410 C 146 330 156 250 148 180 C 144 130 156 90 168 60"></path>
+    {
+      leaves.map((l, i) => (
+        <g transform={`translate(${l.x} ${l.y}) rotate(${l.r})`}>
+          <g class="leaf-sway" style={`--i:${i}`}>
+            <path class="branch-leaf" d={LEAF} />
+            <path class="branch-vein" d="M6 0 H70" />
+          </g>
+        </g>
+      ))
+    }
+  </g>
+</svg>

@@ -1403,3 +1403,437 @@ html.no-motion .door-stage {
     display: none !important;
   }
 }
+
+/* Illustrations used by only some designs */
+.hero-branch,
+.horizon-art {
+  display: none;
+}
+
+/* =====================================================================
+   Variant: Stil — minimal, white, hairlines, very little movement
+   ===================================================================== */
+:root[data-design='stil'] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --blush: #f2ebe8;
+  --blush-soft: #faf7f6;
+  --terracotta: #d4b8af;
+  --accent: #8a5a4c;
+  --accent-hover: #6f4639;
+  --text: #2e2a28;
+  --muted: #6f6865;
+  --border: #ebe5e2;
+  --footer-bg: #ffffff;
+  --band-bg: #faf7f6;
+  --hero-bg: #ffffff;
+  --radius: 4px;
+  --heading-weight: 400;
+}
+:root[data-design='stil'] :is(.blobs, .waves, .halo) {
+  display: none;
+}
+:root[data-design='stil'] .hero-photo {
+  display: none;
+}
+:root[data-design='stil'] .hero-drawing {
+  display: block;
+  max-width: 380px;
+  margin-inline: auto;
+}
+:root[data-design='stil'] .hd-lines path {
+  stroke-width: 1.6;
+}
+:root[data-design='stil'] .hd-fill {
+  fill: none;
+}
+:root[data-design='stil'] .hero {
+  border-bottom: 1px solid var(--border);
+}
+:root[data-design='stil'] .band {
+  border-bottom: 1px solid var(--border);
+}
+:root[data-design='stil'] .hero h1 {
+  font-weight: 400;
+}
+/* Cards become open blocks with a hairline on top */
+:root[data-design='stil'] :is(.card, .price-card, .teaser, .contact-card, .good-to-know) {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--text);
+  border-radius: 0;
+  padding-inline: 0;
+  box-shadow: none;
+}
+:root[data-design='stil'] .price-card::before {
+  display: none;
+}
+:root[data-design='stil'] .aanbod {
+  background: var(--bg);
+}
+:root[data-design='stil'] .tags li {
+  background: transparent;
+  border: 1px solid var(--border);
+}
+:root[data-design='stil'] .werkwijze li {
+  background: transparent;
+  border-left-width: 1px;
+}
+:root[data-design='stil'] .split-img img,
+:root[data-design='stil'] .aanbod-img img {
+  border-radius: 0;
+  animation: none;
+}
+:root[data-design='stil'] .step-num {
+  background: transparent;
+  border: 1px solid var(--accent);
+  font-weight: 400;
+}
+:root[data-design='stil'] .btn {
+  border-radius: 2px;
+}
+:root[data-design='stil'] .contact-form {
+  border-radius: 0;
+}
+:root[data-design='stil'] .quote::after {
+  background: rgba(255, 255, 255, 0.55);
+}
+
+/* =====================================================================
+   Variant: Papier — minimal, ecru paper, big type, black-and-white photos
+   ===================================================================== */
+:root[data-design='papier'] {
+  --bg: #f7f4ee;
+  --surface: #fbf9f5;
+  --blush: #ebe5da;
+  --blush-soft: #f1ede5;
+  --terracotta: #b9ab98;
+  --accent: #5a4636;
+  --accent-hover: #3f3125;
+  --text: #1f1d1b;
+  --muted: #5f5a54;
+  --border: #ddd6ca;
+  --logo-main: #1f1d1b;
+  --logo-tag: #5a4636;
+  --footer-bg: #f1ede5;
+  --footer-text: #4a443d;
+  --band-bg: #f1ede5;
+  --band-text: #1f1d1b;
+  --hero-bg: var(--bg);
+  --radius: 2px;
+  --btn-radius: 2px;
+  --heading-weight: 400;
+}
+:root[data-design='papier'] :is(.blobs, .waves, .halo, .hero-img) {
+  display: none;
+}
+:root[data-design='papier'] .hero-grid {
+  grid-template-columns: 1fr;
+  padding-block: clamp(4rem, 11vw, 8rem) clamp(3rem, 7vw, 5rem);
+}
+:root[data-design='papier'] .hero h1 {
+  font-weight: 400;
+  font-size: clamp(2rem, 4.8vw, 3.4rem);
+  line-height: 1.15;
+  max-width: 24ch;
+}
+:root[data-design='papier'] :is(.hero, .band, .page-head) {
+  border-bottom: 1px solid var(--border);
+}
+:root[data-design='papier'] .page-head-inner {
+  padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 5vw, 3.5rem);
+}
+:root[data-design='papier'] .page-head h1 {
+  font-weight: 400;
+  font-size: clamp(2.4rem, 6vw, 4rem);
+}
+:root[data-design='papier'] .eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  vertical-align: middle;
+  margin-right: 0.75rem;
+}
+:root[data-design='papier'] img {
+  filter: grayscale(1) contrast(0.95) brightness(1.04);
+}
+:root[data-design='papier'] :is(.split-img img, .aanbod-img img) {
+  border-radius: 0;
+  animation: none;
+}
+:root[data-design='papier'] :is(.card, .price-card, .teaser, .contact-card, .contact-form, .good-to-know) {
+  border-radius: 0;
+  box-shadow: none;
+}
+:root[data-design='papier'] .price-card::before {
+  display: none;
+}
+:root[data-design='papier'] :is(.tags li, .choices label) {
+  border-radius: 2px;
+}
+:root[data-design='papier'] .step-num {
+  background: transparent;
+  border-radius: 0;
+  width: auto;
+  height: auto;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--terracotta);
+}
+:root[data-design='papier'] .step:not(:last-child)::after {
+  display: none;
+}
+:root[data-design='papier'] .orb {
+  background: var(--blush);
+  box-shadow: none;
+}
+:root[data-design='papier'] .sticky-cta {
+  border-radius: 2px;
+}
+:root[data-design='papier'] .icon {
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+/* =====================================================================
+   Variant: Mos — sage and moss, a branch swaying in the breeze
+   ===================================================================== */
+:root[data-design='mos'] {
+  --bg: #f7f8f2;
+  --surface: #ffffff;
+  --blush: #dfe7d4;
+  --blush-soft: #eef2e6;
+  --terracotta: #a7b897;
+  --accent: #50694a;
+  --accent-hover: #3d5238;
+  --text: #2d382b;
+  --muted: #5c6858;
+  --border: #e1e8d6;
+  --logo-main: #2d382b;
+  --logo-tag: #50694a;
+  --footer-bg: #e9eee0;
+  --footer-text: #3f4b3b;
+  --band-bg: #e9eee0;
+  --band-text: #3a4d35;
+  --blob-1: #dbe6cc;
+  --blob-2: #efe8d3;
+  --blob-3: #e2ecdf;
+  --hero-bg: linear-gradient(180deg, #eef2e6 0%, #f7f8f2 100%);
+  --radius: 28px;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --heading-weight: 500;
+}
+:root[data-design='mos'] .hero-photo {
+  display: none;
+}
+:root[data-design='mos'] .hero-branch {
+  display: block;
+  max-width: 340px;
+  margin-inline: auto;
+}
+:root[data-design='mos'] .split-img img {
+  border-radius: 46% 54% 40% 60% / 38% 42% 58% 62%;
+}
+:root[data-design='mos'] .halo {
+  background: var(--blush);
+}
+:root[data-design='mos'] .card {
+  border-radius: 28px 28px 28px 6px;
+}
+.branch {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.branch-sway {
+  transform-origin: 150px 410px;
+  animation: branch-sway 9s ease-in-out infinite alternate;
+}
+.branch-stem {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 520;
+  animation: branch-grow 1.6s 0.2s var(--ease) both;
+}
+@keyframes branch-grow {
+  from {
+    stroke-dashoffset: 520;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.leaf-sway {
+  transform-origin: 0 0;
+  animation:
+    leaf-in 1s calc(0.9s + var(--i) * 0.18s) var(--ease) both,
+    leaf-sway 6s calc(2.5s + var(--i) * 0.4s) ease-in-out infinite alternate;
+}
+.branch-leaf {
+  fill: var(--blush);
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linejoin: round;
+}
+.branch-vein {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+@keyframes branch-sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
+@keyframes leaf-in {
+  from {
+    transform: scale(0);
+  }
+}
+@keyframes leaf-sway {
+  from {
+    rotate: -3deg;
+  }
+  to {
+    rotate: 4deg;
+  }
+}
+
+/* =====================================================================
+   Variant: Horizon — sky and sand, a sun rising slowly
+   ===================================================================== */
+:root[data-design='horizon'] {
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --blush: #e2ebee;
+  --blush-soft: #f0f5f6;
+  --terracotta: #e6c7a8;
+  --accent: #4c6b78;
+  --accent-hover: #3b5661;
+  --text: #2a3236;
+  --muted: #5a666b;
+  --border: #e3e9eb;
+  --logo-main: #2a3236;
+  --logo-tag: #4c6b78;
+  --footer-bg: #eef3f4;
+  --footer-text: #3c4a50;
+  --band-bg: #f6efe6;
+  --band-text: #4a4038;
+  --hero-bg: linear-gradient(180deg, #e6eff2 0%, #f3eee6 78%, #f6efe6 100%);
+  --radius: 14px;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --heading-weight: 500;
+}
+:root[data-design='horizon'] h1,
+:root[data-design='horizon'] h2 {
+  letter-spacing: 0.005em;
+}
+:root[data-design='horizon'] h2 {
+  font-size: clamp(2rem, 4.2vw, 2.8rem);
+}
+:root[data-design='horizon'] .hero h1 {
+  font-size: clamp(2.4rem, 5.4vw, 3.8rem);
+  line-height: 1.1;
+}
+:root[data-design='horizon'] :is(.blobs, .hero-img) {
+  display: none;
+}
+:root[data-design='horizon'] .hero {
+  background: var(--hero-bg);
+}
+:root[data-design='horizon'] .hero-grid {
+  grid-template-columns: 1fr;
+  text-align: center;
+  justify-items: center;
+  padding-bottom: clamp(9rem, 20vw, 15rem);
+}
+:root[data-design='horizon'] .hero h1,
+:root[data-design='horizon'] .hero .lead {
+  margin-inline: auto;
+}
+:root[data-design='horizon'] .hero .actions {
+  justify-content: center;
+}
+:root[data-design='horizon'] .waves {
+  --wave-fill: var(--band-bg);
+}
+:root[data-design='horizon'] .page-head .blobs {
+  display: none;
+}
+:root[data-design='horizon'] .page-head {
+  background: linear-gradient(180deg, #e6eff2 0%, #f3eee6 100%);
+}
+:root[data-design='horizon'] .horizon-art {
+  display: block;
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 30px;
+  height: clamp(130px, 20vw, 230px);
+  pointer-events: none;
+}
+.horizon-art svg {
+  width: 100%;
+  height: 100%;
+}
+.sun {
+  animation: sun-rise 5s 0.3s var(--ease) both;
+}
+.sun-halo {
+  transform-origin: 600px 170px;
+  animation: sun-glow 8s 5s ease-in-out infinite alternate;
+}
+.horizon-line {
+  stroke: var(--terracotta);
+  stroke-width: 1.5;
+}
+.ripples path {
+  fill: none;
+  stroke: #e2b994;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: 0.55;
+  animation: ripple 7s ease-in-out infinite alternate;
+}
+.ripples path:nth-child(2) {
+  animation-delay: -2.5s;
+}
+.ripples path:nth-child(3) {
+  animation-delay: -5s;
+}
+@keyframes sun-rise {
+  from {
+    transform: translateY(90px);
+  }
+}
+@keyframes sun-glow {
+  to {
+    transform: scale(1.08);
+    opacity: 0.8;
+  }
+}
+@keyframes ripple {
+  from {
+    transform: translateX(-14px);
+  }
+  to {
+    transform: translateX(14px);
+  }
+}
+
+/* Landscape photos toned to each palette */
+:root[data-design='mos'] :is(.aanbod-img, .quote-bg) img {
+  filter: hue-rotate(75deg) saturate(0.55) brightness(1.03);
+}
+:root[data-design='horizon'] :is(.aanbod-img, .quote-bg) img {
+  filter: hue-rotate(175deg) saturate(0.45) brightness(1.05);
+}

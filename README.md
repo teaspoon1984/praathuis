@@ -41,8 +41,8 @@ footer). It is also off automatically for visitors whose device asks for reduced
 
 ## Designs
 
-Five variants of "Roze huis", all with the same content. The first three put everything on one long
-page; the last two use a short home page with separate pages per topic.
+Nine designs, all with the same content. "Single page" designs put everything on one long page;
+"separate pages" designs use a short home page with a page per topic.
 
 | Link | Variant | Structure |
 | --- | --- | --- |
@@ -51,6 +51,10 @@ page; the last two use a short home page with separate pages per topic.
 | `/?ontwerp=bogen` | Bogen – arch shape on cards and sections | one page |
 | `/?ontwerp=getekend` | Getekend – a house that draws itself | separate pages |
 | `/?ontwerp=deur` | Deur – a door opens on arrival | separate pages |
+| `/?ontwerp=stil` | Stil – minimal: white, hairlines, very little motion | one page |
+| `/?ontwerp=papier` | Papier – minimal: ecru paper, big type, black-and-white photos | separate pages |
+| `/?ontwerp=mos` | Mos – sage green, Fraunces headings, a swaying branch | one page |
+| `/?ontwerp=horizon` | Horizon – sky and sand, Cormorant headings, a rising sun | separate pages |
 
 - Variants are listed in `src/config.ts`; their styles are at the bottom of `src/styles/sections.css`.
 - Once a design is chosen: set `DEFAULT_DESIGN` to it and `SHOW_DESIGN_PICKER` to `false`.

@@ -3,6 +3,8 @@ import { Image, getImage } from 'astro:assets';
 import deur from '../../assets/img/deur.jpg';
 import Blobs from '../Blobs.astro';
 import Waves from '../Waves.astro';
+import Branch from '../Branch.astro';
+import HorizonArt from '../HorizonArt.astro';
 import HouseDrawing from '../HouseDrawing.astro';
 import { BOOKING_URL } from '../../data/content';
 
@@ -51,8 +53,12 @@ const doorBg = await getImage({ src: deur, width: 1200, format: 'webp' });
       <div class="hero-drawing">
         <HouseDrawing />
       </div>
+      <div class="hero-branch">
+        <Branch />
+      </div>
     </div>
   </div>
 
+  <HorizonArt />
   <Waves />
 </section>
