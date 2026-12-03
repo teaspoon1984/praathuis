@@ -3,8 +3,12 @@ const year = new Date().getFullYear();
 ---
 
 <footer>
-  <div class="container">
-    <p>© {year} Praathuis</p>
+  <div class="container inner">
+    <p>© {year} Praathuis · Independent counselling for neurodivergent people</p>
+    <p class="small">
+      Praathuis is not a crisis service. If you are in immediate danger, call your local
+      emergency number.
+    </p>
   </div>
 </footer>
 
@@ -17,6 +21,9 @@ const year = new Date().getFullYear();
     font-size: 0.9rem;
   }
   p {
-    margin: 0;
+    margin: 0 0 0.5rem;
+  }
+  .small {
+    font-size: 0.85rem;
   }
 </style>

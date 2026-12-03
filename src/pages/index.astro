@@ -1,52 +1,67 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-const features = [
+// ✏️ All [bracketed] text is placeholder — replace with real details.
+
+const helpWith = [
   {
-    title: 'Placeholder one',
-    text: 'Replace this with something about Praathuis. These cards slide in as you scroll.',
+    title: 'ADHD',
+    text: 'Focus, planning, overwhelm, emotional intensity, and finding routines that actually fit you.',
   },
   {
-    title: 'Placeholder two',
-    text: 'Each card arrives a moment after the previous one, using a small staggered delay.',
+    title: 'Autism',
+    text: 'Sensory load, social energy, burnout, masking, and understanding your own needs.',
   },
   {
-    title: 'Placeholder three',
-    text: 'All animations switch off automatically for visitors who prefer reduced motion.',
+    title: 'Other neurodivergence',
+    text: 'Dyslexia, dyspraxia, giftedness, or not yet knowing — a label is not required to start.',
+  },
+  {
+    title: 'Life around it',
+    text: 'Work and study, relationships, a late diagnosis, or supporting a neurodivergent loved one.',
+  },
+];
+
+const steps = [
+  {
+    title: 'Send a message',
+    text: 'Email or use the contact details below. A few sentences is enough — no need to explain everything.',
+  },
+  {
+    title: 'Free introductory call',
+    text: 'A [20]-minute call, by phone or video, to see if we are a good fit. You can also do this by email if you prefer.',
+  },
+  {
+    title: 'Sessions',
+    text: 'We agree together on how often, how long, and whether we meet in person, online, or while walking.',
   },
 ];
 ---
 
-<Layout title="Praathuis">
-  <!-- Hero with looping background video -->
+<Layout>
+  <!-- Hero: calm, static, no autoplaying media -->
   <section class="hero">
-    <video
-      class="hero-video"
-      src="/video/hero.mp4"
-      poster="/video/hero-poster.jpg"
-      autoplay
-      muted
-      loop
-      playsinline
-      aria-hidden="true"></video>
-    <div class="hero-overlay"></div>
-    <div class="container hero-content">
-      <h1 class="hero-title">
-        <span>Welcome to</span>
-        <span class="accent">Praathuis</span>
-      </h1>
-      <p class="hero-sub">A short tagline goes here.</p>
-      <a href="#more" class="btn">Discover more</a>
+    <div class="container hero-inner">
+      <p class="eyebrow">Independent counselling · [City / online]</p>
+      <h1>A calm place to talk, at your own pace.</h1>
+      <p class="lead">
+        Neurodiversity-affirming counselling for adults with ADHD, autism and other ways of
+        thinking differently. No need to mask here.
+      </p>
+      <div class="actions">
+        <a href="#contact" class="btn">Get in touch</a>
+        <a href="#how" class="btn btn-secondary">How it works</a>
+      </div>
     </div>
   </section>
 
-  <!-- Feature cards that animate in on scroll -->
-  <section id="more" class="container section">
-    <h2 data-reveal>What we're about</h2>
+  <!-- Who I help -->
+  <section class="container section">
+    <h2 data-reveal>Who I work with</h2>
     <div class="cards">
       {
-        features.map((f, i) => (
-          <article class="card" data-reveal style={`--delay:${i * 0.15}s`}>
+        helpWith.map((f, i) => (
+          <article class="card" data-reveal style={`--delay:${i * 0.08}s`}>
             <h3>{f.title}</h3>
             <p>{f.text}</p>
           </article>
@@ -55,136 +70,138 @@ const features = [
     </div>
   </section>
 
-  <!-- Video with controls -->
+  <!-- Intro video: never autoplays, visitor chooses to press play -->
   <section class="container section video-section">
     <div data-reveal>
-      <h2>Watch</h2>
-      <p class="muted">
-        A regular video player. Swap <code>/video/hero.mp4</code> for your own clip, or
-        paste a YouTube / Vimeo embed here instead.
+      <h2>Meet me first</h2>
+      <p>
+        Starting with someone new can be a lot. In this short video I introduce myself and
+        explain what a session with me looks like, so you know what to expect.
+      </p>
+      <p class="note">
+        The video does not play on its own. [Subtitles are available.]
       </p>
     </div>
-    <div class="player" data-reveal style="--delay:0.15s">
-      <video src="/video/hero.mp4" poster="/video/hero-poster.jpg" controls preload="metadata"
-      ></video>
+    <div class="player" data-reveal style="--delay:0.1s">
+      <video
+        src="/video/hero.mp4"
+        poster="/video/hero-poster.jpg"
+        controls
+        preload="metadata"
+        aria-label="Introduction video"></video>
     </div>
   </section>
 
-  <!-- Animated marquee band -->
-  <section class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      {
-        Array.from({ length: 2 }).map(() => (
-          <span>Praathuis · Praathuis · Praathuis · Praathuis · Praathuis · Praathuis ·&nbsp;</span>
-        ))
-      }
+  <!-- How it works: predictability matters -->
+  <section id="how" class="section how">
+    <div class="container">
+      <h2 data-reveal>How it works</h2>
+      <p data-reveal>Clear steps, no surprises. You can stop or pause at any point.</p>
+      <ol class="steps">
+        {
+          steps.map((s, i) => (
+            <li data-reveal style={`--delay:${i * 0.08}s`}>
+              <span class="num" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Practical info -->
+  <section class="container section">
+    <h2 data-reveal>Practical information</h2>
+    <dl class="facts" data-reveal>
+      <div><dt>Where</dt><dd>[Address / area] or online via video</dd></div>
+      <div><dt>Session length</dt><dd>[50] minutes</dd></div>
+      <div><dt>Fee</dt><dd>[€ amount] per session</dd></div>
+      <div><dt>Languages</dt><dd>[Dutch, English]</dd></div>
+    </dl>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="container section">
+    <div class="contact" data-reveal>
+      <h2>Get in touch</h2>
+      <p>
+        Send a short message — whatever feels easiest. I reply within [2 working days].
+        Prefer writing over calling? That is completely fine.
+      </p>
+      <ul class="contact-list">
+        <li><strong>Email:</strong> <a href="mailto:[email@example.com]">[email@example.com]</a></li>
+        <li><strong>Phone:</strong> [phone number]</li>
+      </ul>
     </div>
   </section>
 </Layout>
 
 <style>
-  /* ---------- Hero ---------- */
   .hero {
-    position: relative;
-    min-height: min(88vh, 760px);
-    display: grid;
-    align-items: center;
-    overflow: hidden;
-    color: #fff;
+    background:
+      radial-gradient(ellipse at 85% 10%, var(--accent-soft), transparent 60%),
+      var(--surface-alt);
+    border-bottom: 1px solid var(--border);
   }
-  .hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+  .hero-inner {
+    padding-block: clamp(3.5rem, 10vw, 6.5rem);
   }
-  .hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.55));
+  .eyebrow {
+    color: var(--accent);
+    font-weight: 600;
+    margin: 0 0 0.75rem;
   }
-  .hero-content {
-    position: relative;
-    padding-block: 4rem;
+  h1 {
+    font-size: clamp(2rem, 5.5vw, 3.2rem);
+    max-width: 18ch;
+    animation: fade 0.8s ease both;
   }
-  .hero-title {
-    font-size: clamp(2.6rem, 8vw, 5.5rem);
+  .lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    animation: fade 0.8s 0.15s ease both;
+  }
+  .actions {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+    animation: fade 0.8s 0.3s ease both;
   }
-  .hero-title span {
-    opacity: 0;
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-  }
-  .hero-title span:nth-child(2) {
-    animation-delay: 0.2s;
-  }
-  .hero-title .accent {
-    color: #fdba74;
-  }
-  .hero-sub {
-    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-    max-width: 36ch;
-    opacity: 0;
-    animation: rise 0.9s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
-  }
-  .hero .btn {
-    opacity: 0;
-    animation:
-      rise 0.9s 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
-      pulse 2.4s 2s ease-in-out infinite;
-  }
-  @keyframes rise {
+  @keyframes fade {
     from {
       opacity: 0;
-      transform: translateY(28px);
     }
     to {
       opacity: 1;
-      transform: none;
-    }
-  }
-  @keyframes pulse {
-    0%,
-    100% {
-      box-shadow: 0 0 0 0 rgb(253 186 116 / 0.6);
-    }
-    50% {
-      box-shadow: 0 0 0 12px rgb(253 186 116 / 0);
     }
   }
 
-  /* ---------- Sections ---------- */
   .section {
-    padding-block: 5rem 1rem;
+    padding-top: 4.5rem;
   }
-  .section h2 {
-    font-size: clamp(1.8rem, 4vw, 2.6rem);
-  }
-  .muted {
-    color: var(--muted);
+  h2 {
+    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
   }
   .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 1.25rem;
-    margin-top: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-top: 1.25rem;
   }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 1.75rem;
-    transition:
-      opacity 0.8s ease,
-      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
-      box-shadow 0.3s ease;
+    padding: 1.5rem;
   }
-  .card.is-visible:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.3);
-    transition-delay: 0s;
+  .card h3 {
+    font-size: 1.1rem;
+    color: var(--accent);
   }
   .card p {
     color: var(--muted);
@@ -193,38 +210,94 @@ const features = [
 
   .video-section {
     display: grid;
-    gap: 2rem;
+    gap: 1.5rem 2.5rem;
     align-items: center;
   }
-  @media (min-width: 800px) {
+  @media (min-width: 820px) {
     .video-section {
-      grid-template-columns: 1fr 1.5fr;
+      grid-template-columns: 1fr 1.3fr;
     }
+  }
+  .note {
+    color: var(--muted);
+    font-size: 0.9rem;
   }
   .player video {
     width: 100%;
     border-radius: var(--radius);
-    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.4);
+    border: 1px solid var(--border);
   }
 
-  /* ---------- Marquee ---------- */
-  .marquee {
-    margin-top: 5rem;
-    overflow: hidden;
-    background: var(--accent);
-    color: #fff;
-    padding-block: 1rem;
-    font-family: Georgia, serif;
-    font-size: clamp(1.4rem, 3vw, 2rem);
-    white-space: nowrap;
+  .how {
+    margin-top: 4.5rem;
+    padding-bottom: 4.5rem;
+    background: var(--surface-alt);
   }
-  .marquee-track {
-    display: inline-flex;
-    animation: scroll 30s linear infinite;
+  .steps {
+    list-style: none;
+    padding: 0;
+    margin: 1.5rem 0 0;
+    display: grid;
+    gap: 1rem;
   }
-  @keyframes scroll {
-    to {
-      transform: translateX(-50%);
-    }
+  .steps li {
+    display: flex;
+    gap: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.5rem;
+  }
+  .num {
+    flex: none;
+    width: 2.2rem;
+    height: 2.2rem;
+    border-radius: 50%;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-weight: 700;
+    display: grid;
+    place-items: center;
+  }
+  .steps h3 {
+    font-size: 1.1rem;
+    margin-bottom: 0.25rem;
+  }
+  .steps p {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 1.25rem 0 0;
+  }
+  .facts div {
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+  }
+  dt {
+    font-weight: 600;
+  }
+  dd {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .contact {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+  }
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 1rem 0 0;
+  }
+  .contact-list li {
+    margin-bottom: 0.4rem;
   }
 </style>

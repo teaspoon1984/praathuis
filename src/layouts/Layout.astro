@@ -10,8 +10,8 @@ interface Props {
 }
 
 const {
-  title = 'Praathuis',
-  description = 'Praathuis — welcome.',
+  title = 'Praathuis — counselling for neurodivergent people',
+  description = 'Praathuis: independent, neurodiversity-affirming counselling for adults with ADHD, autism and other forms of neurodivergence.',
 } = Astro.props;
 ---
 
@@ -23,19 +23,22 @@ const {
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
-    <!-- Smooth animated transitions between pages -->
+    <script is:inline>
+      document.documentElement.classList.add('js');
+    </script>
+    <!-- Soft cross-fade between pages -->
     <ClientRouter />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <Header />
-    <main>
+    <main id="main">
       <slot />
     </main>
     <Footer />
 
     <script>
-      // Reveal [data-reveal] elements as they scroll into view.
-      // Runs on first load and after every page transition.
+      // Gently fade in [data-reveal] elements as they scroll into view.
       function setupReveal() {
         const els = document.querySelectorAll('[data-reveal]:not(.is-visible)');
         const io = new IntersectionObserver(
@@ -47,11 +50,14 @@ const {
               }
             }
           },
-          { threshold: 0.15 }
+          { threshold: 0.1 }
         );
         els.forEach((el) => io.observe(el));
       }
       document.addEventListener('astro:page-load', setupReveal);
+      document.addEventListener('astro:after-swap', () =>
+        document.documentElement.classList.add('js')
+      );
     </script>
   </body>
 </html>

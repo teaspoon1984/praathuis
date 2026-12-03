@@ -1,33 +1,55 @@
 ---
 import Layout from '../layouts/Layout.astro';
+
+// ✏️ All [bracketed] text is placeholder — replace with real details.
 ---
 
-<Layout title="About · Praathuis" description="About Praathuis.">
+<Layout
+  title="About me · Praathuis"
+  description="About the counsellor behind Praathuis and how I work with neurodivergent clients."
+>
   <section class="container about">
-    <h1 data-reveal>About Praathuis</h1>
-    <p class="lead" data-reveal style="--delay:0.1s">
-      This is a placeholder About page. Clicking between Home and About uses Astro's
-      built-in View Transitions, so the page fades smoothly instead of flashing white.
+    <h1 data-reveal>About me</h1>
+    <p class="lead" data-reveal style="--delay:0.08s">
+      Hi, I'm [Name]. I'm an independent counsellor working with neurodivergent adults.
     </p>
-    <p data-reveal style="--delay:0.2s">
-      Edit this text in <code>src/pages/about.astro</code>. Add a new page by creating a
-      file in <code>src/pages/</code>, and it appears at the matching URL.
+
+    <h2 data-reveal>Why Praathuis</h2>
+    <p data-reveal>
+      [A few sentences about why you started Praathuis, and what the name means to you.]
     </p>
+
+    <h2 data-reveal>How I work</h2>
+    <ul data-reveal>
+      <li>I see neurodivergence as a different way of working, not something to fix.</li>
+      <li>We go at your pace. Silence, stimming, fidgeting or pacing are all welcome.</li>
+      <li>I explain things clearly and send a short summary after sessions if that helps.</li>
+      <li>[Anything else specific to your approach.]</li>
+    </ul>
+
+    <h2 data-reveal>Training and registration</h2>
+    <p data-reveal>[Qualifications, professional body membership, registration number.]</p>
+
+    <p data-reveal><a href="/#contact" class="btn">Get in touch</a></p>
   </section>
 </Layout>
 
 <style>
   .about {
-    padding-block: 5rem 0;
-    max-width: 720px;
+    padding-block: 4rem 0;
+    max-width: 760px;
   }
   h1 {
-    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+  h2 {
+    font-size: 1.35rem;
+    margin-top: 2.25rem;
   }
   .lead {
-    font-size: 1.25rem;
+    font-size: 1.2rem;
   }
-  p {
-    color: var(--muted);
+  li {
+    margin-bottom: 0.5rem;
   }
 </style>
