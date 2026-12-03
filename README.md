@@ -13,11 +13,12 @@ Website built with [Astro](https://astro.build), deployed on Vercel.
 
 ## Where things live
 
-- `src/pages/` – each file is a page (`about.astro` → `/about`)
-- `src/layouts/Layout.astro` – shared page shell, page transitions, scroll-reveal script
-- `src/components/` – header and footer
-- `src/styles/global.css` – colours, fonts, shared animation styles
-- `public/video/` – video files (keep these small; host long videos on YouTube/Vimeo/Mux)
+- `src/pages/index.astro` – the whole one-page site (all text, prices and contact details live here)
+- `src/layouts/Layout.astro` – shared page shell, page title/description, scroll-reveal script
+- `src/components/` – header, footer and the Praathuis logo (inline SVG)
+- `src/assets/img/` – photos (Astro optimises and resizes them automatically)
+- `src/styles/global.css` – house colours (blush, terracotta, antraciet), fonts (Noto Serif + Inter), animation styles
+- Video: put short clips in `public/`, host longer ones on YouTube/Vimeo and embed them
 
 ## Animations
 

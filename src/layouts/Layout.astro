@@ -10,27 +10,29 @@ interface Props {
 }
 
 const {
-  title = 'Praathuis — counselling for neurodivergent people',
-  description = 'Praathuis: independent, neurodiversity-affirming counselling for adults with ADHD, autism and other forms of neurodivergence.',
+  title = 'Praathuis — omdat praten helpt | Barbara Somers, Assebroek',
+  description = 'Op zoek naar een plek waar je terecht kunt met je verhaal? Praathuis in Assebroek (Brugge): gesprekken en ADHD- en autismecoaching met Barbara Somers.',
 } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="nl">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="nl_BE" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
-    <!-- Soft cross-fade between pages -->
     <ClientRouter />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">Ga naar de inhoud</a>
     <Header />
     <main id="main">
       <slot />

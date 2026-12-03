@@ -1,23 +1,21 @@
 ---
+import Logo from './Logo.astro';
+
 const links = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About me' },
+  { href: '/#gesprekspartner', label: 'Gesprekspartner' },
+  { href: '/#aanbod', label: 'Aanbod' },
+  { href: '/#tarieven', label: 'Tarieven | Afspraak' },
   { href: '/#contact', label: 'Contact' },
 ];
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 
 <header class="site-header" transition:persist>
   <div class="container inner">
-    <a href="/" class="logo">Praathuis</a>
-    <nav aria-label="Main">
-      {
-        links.map((l) => (
-          <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
-            {l.label}
-          </a>
-        ))
-      }
+    <a href="/" class="home" aria-label="Praathuis — naar de startpagina">
+      <Logo class="header-logo" />
+    </a>
+    <nav aria-label="Hoofdmenu">
+      {links.map((l) => <a href={l.href}>{l.label}</a>)}
     </nav>
   </div>
 </header>
@@ -36,29 +34,41 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     align-items: center;
     justify-content: space-between;
     gap: 0.5rem 1.5rem;
-    min-height: 64px;
-    padding-block: 0.5rem;
+    min-height: 68px;
+    padding-block: 0.6rem;
   }
-  .logo {
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--text);
-    text-decoration: none;
+  .home {
+    display: block;
+  }
+  .home :global(.header-logo) {
+    width: 140px;
   }
   nav {
     display: flex;
-    gap: 1.25rem;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
   }
   nav a {
     color: var(--muted);
     text-decoration: none;
     font-weight: 500;
+    font-size: 0.95rem;
     border-bottom: 2px solid transparent;
     padding-bottom: 2px;
   }
-  nav a:hover,
-  nav a[aria-current='page'] {
+  nav a:hover {
     color: var(--text);
-    border-bottom-color: var(--accent);
+    border-bottom-color: var(--terracotta);
+  }
+  @media (max-width: 640px) {
+    .inner {
+      justify-content: center;
+    }
+    nav {
+      justify-content: center;
+    }
+    nav a {
+      font-size: 0.85rem;
+    }
   }
 </style>

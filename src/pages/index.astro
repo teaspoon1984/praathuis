@@ -1,176 +1,328 @@
 ---
+import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
+import deur from '../assets/img/deur.jpg';
+import barbara from '../assets/img/barbara.jpg';
+import bloemen from '../assets/img/bloemen.jpg';
+import wolken from '../assets/img/wolken.jpg';
 
-// ✏️ All [bracketed] text is placeholder — replace with real details.
+const BOOKING_URL = 'https://praathuis.youcanbook.me';
+const MAPS_URL =
+  'https://www.google.com/maps/search/?api=1&query=%22Praathuis%2C%20Leliestraat%207%2F1%2C%208310%20Assebroek%2C%20Belgium%22';
 
-const helpWith = [
+const werkwijze = [
+  { title: 'Veiligheid en vertrouwen', text: 'staan centraal. Jij bepaalt het tempo.' },
   {
-    title: 'ADHD',
-    text: 'Focus, planning, overwhelm, emotional intensity, and finding routines that actually fit you.',
+    title: 'Samenwerking',
+    text: 'is de basis: ik begeleid, maar jij blijft de expert van je eigen leven.',
   },
   {
-    title: 'Autism',
-    text: 'Sensory load, social energy, burnout, masking, and understanding your own needs.',
+    title: 'Praktisch en verdiepend',
+    text: 'we werken zowel aan inzicht als aan concrete stappen die je in het dagelijks leven kunt toepassen.',
   },
   {
-    title: 'Other neurodivergence',
-    text: 'Dyslexia, dyspraxia, giftedness, or not yet knowing — a label is not required to start.',
-  },
-  {
-    title: 'Life around it',
-    text: 'Work and study, relationships, a late diagnosis, or supporting a neurodivergent loved one.',
+    title: 'Holistische blik',
+    text: 'ik kijk naar de mens als geheel — gedachten, emoties, lichaam en omgeving.',
   },
 ];
 
-const steps = [
+const praten = [
+  'over wat je overkomen is',
+  'over verdriet of verlies',
+  'over je eenzaamheid',
+  'over je relatie',
+  'over geweld',
+  'over ingrijpende veranderingen',
+  'over ouder worden',
+  'over je werk',
+  'over verslaving',
+  'over een diagnose',
+  'over de school',
+  'over jezelf',
+  'over om het even wat',
+];
+
+const coaching = [
+  'psycho-educatie',
+  'het verbeteren van denk- en doeprocessen',
+  'plannen',
+  'structureren',
+  'overzicht houden',
+  'emotieregulatie',
+  'het begrijpen en aangaan van sociale contacten en relaties',
+  'slaapproblemen',
+  'piekeren',
+  'vrijetijdsbesteding',
+  'overprikkeling',
+  'blokkades',
+];
+
+const tarieven = [
   {
-    title: 'Send a message',
-    text: 'Email or use the contact details below. A few sentences is enough — no need to explain everything.',
+    title: 'Opstartgesprek',
+    price: '€ 40',
+    unit: 'per uur',
+    text: [
+      'Het opstartgesprek is het moment waarin je de gelegenheid wordt geboden om je voor te stellen en jouw verhaal te delen.',
+      'Het stelt mij in staat om een inzicht te krijgen in jouw behoeften en hoe ik je het beste kan ondersteunen.',
+    ],
   },
   {
-    title: 'Free introductory call',
-    text: 'A [20]-minute call, by phone or video, to see if we are a good fit. You can also do this by email if you prefer.',
+    title: 'Individueel gesprek',
+    price: '€ 50',
+    unit: 'per uur',
+    text: [
+      'In de individuele gesprekken gaan we op zoek naar wie je bent en waar je naartoe wilt.',
+      'Vanuit dit gegeven gaan we jouw zorgen aanpakken. Op een manier die aansluit bij je persoonlijkheid.',
+    ],
   },
   {
-    title: 'Sessions',
-    text: 'We agree together on how often, how long, and whether we meet in person, online, or while walking.',
+    title: 'Huisbezoek',
+    price: '€ 60',
+    unit: 'per uur + km-vergoeding',
+    text: [
+      'Voor veel mensen is de stap naar de praktijk groot. Een huisbezoek maakt die drempel een stuk lager.',
+      'In je eigen omgeving lukt het soms beter om te praten. Ik kom graag bij je langs.',
+    ],
   },
 ];
 ---
 
 <Layout>
-  <!-- Hero: calm, static, no autoplaying media -->
+  <!-- ========== HOME ========== -->
   <section class="hero">
-    <div class="container hero-inner">
-      <p class="eyebrow">Independent counselling · [City / online]</p>
-      <h1>A calm place to talk, at your own pace.</h1>
-      <p class="lead">
-        Neurodiversity-affirming counselling for adults with ADHD, autism and other ways of
-        thinking differently. No need to mask here.
-      </p>
-      <div class="actions">
-        <a href="#contact" class="btn">Get in touch</a>
-        <a href="#how" class="btn btn-secondary">How it works</a>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <p class="eyebrow">Omdat praten helpt</p>
+        <h1>
+          <span>Soms zit je hoofd vol.</span>
+          <span>Soms weet je het even niet meer.</span>
+          <span>Soms heb je gewoon iemand nodig die luistert.</span>
+        </h1>
+        <p class="lead">Je hoeft niet te wachten tot het écht niet meer gaat.</p>
+        <div class="actions">
+          <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">Maak een afspraak</a>
+          <a href="#contact" class="btn btn-secondary">Neem contact op</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <Image
+          src={deur}
+          alt="Een zachtroze voordeur met een smeedijzeren klink"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 860px) 440px, 100vw"
+          loading="eager"
+        />
       </div>
     </div>
   </section>
 
-  <!-- Who I help -->
-  <section class="container section">
-    <h2 data-reveal>Who I work with</h2>
-    <div class="cards">
+  <section class="band" aria-label="Waarom praten">
+    <ul class="container">
+      <li data-reveal>Praten lucht op</li>
+      <li data-reveal style="--delay:0.1s">Praten geeft ruimte</li>
+      <li data-reveal style="--delay:0.2s">Praten zet dingen in beweging</li>
+    </ul>
+  </section>
+
+  <!-- ========== GESPREKSPARTNER ========== -->
+  <section id="gesprekspartner" class="container section split">
+    <div class="split-img" data-reveal>
+      <Image
+        src={barbara}
+        alt="Portret van Barbara Somers"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 860px) 400px, 100vw"
+      />
+    </div>
+    <div>
+      <p class="eyebrow" data-reveal>Gesprekspartner</p>
+      <h2 data-reveal>Barbara Somers</h2>
+
+      <h3 data-reveal>Even voorstellen</h3>
+      <p data-reveal>
+        Met meer dan 25 jaar ervaring in het begeleiden van jongeren en volwassenen, met en
+        zonder autisme en/of ADHD, voel ik mij ondertussen goed vertrouwd met zowel het
+        neurodivergente als het neurotypische brein.
+      </p>
+      <p data-reveal>
+        Ik geloof dat echte verandering ontstaat wanneer iemand zich gezien, gehoord en veilig
+        voelt. In mijn praktijk creëer ik een rustige, open ruimte waar je zonder oordeel mag
+        onderzoeken wat er in je leeft.
+      </p>
+
+      <h3 data-reveal>Mijn manier van werken</h3>
+      <p data-reveal>
+        Mijn aanpak is zacht, respectvol en tegelijk doelgericht. We gaan samen op zoek naar
+        patronen, emoties en behoeften die misschien al lang onder de oppervlakte aanwezig zijn.
+      </p>
+      <ul class="werkwijze">
+        {
+          werkwijze.map((w, i) => (
+            <li data-reveal style={`--delay:${i * 0.06}s`}>
+              <strong>{w.title}</strong> {w.text}
+            </li>
+          ))
+        }
+      </ul>
+
+      <h3 data-reveal>Wat je mag verwachten</h3>
+      <p data-reveal>
+        In onze sessies onderzoeken we wat jou bezighoudt, waar je tegenaan loopt en wat je nodig
+        hebt om weer in balans te komen. Soms is dat helderheid, soms rust, soms moed om iets te
+        veranderen. Mijn rol daarin is om jouw proces te ondersteunen.
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== AANBOD ========== -->
+  <section id="aanbod" class="aanbod">
+    <div class="container section">
+      <p class="eyebrow" data-reveal>Aanbod</p>
+      <h2 data-reveal>Waarvoor kun je bij mij terecht</h2>
+      <div class="aanbod-grid">
+        <article class="card" data-reveal>
+          <h3>Om te praten</h3>
+          <ul class="tags">{praten.map((p) => <li>{p}</li>)}</ul>
+        </article>
+        <article class="card" data-reveal style="--delay:0.1s">
+          <h3>ADHD- en autismecoaching</h3>
+          <p class="card-intro">Voor hulp en ondersteuning bij:</p>
+          <ul class="tags">{coaching.map((c) => <li>{c}</li>)}</ul>
+        </article>
+      </div>
+    </div>
+    <div class="aanbod-img" data-reveal>
+      <Image
+        src={bloemen}
+        alt="Roze cosmea-bloemen tegen een lichte lucht"
+        widths={[800, 1200, 1600]}
+        sizes="100vw"
+      />
+    </div>
+  </section>
+
+  <!-- ========== TARIEVEN | AFSPRAAK ========== -->
+  <section id="tarieven" class="container section">
+    <p class="eyebrow" data-reveal>Tarieven | Afspraak</p>
+    <h2 data-reveal>Een afspraak maken</h2>
+    <p data-reveal>
+      Kies het soort gesprek dat bij je past en plan zelf online een moment in. Liever eerst iets
+      vragen? <a href="#contact">Neem gerust contact op</a>.
+    </p>
+    <div class="prices">
       {
-        helpWith.map((f, i) => (
-          <article class="card" data-reveal style={`--delay:${i * 0.08}s`}>
-            <h3>{f.title}</h3>
-            <p>{f.text}</p>
+        tarieven.map((t, i) => (
+          <article class="price-card" data-reveal style={`--delay:${i * 0.08}s`}>
+            <h3>{t.title}</h3>
+            <p class="price">
+              {t.price} <span>{t.unit}</span>
+            </p>
+            {t.text.map((p) => <p>{p}</p>)}
+            <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">
+              Maak een afspraak
+            </a>
           </article>
         ))
       }
     </div>
   </section>
 
-  <!-- Intro video: never autoplays, visitor chooses to press play -->
-  <section class="container section video-section">
-    <div data-reveal>
-      <h2>Meet me first</h2>
-      <p>
-        Starting with someone new can be a lot. In this short video I introduce myself and
-        explain what a session with me looks like, so you know what to expect.
-      </p>
-      <p class="note">
-        The video does not play on its own. [Subtitles are available.]
-      </p>
-    </div>
-    <div class="player" data-reveal style="--delay:0.1s">
-      <video
-        src="/video/hero.mp4"
-        poster="/video/hero-poster.jpg"
-        controls
-        preload="metadata"
-        aria-label="Introduction video"></video>
-    </div>
+  <!-- ========== INZICHT · OVERZICHT · UITZICHT ========== -->
+  <section class="quote" aria-label="Inzicht, overzicht, uitzicht">
+    <Image src={wolken} alt="" widths={[800, 1400, 2000]} sizes="100vw" class="quote-bg" />
+    <p class="container" data-reveal>
+      <span>Inzicht</span><span>Overzicht</span><span>Uitzicht</span>
+    </p>
   </section>
 
-  <!-- How it works: predictability matters -->
-  <section id="how" class="section how">
-    <div class="container">
-      <h2 data-reveal>How it works</h2>
-      <p data-reveal>Clear steps, no surprises. You can stop or pause at any point.</p>
-      <ol class="steps">
-        {
-          steps.map((s, i) => (
-            <li data-reveal style={`--delay:${i * 0.08}s`}>
-              <span class="num" aria-hidden="true">{i + 1}</span>
-              <div>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
-  <!-- Practical info -->
-  <section class="container section">
-    <h2 data-reveal>Practical information</h2>
-    <dl class="facts" data-reveal>
-      <div><dt>Where</dt><dd>[Address / area] or online via video</dd></div>
-      <div><dt>Session length</dt><dd>[50] minutes</dd></div>
-      <div><dt>Fee</dt><dd>[€ amount] per session</dd></div>
-      <div><dt>Languages</dt><dd>[Dutch, English]</dd></div>
-    </dl>
-  </section>
-
-  <!-- Contact -->
+  <!-- ========== CONTACT ========== -->
   <section id="contact" class="container section">
-    <div class="contact" data-reveal>
-      <h2>Get in touch</h2>
-      <p>
-        Send a short message — whatever feels easiest. I reply within [2 working days].
-        Prefer writing over calling? That is completely fine.
-      </p>
-      <ul class="contact-list">
-        <li><strong>Email:</strong> <a href="mailto:[email@example.com]">[email@example.com]</a></li>
-        <li><strong>Phone:</strong> [phone number]</li>
-      </ul>
+    <p class="eyebrow" data-reveal>Contact</p>
+    <h2 data-reveal>Neem contact op</h2>
+    <p data-reveal>
+      Stuur gerust een berichtje, of bel. Een paar zinnen is genoeg — je hoeft nog niet alles uit
+      te leggen.
+    </p>
+    <div class="contact-grid">
+      <div class="contact-card" data-reveal>
+        <h3>Bereikbaar via</h3>
+        <ul>
+          <li>
+            <span class="label">E-mail</span>
+            <a href="mailto:vraag@praathuis.be">vraag@praathuis.be</a>
+          </li>
+          <li>
+            <span class="label">Telefoon</span>
+            <a href="tel:+32456674829">0456 67 48 29</a>
+          </li>
+          <li>
+            <span class="label">Afspraak</span>
+            <a href={BOOKING_URL} target="_blank" rel="noopener">Online een afspraak maken</a>
+          </li>
+        </ul>
+      </div>
+      <div class="contact-card" data-reveal style="--delay:0.1s">
+        <h3>Praktijk</h3>
+        <address>
+          Praathuis<br />
+          Leliestraat 7/1<br />
+          8310 Assebroek
+        </address>
+        <p><a href={MAPS_URL} target="_blank" rel="noopener">Bekijk op Google Maps</a></p>
+        <p class="small">
+          KBC BE80 7370 7184 1677<br />
+          BTW BE1000.330.811
+        </p>
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
+  /* ---------- Hero ---------- */
   .hero {
-    background:
-      radial-gradient(ellipse at 85% 10%, var(--accent-soft), transparent 60%),
-      var(--surface-alt);
-    border-bottom: 1px solid var(--border);
+    background: linear-gradient(180deg, var(--blush-soft), var(--bg));
   }
-  .hero-inner {
-    padding-block: clamp(3.5rem, 10vw, 6.5rem);
+  .hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+    padding-block: clamp(3rem, 8vw, 5.5rem);
   }
-  .eyebrow {
-    color: var(--accent);
-    font-weight: 600;
-    margin: 0 0 0.75rem;
+  @media (min-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1.3fr 1fr;
+    }
   }
   h1 {
-    font-size: clamp(2rem, 5.5vw, 3.2rem);
-    max-width: 18ch;
-    animation: fade 0.8s ease both;
+    font-size: clamp(1.7rem, 4.2vw, 2.6rem);
+    display: flex;
+    flex-direction: column;
+    gap: 0.2em;
+  }
+  h1 span {
+    animation: fade 0.9s ease both;
+  }
+  h1 span:nth-child(2) {
+    animation-delay: 0.25s;
+  }
+  h1 span:nth-child(3) {
+    animation-delay: 0.5s;
   }
   .lead {
-    font-size: 1.15rem;
-    color: var(--muted);
-    animation: fade 0.8s 0.15s ease both;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--accent);
+    animation: fade 0.9s 0.8s ease both;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
-    margin-top: 1.75rem;
-    animation: fade 0.8s 0.3s ease both;
+    margin-top: 1.5rem;
+    animation: fade 0.9s 1s ease both;
   }
   @keyframes fade {
     from {
@@ -180,124 +332,255 @@ const steps = [
       opacity: 1;
     }
   }
+  .hero-img :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 200px 200px var(--radius) var(--radius);
+  }
+  @media (max-width: 859px) {
+    .hero-img :global(img) {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius);
+    }
+  }
 
+  /* ---------- Band ---------- */
+  .band {
+    background: var(--dark);
+    color: #f3e9e5;
+  }
+  .band ul {
+    list-style: none;
+    margin-block: 0;
+    padding-block: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    gap: 0.5rem 2rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+    text-align: center;
+  }
+
+  /* ---------- Sections ---------- */
   .section {
-    padding-top: 4.5rem;
+    padding-block: 4.5rem;
   }
   h2 {
-    font-size: clamp(1.6rem, 3.5vw, 2.1rem);
+    font-size: clamp(1.6rem, 3.5vw, 2.2rem);
   }
-  .cards {
+  h3 {
+    font-size: 1.2rem;
+    margin-top: 1.75rem;
+  }
+
+  .split {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 1rem;
-    margin-top: 1.25rem;
+    gap: 2.5rem;
+  }
+  @media (min-width: 860px) {
+    .split {
+      grid-template-columns: 0.8fr 1.2fr;
+      align-items: start;
+    }
+    .split-img {
+      position: sticky;
+      top: 100px;
+    }
+  }
+  .split-img :global(img) {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    object-position: top;
+    border-radius: var(--radius);
+  }
+  @media (max-width: 859px) {
+    .split-img {
+      max-width: 360px;
+    }
+  }
+  .werkwijze {
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+  .werkwijze li {
+    background: var(--blush-soft);
+    border-left: 3px solid var(--terracotta);
+    border-radius: 0 10px 10px 0;
+    padding: 0.7rem 1rem;
+  }
+
+  /* ---------- Aanbod ---------- */
+  .aanbod {
+    background: var(--blush-soft);
+  }
+  .aanbod .section {
+    padding-bottom: 3rem;
+  }
+  .aanbod-grid {
+    display: grid;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  @media (min-width: 860px) {
+    .aanbod-grid {
+      grid-template-columns: 1fr 1fr;
+    }
   }
   .card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: 1.5rem;
+    padding: 1.75rem;
   }
   .card h3 {
-    font-size: 1.1rem;
-    color: var(--accent);
+    margin-top: 0;
   }
-  .card p {
+  .card-intro {
     color: var(--muted);
-    margin: 0;
+    margin: 0 0 0.75rem;
   }
-
-  .video-section {
-    display: grid;
-    gap: 1.5rem 2.5rem;
-    align-items: center;
-  }
-  @media (min-width: 820px) {
-    .video-section {
-      grid-template-columns: 1fr 1.3fr;
-    }
-  }
-  .note {
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  .player video {
-    width: 100%;
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-  }
-
-  .how {
-    margin-top: 4.5rem;
-    padding-bottom: 4.5rem;
-    background: var(--surface-alt);
-  }
-  .steps {
+  .tags {
     list-style: none;
     padding: 0;
-    margin: 1.5rem 0 0;
-    display: grid;
-    gap: 1rem;
-  }
-  .steps li {
+    margin: 0;
     display: flex;
-    gap: 1rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .tags li {
+    background: var(--blush-soft);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3em 0.9em;
+    font-size: 0.92rem;
+  }
+  .aanbod-img :global(img) {
+    width: 100%;
+    height: clamp(180px, 28vw, 340px);
+    object-fit: cover;
+  }
+
+  /* ---------- Tarieven ---------- */
+  .prices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.75rem;
+  }
+  .price-card {
+    display: flex;
+    flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--border);
+    border-top: 4px solid var(--terracotta);
     border-radius: var(--radius);
-    padding: 1.25rem 1.5rem;
+    padding: 1.75rem;
   }
-  .num {
-    flex: none;
-    width: 2.2rem;
-    height: 2.2rem;
-    border-radius: 50%;
-    background: var(--accent-soft);
+  .price-card h3 {
+    margin-top: 0;
+  }
+  .price {
+    font-family: var(--serif);
+    font-size: 2rem;
     color: var(--accent);
-    font-weight: 700;
+    margin: 0 0 0.75rem;
+    line-height: 1.2;
+  }
+  .price span {
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .price-card p:not(.price) {
+    color: var(--muted);
+    margin: 0 0 0.75rem;
+  }
+  .price-card .btn {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
+  /* ---------- Quote ---------- */
+  .quote {
+    position: relative;
+    overflow: hidden;
     display: grid;
     place-items: center;
+    min-height: clamp(220px, 30vw, 340px);
+    color: #fff;
   }
-  .steps h3 {
-    font-size: 1.1rem;
-    margin-bottom: 0.25rem;
+  .quote :global(.quote-bg) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .steps p {
-    margin: 0;
-    color: var(--muted);
+  .quote::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgb(30 25 25 / 0.35);
+  }
+  .quote p {
+    position: relative;
+    z-index: 1;
+    margin-block: 0;
+    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 3rem;
+    font-family: var(--serif);
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-shadow: 0 2px 12px rgb(0 0 0 / 0.4);
   }
 
-  .facts {
+  /* ---------- Contact ---------- */
+  .contact-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 1rem;
-    margin: 1.25rem 0 0;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
   }
-  .facts div {
-    border-left: 3px solid var(--accent);
-    padding-left: 1rem;
-  }
-  dt {
-    font-weight: 600;
-  }
-  dd {
-    margin: 0;
-    color: var(--muted);
-  }
-
-  .contact {
+  .contact-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    padding: clamp(1.5rem, 4vw, 2.5rem);
+    padding: 1.75rem;
   }
-  .contact-list {
+  .contact-card h3 {
+    margin-top: 0;
+  }
+  .contact-card ul {
     list-style: none;
     padding: 0;
-    margin: 1rem 0 0;
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
   }
-  .contact-list li {
-    margin-bottom: 0.4rem;
+  .label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  address {
+    font-style: normal;
+    margin-bottom: 0.75rem;
+  }
+  .small {
+    font-size: 0.85rem;
+    color: var(--muted);
   }
 </style>
