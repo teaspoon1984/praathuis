@@ -1,0 +1,230 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+const features = [
+  {
+    title: 'Placeholder one',
+    text: 'Replace this with something about Praathuis. These cards slide in as you scroll.',
+  },
+  {
+    title: 'Placeholder two',
+    text: 'Each card arrives a moment after the previous one, using a small staggered delay.',
+  },
+  {
+    title: 'Placeholder three',
+    text: 'All animations switch off automatically for visitors who prefer reduced motion.',
+  },
+];
+---
+
+<Layout title="Praathuis">
+  <!-- Hero with looping background video -->
+  <section class="hero">
+    <video
+      class="hero-video"
+      src="/video/hero.mp4"
+      poster="/video/hero-poster.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      aria-hidden="true"></video>
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <h1 class="hero-title">
+        <span>Welcome to</span>
+        <span class="accent">Praathuis</span>
+      </h1>
+      <p class="hero-sub">A short tagline goes here.</p>
+      <a href="#more" class="btn">Discover more</a>
+    </div>
+  </section>
+
+  <!-- Feature cards that animate in on scroll -->
+  <section id="more" class="container section">
+    <h2 data-reveal>What we're about</h2>
+    <div class="cards">
+      {
+        features.map((f, i) => (
+          <article class="card" data-reveal style={`--delay:${i * 0.15}s`}>
+            <h3>{f.title}</h3>
+            <p>{f.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Video with controls -->
+  <section class="container section video-section">
+    <div data-reveal>
+      <h2>Watch</h2>
+      <p class="muted">
+        A regular video player. Swap <code>/video/hero.mp4</code> for your own clip, or
+        paste a YouTube / Vimeo embed here instead.
+      </p>
+    </div>
+    <div class="player" data-reveal style="--delay:0.15s">
+      <video src="/video/hero.mp4" poster="/video/hero-poster.jpg" controls preload="metadata"
+      ></video>
+    </div>
+  </section>
+
+  <!-- Animated marquee band -->
+  <section class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {
+        Array.from({ length: 2 }).map(() => (
+          <span>Praathuis · Praathuis · Praathuis · Praathuis · Praathuis · Praathuis ·&nbsp;</span>
+        ))
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    min-height: min(88vh, 760px);
+    display: grid;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+  }
+  .hero-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(0 0 0 / 0.15), rgb(0 0 0 / 0.55));
+  }
+  .hero-content {
+    position: relative;
+    padding-block: 4rem;
+  }
+  .hero-title {
+    font-size: clamp(2.6rem, 8vw, 5.5rem);
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-title span {
+    opacity: 0;
+    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .hero-title span:nth-child(2) {
+    animation-delay: 0.2s;
+  }
+  .hero-title .accent {
+    color: #fdba74;
+  }
+  .hero-sub {
+    font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+    max-width: 36ch;
+    opacity: 0;
+    animation: rise 0.9s 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
+  }
+  .hero .btn {
+    opacity: 0;
+    animation:
+      rise 0.9s 0.65s cubic-bezier(0.2, 0.7, 0.2, 1) forwards,
+      pulse 2.4s 2s ease-in-out infinite;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes pulse {
+    0%,
+    100% {
+      box-shadow: 0 0 0 0 rgb(253 186 116 / 0.6);
+    }
+    50% {
+      box-shadow: 0 0 0 12px rgb(253 186 116 / 0);
+    }
+  }
+
+  /* ---------- Sections ---------- */
+  .section {
+    padding-block: 5rem 1rem;
+  }
+  .section h2 {
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+  }
+  .muted {
+    color: var(--muted);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.75rem;
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.3s ease;
+  }
+  .card.is-visible:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 40px -20px rgb(0 0 0 / 0.3);
+    transition-delay: 0s;
+  }
+  .card p {
+    color: var(--muted);
+    margin: 0;
+  }
+
+  .video-section {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  @media (min-width: 800px) {
+    .video-section {
+      grid-template-columns: 1fr 1.5fr;
+    }
+  }
+  .player video {
+    width: 100%;
+    border-radius: var(--radius);
+    box-shadow: 0 24px 48px -24px rgb(0 0 0 / 0.4);
+  }
+
+  /* ---------- Marquee ---------- */
+  .marquee {
+    margin-top: 5rem;
+    overflow: hidden;
+    background: var(--accent);
+    color: #fff;
+    padding-block: 1rem;
+    font-family: Georgia, serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    white-space: nowrap;
+  }
+  .marquee-track {
+    display: inline-flex;
+    animation: scroll 30s linear infinite;
+  }
+  @keyframes scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

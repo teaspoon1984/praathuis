@@ -1,0 +1,33 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="About · Praathuis" description="About Praathuis.">
+  <section class="container about">
+    <h1 data-reveal>About Praathuis</h1>
+    <p class="lead" data-reveal style="--delay:0.1s">
+      This is a placeholder About page. Clicking between Home and About uses Astro's
+      built-in View Transitions, so the page fades smoothly instead of flashing white.
+    </p>
+    <p data-reveal style="--delay:0.2s">
+      Edit this text in <code>src/pages/about.astro</code>. Add a new page by creating a
+      file in <code>src/pages/</code>, and it appears at the matching URL.
+    </p>
+  </section>
+</Layout>
+
+<style>
+  .about {
+    padding-block: 5rem 0;
+    max-width: 720px;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+  }
+  .lead {
+    font-size: 1.25rem;
+  }
+  p {
+    color: var(--muted);
+  }
+</style>
