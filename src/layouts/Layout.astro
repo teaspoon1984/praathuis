@@ -1,8 +1,12 @@
 ---
-import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import DesignPicker from '../components/DesignPicker.astro';
+import { DEFAULT_DESIGN, DESIGNS, SHOW_DESIGN_PICKER } from '../config';
 import '../styles/global.css';
+import '../styles/designs.css';
+
+const designIds = DESIGNS.map((d) => d.id);
 
 interface Props {
   title?: string;
@@ -16,7 +20,7 @@ const {
 ---
 
 <!doctype html>
-<html lang="nl">
+<html lang="nl" data-design={DEFAULT_DESIGN}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,10 +33,22 @@ const {
     <script is:inline>
       document.documentElement.classList.add('js');
     </script>
-    <ClientRouter />
+    {
+      SHOW_DESIGN_PICKER && (
+        <script is:inline define:vars={{ designIds }}>
+          // Apply the design from ?ontwerp=… or the last one picked, before the page paints.
+          var d = new URLSearchParams(location.search).get('ontwerp');
+          try {
+            if (!d) d = localStorage.getItem('praathuis-ontwerp');
+          } catch (e) {}
+          if (designIds.indexOf(d) > -1) document.documentElement.dataset.design = d;
+        </script>
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">Ga naar de inhoud</a>
+    {SHOW_DESIGN_PICKER && <DesignPicker />}
     <Header />
     <main id="main">
       <slot />
@@ -56,10 +72,7 @@ const {
         );
         els.forEach((el) => io.observe(el));
       }
-      document.addEventListener('astro:page-load', setupReveal);
-      document.addEventListener('astro:after-swap', () =>
-        document.documentElement.classList.add('js')
-      );
+      setupReveal();
     </script>
   </body>
 </html>

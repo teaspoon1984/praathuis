@@ -24,9 +24,19 @@ Website built with [Astro](https://astro.build), deployed on Vercel.
 
 - Add `data-reveal` to any element to make it fade/slide in when scrolled into view.
   Add `style="--delay:0.2s"` to stagger it.
-- Page-to-page transitions come from `<ClientRouter />` in `Layout.astro`.
 - All motion is disabled for visitors with "reduce motion" turned on.
 
 ## Deploying
 
 Every push to `main` deploys to production on Vercel. Other branches get preview URLs.
+
+## Designs
+
+The site has four designs (Roze huis, Salie, Puur, Warm) that share the same content.
+
+- A bar at the top lets visitors switch between them. Each one also has its own link,
+  e.g. `/?ontwerp=salie`, `/?ontwerp=puur`, `/?ontwerp=warm`.
+- Colours and fonts per design: `src/styles/designs.css`. Layout differences: the
+  "Design variants" block at the bottom of `src/pages/index.astro`.
+- Once a design is chosen: set `DEFAULT_DESIGN` to it and `SHOW_DESIGN_PICKER` to `false`
+  in `src/config.ts`.

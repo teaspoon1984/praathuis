@@ -1,0 +1,73 @@
+---
+import { DESIGNS } from '../config';
+---
+
+<div class="picker" role="region" aria-label="Ontwerp kiezen">
+  <div class="picker-inner">
+    <label for="design-select">Kies een ontwerp:</label>
+    <select id="design-select">
+      {DESIGNS.map((d) => <option value={d.id}>{d.name}</option>)}
+    </select>
+    <span class="picker-note" id="design-note"></span>
+  </div>
+</div>
+
+<script define:vars={{ designs: DESIGNS }}>
+  function initPicker() {
+    const select = document.getElementById('design-select');
+    const note = document.getElementById('design-note');
+    if (!select || select.dataset.ready) return;
+    select.dataset.ready = '1';
+    const root = document.documentElement;
+    const show = (id) => {
+      const d = designs.find((x) => x.id === id) || designs[0];
+      select.value = d.id;
+      note.textContent = d.note;
+    };
+    show(root.dataset.design);
+    select.addEventListener('change', () => {
+      const id = select.value;
+      root.dataset.design = id;
+      try {
+        localStorage.setItem('praathuis-ontwerp', id);
+      } catch (e) {}
+      const url = new URL(location.href);
+      url.searchParams.set('ontwerp', id);
+      history.replaceState(history.state, '', url);
+      show(id);
+    });
+  }
+  initPicker();
+</script>
+
+<style>
+  .picker {
+    background: #222;
+    color: #eee;
+    font-family: system-ui, sans-serif;
+    font-size: 0.85rem;
+  }
+  .picker-inner {
+    width: min(1080px, 100% - 32px);
+    margin-inline: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    padding-block: 0.5rem;
+  }
+  label {
+    font-weight: 600;
+  }
+  select {
+    font: inherit;
+    padding: 0.3em 0.6em;
+    border-radius: 6px;
+    border: 1px solid #555;
+    background: #333;
+    color: #fff;
+  }
+  .picker-note {
+    color: #bbb;
+  }
+</style>

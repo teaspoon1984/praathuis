@@ -1,0 +1,142 @@
+/* Alternative designs. The default ("roze") lives in global.css.
+   Each design only overrides tokens; layout tweaks live in index.astro. */
+@import '@fontsource/lora/400.css';
+@import '@fontsource/lora/400-italic.css';
+@import '@fontsource/lora/600.css';
+@import '@fontsource-variable/nunito';
+@import '@fontsource/dm-serif-display/400.css';
+@import '@fontsource/dm-serif-display/400-italic.css';
+
+/* ---------- Salie ---------- */
+:root[data-design='salie'] {
+  --bg: #f6f5ef;
+  --surface: #ffffff;
+  --blush: #dfe7dc;
+  --blush-soft: #eef2ea;
+  --terracotta: #8fa892;
+  --accent: #3f6b54;
+  --accent-hover: #2f5541;
+  --text: #263029;
+  --muted: #55615a;
+  --border: #dde4da;
+  --dark: #2f3d35;
+  --logo-main: #263029;
+  --logo-tag: #3f6b54;
+  --radius: 24px;
+  --hero-bg: radial-gradient(circle at 85% 15%, #dfe7dc, transparent 55%), #f6f5ef;
+  --hero-img-radius: 58% 42% 46% 54% / 48% 46% 54% 52%;
+  --band-bg: #dfe7dc;
+  --band-text: #263029;
+  --serif: 'Lora', Georgia, serif;
+  --sans: 'Nunito Variable', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-design='salie'] {
+    --bg: #161b18;
+    --surface: #1e2520;
+    --blush: #2c3a31;
+    --blush-soft: #222b25;
+    --terracotta: #7f9a84;
+    --accent: #a8cdb2;
+    --accent-hover: #c0ddc7;
+    --text: #e8eee9;
+    --muted: #b3c0b7;
+    --border: #2f3a33;
+    --dark: #0f1311;
+    --logo-main: #e8eee9;
+    --logo-tag: #a8cdb2;
+    --hero-bg: radial-gradient(circle at 85% 15%, #2c3a31, transparent 55%), #161b18;
+    --band-bg: #2c3a31;
+    --band-text: #e8eee9;
+  }
+}
+
+/* ---------- Puur ---------- */
+:root[data-design='puur'] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --blush: #f3e3de;
+  --blush-soft: #faf5f3;
+  --terracotta: #d9a99a;
+  --accent: #1f1f1f;
+  --accent-hover: #000000;
+  --text: #1f1f1f;
+  --muted: #5c5c5c;
+  --border: #e6e6e6;
+  --dark: #1f1f1f;
+  --logo-main: #1f1f1f;
+  --logo-tag: #9a6a5c;
+  --radius: 0px;
+  --btn-radius: 0px;
+  --hero-bg: #ffffff;
+  --hero-img-radius: 0px;
+  --band-bg: transparent;
+  --band-text: #1f1f1f;
+  --heading-weight: 500;
+  --serif: 'Inter Variable', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-design='puur'] {
+    --bg: #121212;
+    --surface: #181818;
+    --blush: #3a2e2b;
+    --blush-soft: #1c1a19;
+    --terracotta: #c99a8b;
+    --accent: #f1f1f1;
+    --accent-hover: #ffffff;
+    --text: #f1f1f1;
+    --muted: #b0b0b0;
+    --border: #2a2a2a;
+    --dark: #000000;
+    --logo-main: #f1f1f1;
+    --logo-tag: #d9a99a;
+    --hero-bg: #121212;
+    --band-text: #f1f1f1;
+  }
+}
+
+/* ---------- Warm ---------- */
+:root[data-design='warm'] {
+  --bg: #f7f1e8;
+  --surface: #fffdf9;
+  --blush: #ead9c4;
+  --blush-soft: #f2e7d8;
+  --terracotta: #c48a5a;
+  --accent: #5b3a52;
+  --accent-hover: #472c40;
+  --text: #2d2228;
+  --muted: #62545b;
+  --border: #e6d9c8;
+  --dark: #3a2633;
+  --logo-main: #2d2228;
+  --logo-tag: #5b3a52;
+  --radius: 22px;
+  --hero-img-radius: 0px;
+  --band-bg: #5b3a52;
+  --band-text: #f7f1e8;
+  --heading-weight: 400;
+  --serif: 'DM Serif Display', Georgia, serif;
+  --sans: 'Nunito Variable', system-ui, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-design='warm'] {
+    --bg: #1c1619;
+    --surface: #261e22;
+    --blush: #3d2f36;
+    --blush-soft: #2a2126;
+    --terracotta: #d9a273;
+    --accent: #e0b8d3;
+    --accent-hover: #ecccdf;
+    --text: #f3ece6;
+    --muted: #c4b5bc;
+    --border: #3a2e34;
+    --dark: #120d10;
+    --logo-main: #f3ece6;
+    --logo-tag: #e0b8d3;
+    --band-bg: #3d2f36;
+    --band-text: #f3ece6;
+  }
+}

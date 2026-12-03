@@ -282,7 +282,7 @@ const tarieven = [
 <style>
   /* ---------- Hero ---------- */
   .hero {
-    background: linear-gradient(180deg, var(--blush-soft), var(--bg));
+    background: var(--hero-bg);
   }
   .hero-grid {
     display: grid;
@@ -336,7 +336,7 @@ const tarieven = [
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 200px 200px var(--radius) var(--radius);
+    border-radius: var(--hero-img-radius);
   }
   @media (max-width: 859px) {
     .hero-img :global(img) {
@@ -347,8 +347,8 @@ const tarieven = [
 
   /* ---------- Band ---------- */
   .band {
-    background: var(--dark);
-    color: #f3e9e5;
+    background: var(--band-bg);
+    color: var(--band-text);
   }
   .band ul {
     list-style: none;
@@ -456,7 +456,7 @@ const tarieven = [
   .tags li {
     background: var(--blush-soft);
     border: 1px solid var(--border);
-    border-radius: 999px;
+    border-radius: var(--btn-radius);
     padding: 0.3em 0.9em;
     font-size: 0.92rem;
   }
@@ -582,5 +582,130 @@ const tarieven = [
   .small {
     font-size: 0.85rem;
     color: var(--muted);
+  }
+
+  /* ================= Design variants ================= */
+
+  /* Salie: photo on the left, softer shapes */
+  @media (min-width: 860px) {
+    :global(:root[data-design='salie']) .hero-grid {
+      grid-template-columns: 1fr 1.3fr;
+    }
+    :global(:root[data-design='salie']) .hero-img {
+      order: -1;
+    }
+  }
+  :global(:root[data-design='salie']) .hero-img :global(img) {
+    aspect-ratio: 1 / 1;
+  }
+  :global(:root[data-design='salie']) .band ul {
+    font-style: normal;
+  }
+  :global(:root[data-design='salie']) .split-img :global(img) {
+    border-radius: 48% 52% 44% 56% / 40% 42% 58% 60%;
+  }
+  :global(:root[data-design='salie']) .werkwijze li {
+    border-left: none;
+    border-radius: var(--radius);
+  }
+
+  /* Puur: centred text hero, wide photo underneath, lines instead of fills */
+  :global(:root[data-design='puur']) .hero-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    padding-bottom: 0;
+  }
+  :global(:root[data-design='puur']) h1 {
+    align-items: center;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+    letter-spacing: -0.01em;
+    max-width: 24ch;
+  }
+  :global(:root[data-design='puur']) .actions {
+    justify-content: center;
+  }
+  :global(:root[data-design='puur']) .lead {
+    font-family: var(--sans);
+    font-style: normal;
+    color: var(--muted);
+  }
+  :global(:root[data-design='puur']) .hero-img {
+    width: 100%;
+  }
+  :global(:root[data-design='puur']) .hero-img :global(img) {
+    aspect-ratio: 21 / 8;
+  }
+  :global(:root[data-design='puur']) .band {
+    border-block: 1px solid var(--border);
+  }
+  :global(:root[data-design='puur']) .band ul {
+    font-family: var(--sans);
+    font-style: normal;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+  :global(:root[data-design='puur']) .aanbod {
+    background: transparent;
+    border-top: 1px solid var(--border);
+  }
+  :global(:root[data-design='puur']) .werkwijze li {
+    background: transparent;
+    border-left: 2px solid var(--text);
+    border-radius: 0;
+  }
+  :global(:root[data-design='puur']) .tags li {
+    background: transparent;
+  }
+  :global(:root[data-design='puur']) .price-card {
+    border-top: 1px solid var(--text);
+  }
+  :global(:root[data-design='puur']) .price {
+    font-weight: 300;
+  }
+  :global(:root[data-design='puur']) .quote p {
+    font-family: var(--sans);
+    font-weight: 300;
+    letter-spacing: 0.3em;
+  }
+
+  /* Warm: full-width photo behind the hero, text on a card */
+  :global(:root[data-design='warm']) .hero {
+    position: relative;
+    overflow: hidden;
+  }
+  :global(:root[data-design='warm']) .hero-grid {
+    grid-template-columns: 1fr;
+    min-height: min(82vh, 720px);
+    align-content: center;
+  }
+  :global(:root[data-design='warm']) .hero-img {
+    position: absolute;
+    inset: 0;
+  }
+  :global(:root[data-design='warm']) .hero-img :global(img) {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  :global(:root[data-design='warm']) .hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.35);
+  }
+  :global(:root[data-design='warm']) h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  }
+  :global(:root[data-design='warm']) .price-card {
+    border-top: none;
+    background: var(--blush-soft);
+  }
+  :global(:root[data-design='warm']) .quote::after {
+    background: color-mix(in srgb, var(--accent) 55%, transparent);
   }
 </style>

@@ -20,6 +20,12 @@
   --logo-main: #2e2e2e;
   --logo-tag: #8a5a4c;
   --radius: 14px;
+  --btn-radius: 999px;
+  --hero-bg: linear-gradient(180deg, var(--blush-soft), var(--bg));
+  --hero-img-radius: 200px 200px var(--radius) var(--radius);
+  --band-bg: var(--dark);
+  --band-text: #f3e9e5;
+  --heading-weight: 600;
   --max: 1080px;
   --serif: 'Noto Serif', Georgia, serif;
   --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
@@ -68,7 +74,7 @@ h1,
 h2,
 h3 {
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: var(--heading-weight);
   line-height: 1.25;
   margin: 0 0 0.5em;
 }
@@ -116,7 +122,7 @@ img {
 .btn {
   display: inline-block;
   padding: 0.7em 1.5em;
-  border-radius: 999px;
+  border-radius: var(--btn-radius);
   background: var(--accent);
   color: #fff;
   text-decoration: none;
