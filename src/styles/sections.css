@@ -1421,3 +1421,12 @@ html.show-cta .sticky-cta {
 :root[data-design='horizon'] :is(.aanbod-img, .quote-bg) img {
   filter: hue-rotate(175deg) saturate(0.45) brightness(1.05);
 }
+
+/* Inzicht · Overzicht · Uitzicht: stack on small screens instead of leaving one word alone */
+@media (max-width: 640px) {
+  .quote-words {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}

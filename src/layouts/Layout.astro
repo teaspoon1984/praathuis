@@ -78,6 +78,35 @@ const {
       const root = document.documentElement;
       const motionOn = () => !root.classList.contains('no-motion');
 
+      // ---------- No widows ----------
+      // Join the last two words of each text block with a non-breaking space, so a
+      // single word never ends up alone on the last line.
+      const NO_WIDOW = 'main p, main li, main h1, main h2, main h3, main .line, main address, main legend, main label, footer p';
+      document.querySelectorAll<HTMLElement>(NO_WIDOW).forEach((el) => {
+        if (el.matches('h1') && el.querySelector('.line')) return;
+        const texts: Text[] = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) {
+          const t = walker.currentNode as Text;
+          if (t.data.trim()) texts.push(t);
+        }
+        // Replace the space before the last word (it may sit in the previous text node).
+        for (let i = texts.length - 1; i >= 0; i--) {
+          const t = texts[i];
+          const trimmed = t.data.replace(/\s+$/, '');
+          const at = trimmed.lastIndexOf(' ');
+          if (at > 0) {
+            t.data = trimmed.slice(0, at) + '\u00a0' + t.data.slice(at + 1);
+            break;
+          }
+          // The last word fills this whole text node (e.g. "mail naar <a>Barbara</a>"):
+          // join it to the previous node instead, if that one ends in a space.
+          const prev = texts[i - 1];
+          if (prev && /\s$/.test(prev.data)) prev.data = prev.data.replace(/\s+$/, '\u00a0');
+          break;
+        }
+      });
+
       // ---------- Scroll reveals ----------
       const io = new IntersectionObserver(
         (entries) => {

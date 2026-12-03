@@ -235,3 +235,23 @@ html.no-motion [data-parallax] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- No widows ----------
+   Never leave a single word alone on the last line. Headings are balanced over
+   their lines; running text avoids short last lines. A small script in the layout
+   also keeps the last two words together for browsers without text-wrap support. */
+h1,
+h2,
+h3,
+.line,
+legend {
+  text-wrap: balance;
+}
+p,
+li,
+address,
+label,
+blockquote,
+figcaption {
+  text-wrap: pretty;
+}
