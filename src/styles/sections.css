@@ -156,7 +156,7 @@
   .hero-img img {
     aspect-ratio: 16 / 10;
   }
-  :root:is([data-design='roze'], [data-design='portret']) .hero-img img {
+  :root[data-design='roze'] .hero-img img {
     border-radius: var(--radius);
   }
 }
@@ -723,7 +723,6 @@ address {
 }
 
 /* Parts that only some variants use */
-.img-portrait,
 .hero-drawing,
 .door-stage,
 .page-head-drawing {
@@ -1215,17 +1214,9 @@ html.show-cta .sticky-cta {
 }
 
 /* =====================================================================
-   Variant: Portret — Barbara herself in the arch
+   Variant: Portret — the drawn house in the hero (as in Getekend);
+   Barbara's photo stays in the "Gesprekspartner" section
    ===================================================================== */
-:root[data-design='portret'] .img-door {
-  display: none;
-}
-:root[data-design='portret'] .img-portrait {
-  display: block;
-}
-:root[data-design='portret'] .hero-img img {
-  object-position: top;
-}
 
 /* =====================================================================
    Variant: Bogen — the arch as a recurring shape
@@ -1274,14 +1265,14 @@ html.show-cta .sticky-cta {
 /* =====================================================================
    Variant: Getekend — a drawn house instead of a photo
    ===================================================================== */
-:root[data-design='getekend'] .hero-photo {
+:root:is([data-design='getekend'], [data-design='portret']) .hero-photo {
   display: none;
 }
-:root[data-design='getekend'] .hero-drawing,
+:root:is([data-design='getekend'], [data-design='portret']) .hero-drawing,
 :root[data-design='getekend'] .page-head-drawing {
   display: block;
 }
-:root[data-design='getekend'] .hero-drawing {
+:root:is([data-design='getekend'], [data-design='portret']) .hero-drawing {
   max-width: 440px;
   margin-inline: auto;
 }
@@ -1289,7 +1280,7 @@ html.show-cta .sticky-cta {
   max-width: 260px;
   justify-self: center;
 }
-:root[data-design='getekend'] .hero-img {
+:root:is([data-design='getekend'], [data-design='portret']) .hero-img {
   min-width: 0;
 }
 /* Icons draw themselves once they scroll into view */

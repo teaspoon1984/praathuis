@@ -13,21 +13,21 @@ const { id = 'contact', showHeading = true } = Astro.props;
   {
     showHeading && (
       <>
-        <p class="eyebrow" data-reveal>Contact</p>
-        <h2 data-reveal>Neem contact op</h2>
+        <p class="eyebrow">Contact</p>
+        <h2>Neem contact op</h2>
       </>
     )
   }
-  <p data-reveal>
+  <p>
     Stuur gerust een berichtje, of bel. Een paar zinnen is genoeg — je hoeft nog niet alles uit te
     leggen.
   </p>
   <div class="contact-layout">
-    <div class="contact-form-wrap" data-reveal="left">
+    <div class="contact-form-wrap">
       <ContactForm />
     </div>
     <div class="contact-side">
-      <div class="contact-card" data-reveal="right">
+      <div class="contact-card">
         <h3>Bereikbaar via</h3>
         <ul>
           <li>
@@ -44,7 +44,7 @@ const { id = 'contact', showHeading = true } = Astro.props;
           </li>
         </ul>
       </div>
-      <div class="contact-card" data-reveal="right" style="--delay:0.12s">
+      <div class="contact-card">
         <h3>Praktijk</h3>
         <address>
           Praathuis<br />

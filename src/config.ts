@@ -13,7 +13,7 @@ export const DESIGNS = [
     id: 'portret',
     name: 'Roze huis · Portret',
     structure: 'single',
-    note: 'Barbara zelf in de boog bovenaan · één pagina',
+    note: 'Getekend huisje bovenaan, Barbara verderop · één pagina',
   },
   {
     id: 'bogen',

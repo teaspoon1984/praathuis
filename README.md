@@ -47,7 +47,7 @@ page; the last two use a short home page with separate pages per topic.
 | Link | Variant | Structure |
 | --- | --- | --- |
 | `/?ontwerp=roze` | Roze huis – the original | one page |
-| `/?ontwerp=portret` | Portret – Barbara's photo in the arch | one page |
+| `/?ontwerp=portret` | Portret – the drawn house at the top, Barbara's photo further down | one page |
 | `/?ontwerp=bogen` | Bogen – arch shape on cards and sections | one page |
 | `/?ontwerp=getekend` | Getekend – a house that draws itself | separate pages |
 | `/?ontwerp=deur` | Deur – a door opens on arrival | separate pages |

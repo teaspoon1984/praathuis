@@ -1,7 +1,6 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import deur from '../../assets/img/deur.jpg';
-import barbara from '../../assets/img/barbara.jpg';
 import Blobs from '../Blobs.astro';
 import Waves from '../Waves.astro';
 import HouseDrawing from '../HouseDrawing.astro';
@@ -46,13 +45,6 @@ const doorBg = await getImage({ src: deur, width: 1200, format: 'webp' });
             widths={[480, 800, 1200]}
             sizes="(min-width: 860px) 460px, 100vw"
             loading="eager"
-          />
-          <Image
-            class="img-portrait"
-            src={barbara}
-            alt="Barbara Somers, gesprekspartner bij Praathuis"
-            widths={[480, 800]}
-            sizes="(min-width: 860px) 460px, 100vw"
           />
         </div>
       </div>
