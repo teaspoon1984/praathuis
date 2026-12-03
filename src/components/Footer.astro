@@ -4,17 +4,30 @@ const year = new Date().getFullYear();
 
 <footer>
   <div class="container inner">
-    <p>© {year} Praathuis · Barbara Somers · Leliestraat 7/1, 8310 Assebroek</p>
-    <p class="small">BTW BE1000.330.811</p>
+    <div>
+      <p>© {year} Praathuis · Barbara Somers · Leliestraat 7/1, 8310 Assebroek</p>
+      <p class="small">BTW BE1000.330.811</p>
+    </div>
+    <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">
+      Animaties uitzetten
+    </button>
   </div>
 </footer>
 
 <style>
   footer {
-    background: var(--dark);
-    color: #d9d2cf;
+    background: var(--footer-bg);
+    color: var(--footer-text);
     padding: 2rem 0;
     font-size: 0.88rem;
+    transition: background-color 0.6s ease;
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
   }
   p {
     margin: 0 0 0.35rem;
@@ -22,6 +35,19 @@ const year = new Date().getFullYear();
   }
   .small {
     font-size: 0.8rem;
-    opacity: 0.8;
+    opacity: 0.85;
+  }
+  .motion-toggle {
+    font: inherit;
+    font-size: 0.85rem;
+    color: var(--footer-text);
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    padding: 0.4em 1em;
+    cursor: pointer;
+  }
+  .motion-toggle:hover {
+    background: var(--surface);
   }
 </style>

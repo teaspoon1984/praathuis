@@ -24,6 +24,7 @@ const {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -31,7 +32,18 @@ const {
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <script is:inline>
-      document.documentElement.classList.add('js');
+      // Runs before the page paints: JS flag + animation preference.
+      (function () {
+        var root = document.documentElement;
+        root.classList.add('js');
+        var pref = null;
+        try {
+          pref = localStorage.getItem('praathuis-beweging');
+        } catch (e) {}
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (pref === 'uit' || (pref === null && reduced)) root.classList.add('no-motion');
+        if (pref === 'aan') root.classList.add('motion-ok');
+      })();
     </script>
     {
       SHOW_DESIGN_PICKER && (
@@ -48,6 +60,7 @@ const {
   </head>
   <body>
     <a class="skip-link" href="#main">Ga naar de inhoud</a>
+    <div class="progress" aria-hidden="true"></div>
     {SHOW_DESIGN_PICKER && <DesignPicker />}
     <Header />
     <main id="main">
@@ -56,23 +69,115 @@ const {
     <Footer />
 
     <script>
-      // Gently fade in [data-reveal] elements as they scroll into view.
-      function setupReveal() {
-        const els = document.querySelectorAll('[data-reveal]:not(.is-visible)');
-        const io = new IntersectionObserver(
-          (entries) => {
-            for (const entry of entries) {
-              if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
-                io.unobserve(entry.target);
-              }
+      const root = document.documentElement;
+      const motionOn = () => !root.classList.contains('no-motion');
+
+      // ---------- Scroll reveals ----------
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
             }
-          },
-          { threshold: 0.1 }
-        );
-        els.forEach((el) => io.observe(el));
+          }
+        },
+        { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      );
+      // Fully clipped "unveil" elements never count as on screen, so watch their parent.
+      const unveilMap = new Map<Element, Element[]>();
+      const reveal = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              (unveilMap.get(entry.target) || []).forEach((c) => c.classList.add('is-visible'));
+              reveal.unobserve(entry.target);
+            }
+          }
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => {
+        if (el.getAttribute('data-reveal') === 'unveil' && el.parentElement) {
+          const parent = el.parentElement;
+          unveilMap.set(parent, [...(unveilMap.get(parent) || []), el]);
+          reveal.observe(parent);
+        } else {
+          io.observe(el);
+        }
+      });
+
+      // ---------- Parallax, progress bar, header shadow ----------
+      const parallax = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+      const progress = document.querySelector<HTMLElement>('.progress');
+      const header = document.querySelector<HTMLElement>('.site-header');
+      let ticking = false;
+
+      function onScroll() {
+        const y = window.scrollY;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
+        header?.classList.toggle('scrolled', y > 10);
+        if (motionOn()) {
+          const vh = window.innerHeight;
+          for (const el of parallax) {
+            const r = el.getBoundingClientRect();
+            if (r.bottom < -200 || r.top > vh + 200) continue;
+            const speed = parseFloat(el.dataset.parallax || '0.1');
+            const offset = (r.top + r.height / 2 - vh / 2) * speed;
+            el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+          }
+        }
+        ticking = false;
       }
-      setupReveal();
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(onScroll);
+          }
+        },
+        { passive: true }
+      );
+      window.addEventListener('resize', onScroll);
+      onScroll();
+
+      // ---------- "Animaties aan/uit" switches ----------
+      function syncToggles() {
+        const on = motionOn();
+        document.querySelectorAll<HTMLButtonElement>('[data-motion-toggle]').forEach((b) => {
+          b.setAttribute('aria-pressed', String(!on));
+          b.textContent = on ? 'Animaties uitzetten' : 'Animaties aanzetten';
+        });
+      }
+      document.querySelectorAll('[data-motion-toggle]').forEach((b) =>
+        b.addEventListener('click', () => {
+          const turnOff = motionOn();
+          root.classList.toggle('no-motion', turnOff);
+          root.classList.toggle('motion-ok', !turnOff);
+          try {
+            localStorage.setItem('praathuis-beweging', turnOff ? 'uit' : 'aan');
+          } catch (e) {}
+          if (turnOff) parallax.forEach((el) => (el.style.transform = ''));
+          else onScroll();
+          syncToggles();
+        })
+      );
+      syncToggles();
     </script>
+
+    <style is:global>
+      .progress {
+        position: fixed;
+        inset: 0 0 auto 0;
+        height: 3px;
+        z-index: 50;
+        background: linear-gradient(90deg, var(--terracotta), var(--accent));
+        transform: scaleX(0);
+        transform-origin: left;
+        pointer-events: none;
+      }
+    </style>
   </body>
 </html>

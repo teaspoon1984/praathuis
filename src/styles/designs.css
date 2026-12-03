@@ -1,5 +1,6 @@
 /* Alternative designs. The default ("roze") lives in global.css.
-   Each design only overrides tokens; layout tweaks live in index.astro. */
+   Each design overrides tokens here; layout differences live in index.astro.
+   All designs are light, soft and calm. */
 @import '@fontsource/lora/400.css';
 @import '@fontsource/lora/400-italic.css';
 @import '@fontsource/lora/600.css';
@@ -7,136 +8,116 @@
 @import '@fontsource/dm-serif-display/400.css';
 @import '@fontsource/dm-serif-display/400-italic.css';
 
-/* ---------- Salie ---------- */
+/* ---------- Salie: mint and sage, organic shapes ---------- */
 :root[data-design='salie'] {
-  --bg: #f6f5ef;
+  --bg: #f8faf5;
   --surface: #ffffff;
-  --blush: #dfe7dc;
-  --blush-soft: #eef2ea;
-  --terracotta: #8fa892;
-  --accent: #3f6b54;
-  --accent-hover: #2f5541;
-  --text: #263029;
-  --muted: #55615a;
-  --border: #dde4da;
-  --dark: #2f3d35;
-  --logo-main: #263029;
-  --logo-tag: #3f6b54;
-  --radius: 24px;
-  --hero-bg: radial-gradient(circle at 85% 15%, #dfe7dc, transparent 55%), #f6f5ef;
+  --blush: #e1ecdd;
+  --blush-soft: #eff5ec;
+  --terracotta: #a8c3a3;
+  --accent: #4a7a5c;
+  --accent-hover: #3a634a;
+  --text: #2f3a33;
+  --muted: #5f6b63;
+  --border: #e2eadf;
+  --logo-main: #2f3a33;
+  --logo-tag: #4a7a5c;
+  --footer-bg: #e9f1e6;
+  --footer-text: #3a4a40;
+  --band-bg: #e6efe2;
+  --band-text: #2f4a39;
+  --blob-1: #d4e8d0;
+  --blob-2: #eef0cf;
+  --blob-3: #cfe6e2;
+  --radius: 28px;
+  --hero-bg: linear-gradient(180deg, #eff5ec 0%, #f8faf5 100%);
   --hero-img-radius: 58% 42% 46% 54% / 48% 46% 54% 52%;
-  --band-bg: #dfe7dc;
-  --band-text: #263029;
   --serif: 'Lora', Georgia, serif;
   --sans: 'Nunito Variable', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root[data-design='salie'] {
-    --bg: #161b18;
-    --surface: #1e2520;
-    --blush: #2c3a31;
-    --blush-soft: #222b25;
-    --terracotta: #7f9a84;
-    --accent: #a8cdb2;
-    --accent-hover: #c0ddc7;
-    --text: #e8eee9;
-    --muted: #b3c0b7;
-    --border: #2f3a33;
-    --dark: #0f1311;
-    --logo-main: #e8eee9;
-    --logo-tag: #a8cdb2;
-    --hero-bg: radial-gradient(circle at 85% 15%, #2c3a31, transparent 55%), #161b18;
-    --band-bg: #2c3a31;
-    --band-text: #e8eee9;
-  }
-}
-
-/* ---------- Puur ---------- */
-:root[data-design='puur'] {
-  --bg: #ffffff;
+/* ---------- Lucht: pale sky blue and lavender, dreamy ---------- */
+:root[data-design='lucht'] {
+  --bg: #f7f9fd;
   --surface: #ffffff;
-  --blush: #f3e3de;
-  --blush-soft: #faf5f3;
-  --terracotta: #d9a99a;
-  --accent: #1f1f1f;
-  --accent-hover: #000000;
-  --text: #1f1f1f;
-  --muted: #5c5c5c;
-  --border: #e6e6e6;
-  --dark: #1f1f1f;
-  --logo-main: #1f1f1f;
-  --logo-tag: #9a6a5c;
-  --radius: 0px;
-  --btn-radius: 0px;
-  --hero-bg: #ffffff;
-  --hero-img-radius: 0px;
-  --band-bg: transparent;
-  --band-text: #1f1f1f;
-  --heading-weight: 500;
-  --serif: 'Inter Variable', system-ui, sans-serif;
+  --blush: #e2e8f8;
+  --blush-soft: #eef2fb;
+  --terracotta: #b9c3ec;
+  --accent: #4f5fa8;
+  --accent-hover: #3e4c8c;
+  --text: #2c3140;
+  --muted: #5e6475;
+  --border: #e1e6f2;
+  --logo-main: #2c3140;
+  --logo-tag: #4f5fa8;
+  --footer-bg: #e9eefa;
+  --footer-text: #3a4160;
+  --band-bg: #e9eefa;
+  --band-text: #343d66;
+  --blob-1: #d6e0fb;
+  --blob-2: #ebdcf7;
+  --blob-3: #d3eef4;
+  --radius: 26px;
+  --hero-bg: linear-gradient(180deg, #eaf0fc 0%, #f7f9fd 100%);
+  --hero-img-radius: 999px;
+  --heading-weight: 700;
+  --serif: 'Nunito Variable', system-ui, sans-serif;
+  --sans: 'Nunito Variable', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root[data-design='puur'] {
-    --bg: #121212;
-    --surface: #181818;
-    --blush: #3a2e2b;
-    --blush-soft: #1c1a19;
-    --terracotta: #c99a8b;
-    --accent: #f1f1f1;
-    --accent-hover: #ffffff;
-    --text: #f1f1f1;
-    --muted: #b0b0b0;
-    --border: #2a2a2a;
-    --dark: #000000;
-    --logo-main: #f1f1f1;
-    --logo-tag: #d9a99a;
-    --hero-bg: #121212;
-    --band-text: #f1f1f1;
-  }
-}
-
-/* ---------- Warm ---------- */
-:root[data-design='warm'] {
-  --bg: #f7f1e8;
+/* ---------- Zand: warm cream and soft clay, big photo ---------- */
+:root[data-design='zand'] {
+  --bg: #fbf7f0;
   --surface: #fffdf9;
-  --blush: #ead9c4;
-  --blush-soft: #f2e7d8;
-  --terracotta: #c48a5a;
-  --accent: #5b3a52;
-  --accent-hover: #472c40;
-  --text: #2d2228;
-  --muted: #62545b;
-  --border: #e6d9c8;
-  --dark: #3a2633;
-  --logo-main: #2d2228;
-  --logo-tag: #5b3a52;
+  --blush: #f1e4cf;
+  --blush-soft: #f7efe2;
+  --terracotta: #d9b48a;
+  --accent: #8a5f3a;
+  --accent-hover: #714c2c;
+  --text: #3b3128;
+  --muted: #6d6156;
+  --border: #ede2d1;
+  --logo-main: #3b3128;
+  --logo-tag: #8a5f3a;
+  --footer-bg: #f3e8d6;
+  --footer-text: #54463a;
+  --band-bg: #f3e8d6;
+  --band-text: #5a4230;
+  --blob-1: #f6dfc4;
+  --blob-2: #f9ecd2;
+  --blob-3: #f3d9cf;
   --radius: 22px;
   --hero-img-radius: 0px;
-  --band-bg: #5b3a52;
-  --band-text: #f7f1e8;
   --heading-weight: 400;
   --serif: 'DM Serif Display', Georgia, serif;
   --sans: 'Nunito Variable', system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root[data-design='warm'] {
-    --bg: #1c1619;
-    --surface: #261e22;
-    --blush: #3d2f36;
-    --blush-soft: #2a2126;
-    --terracotta: #d9a273;
-    --accent: #e0b8d3;
-    --accent-hover: #ecccdf;
-    --text: #f3ece6;
-    --muted: #c4b5bc;
-    --border: #3a2e34;
-    --dark: #120d10;
-    --logo-main: #f3ece6;
-    --logo-tag: #e0b8d3;
-    --band-bg: #3d2f36;
-    --band-text: #f3ece6;
-  }
+/* ---------- Puur: white, minimal, a hint of blush ---------- */
+:root[data-design='puur'] {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --blush: #f6e7e2;
+  --blush-soft: #fbf5f3;
+  --terracotta: #e0b5a8;
+  --accent: #3a3a3a;
+  --accent-hover: #1f1f1f;
+  --text: #2a2a2a;
+  --muted: #666666;
+  --border: #ececec;
+  --logo-main: #2a2a2a;
+  --logo-tag: #9a6a5c;
+  --footer-bg: #f7f5f4;
+  --footer-text: #4a4a4a;
+  --band-bg: #fbf5f3;
+  --band-text: #3a3a3a;
+  --blob-1: #f6e7e2;
+  --blob-2: #f3f0ee;
+  --blob-3: #f8ece8;
+  --radius: 4px;
+  --btn-radius: 4px;
+  --hero-bg: #ffffff;
+  --hero-img-radius: 4px;
+  --heading-weight: 500;
+  --serif: 'Inter Variable', system-ui, sans-serif;
 }

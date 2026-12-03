@@ -22,20 +22,22 @@ Website built with [Astro](https://astro.build), deployed on Vercel.
 
 ## Animations
 
-- Add `data-reveal` to any element to make it fade/slide in when scrolled into view.
-  Add `style="--delay:0.2s"` to stagger it.
-- All motion is disabled for visitors with "reduce motion" turned on.
+All motion is slow and gentle, and can be switched off by visitors ("Animaties uitzetten" in the
+footer). It is also off automatically for visitors whose device asks for reduced motion.
 
-## Deploying
-
-Every push to `main` deploys to production on Vercel. Other branches get preview URLs.
+- Hero: drifting colour clouds, headline lines rising in, photo unveiling and floating, sliding waves.
+- Band: the "Praten …" phrases rotate one at a time.
+- "Adem even mee": a breathing circle (10-second in/out cycle).
+- Scroll reveals: add `data-reveal` (fade up), `data-reveal="left"`, `"right"`, `"zoom"` or
+  `"unveil"` to any element. Add `style="--delay:0.2s"` to stagger it.
+- Parallax: add `data-parallax="0.1"` (speed; negative moves the other way) to a wrapper.
 
 ## Designs
 
-The site has four designs (Roze huis, Salie, Puur, Warm) that share the same content.
+The site has five light designs (Roze huis, Salie, Lucht, Zand, Puur) that share the same content.
 
 - A bar at the top lets visitors switch between them. Each one also has its own link,
-  e.g. `/?ontwerp=salie`, `/?ontwerp=puur`, `/?ontwerp=warm`.
+  e.g. `/?ontwerp=salie`, `/?ontwerp=lucht`, `/?ontwerp=zand`, `/?ontwerp=puur`.
 - Colours and fonts per design: `src/styles/designs.css`. Layout differences: the
   "Design variants" block at the bottom of `src/pages/index.astro`.
 - Once a design is chosen: set `DEFAULT_DESIGN` to it and `SHOW_DESIGN_PICKER` to `false`

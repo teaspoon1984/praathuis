@@ -3,51 +3,38 @@
 @import '@fontsource/noto-serif/400-italic.css';
 @import '@fontsource/noto-serif/600.css';
 
-/* Praathuis huisstijl: blush, terracotta en antraciet.
-   --accent is a darker terracotta so text and buttons pass contrast checks. */
+/* Default design: "Roze huis". Other designs override these tokens in designs.css.
+   The site is always light: positive and serene, regardless of device dark mode. */
 :root {
-  --bg: #fbf8f6;
+  --bg: #fffaf8;
   --surface: #ffffff;
-  --blush: #eccdc4;
-  --blush-soft: #f6e6e1;
-  --terracotta: #b78879;
-  --accent: #8a5a4c;
-  --accent-hover: #6f4639;
-  --text: #2e2e2e;
-  --muted: #5a5452;
-  --border: #ecdfda;
-  --dark: #3c3c3c;
-  --logo-main: #2e2e2e;
-  --logo-tag: #8a5a4c;
-  --radius: 14px;
+  --blush: #f7dcd4;
+  --blush-soft: #fdf0ec;
+  --terracotta: #d9a597;
+  --accent: #9a5d4c;
+  --accent-hover: #7f4a3b;
+  --text: #3a3330;
+  --muted: #6b605c;
+  --border: #f1e2dc;
+  --logo-main: #3a3330;
+  --logo-tag: #9a5d4c;
+  --footer-bg: #fbe9e3;
+  --footer-text: #5c4a44;
+  --band-bg: #fbe9e3;
+  --band-text: #5c3d34;
+  --blob-1: #f9d3c7;
+  --blob-2: #fbe3c9;
+  --blob-3: #f4d6e4;
+  --radius: 18px;
   --btn-radius: 999px;
-  --hero-bg: linear-gradient(180deg, var(--blush-soft), var(--bg));
-  --hero-img-radius: 200px 200px var(--radius) var(--radius);
-  --band-bg: var(--dark);
-  --band-text: #f3e9e5;
+  --hero-bg: linear-gradient(180deg, #fdf0ec 0%, #fffaf8 100%);
+  --hero-img-radius: 220px 220px var(--radius) var(--radius);
   --heading-weight: 600;
   --max: 1080px;
   --serif: 'Noto Serif', Georgia, serif;
   --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
-  color-scheme: light dark;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #1d1b1b;
-    --surface: #262323;
-    --blush: #4a3833;
-    --blush-soft: #2e2725;
-    --terracotta: #c99a8b;
-    --accent: #e3b3a4;
-    --accent-hover: #f0c8bb;
-    --text: #f1ebe9;
-    --muted: #c2b7b4;
-    --border: #3a3331;
-    --dark: #141212;
-    --logo-main: #f1ebe9;
-    --logo-tag: #ddd3aa;
-  }
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  color-scheme: light;
 }
 
 *,
@@ -57,9 +44,10 @@
 }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-  font-size: 112.5%; /* 18px basis, rustiger leesbaar */
+  scroll-padding-top: 90px;
+  font-size: 112.5%; /* 18px basis, rustig leesbaar */
 }
 
 body {
@@ -68,6 +56,8 @@ body {
   color: var(--text);
   font-family: var(--sans);
   line-height: 1.7;
+  overflow-x: clip;
+  transition: background-color 0.6s var(--ease), color 0.6s var(--ease);
 }
 
 h1,
@@ -121,25 +111,23 @@ img {
 
 .btn {
   display: inline-block;
-  padding: 0.7em 1.5em;
+  padding: 0.75em 1.6em;
   border-radius: var(--btn-radius);
   background: var(--accent);
   color: #fff;
   text-decoration: none;
   font-weight: 600;
-  transition: background-color 0.2s ease;
+  transition:
+    background-color 0.3s var(--ease),
+    transform 0.3s var(--ease),
+    box-shadow 0.3s var(--ease);
 }
 
 .btn:hover {
   background: var(--accent-hover);
   color: #fff;
-}
-
-@media (prefers-color-scheme: dark) {
-  .btn,
-  .btn:hover {
-    color: #1d1b1b;
-  }
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px var(--accent);
 }
 
 .btn-secondary {
@@ -151,13 +139,6 @@ img {
 .btn-secondary:hover {
   background: var(--blush-soft);
   color: var(--accent-hover);
-}
-
-@media (prefers-color-scheme: dark) {
-  .btn-secondary,
-  .btn-secondary:hover {
-    color: var(--accent);
-  }
 }
 
 .skip-link {
@@ -173,34 +154,80 @@ img {
   padding: 0.5em 1em;
 }
 
-/* ---------- Zachte fade bij scrollen ----------
-   Only active when JS runs (html.js), so content is always visible without it. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(12px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
-  transition-delay: var(--delay, 0s);
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
+/* ---------- Scroll reveals ----------
+   data-reveal            fade up (default)
+   data-reveal="left"     slide in from the left
+   data-reveal="right"    slide in from the right
+   data-reveal="zoom"     gently grow
+   data-reveal="unveil"   wipe open from the bottom (photos)
+   Only active with JS (html.js), so content is always visible without it. */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease),
+    clip-path 1.2s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+.js [data-reveal='left'] {
+  transform: translateX(-32px);
+}
+.js [data-reveal='right'] {
+  transform: translateX(32px);
+}
+.js [data-reveal='zoom'] {
+  transform: scale(0.94);
+}
+.js [data-reveal='unveil'] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0 round var(--radius));
+}
 .js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
+.js [data-reveal='unveil'].is-visible {
+  clip-path: inset(0 0 0 0 round var(--radius));
+}
 
-/* Respect visitors who prefer less motion */
+/* ---------- Animations off ----------
+   html.no-motion is set by the "Animaties uit" switch, or automatically when the
+   visitor's device asks for reduced motion. The media query is a no-JS fallback. */
+html.no-motion {
+  scroll-behavior: auto;
+}
+html.no-motion *,
+html.no-motion *::before,
+html.no-motion *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+html.no-motion [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+}
+html.no-motion [data-parallax] {
+  transform: none !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+  html:not(.motion-ok) *,
+  html:not(.motion-ok) *::before,
+  html:not(.motion-ok) *::after {
+    animation: none !important;
     transition-duration: 0.01ms !important;
-  }
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
   }
 }

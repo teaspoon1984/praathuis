@@ -4,7 +4,7 @@ import Layout from '../layouts/Layout.astro';
 import deur from '../assets/img/deur.jpg';
 import barbara from '../assets/img/barbara.jpg';
 import bloemen from '../assets/img/bloemen.jpg';
-import wolken from '../assets/img/wolken.jpg';
+import strand from '../assets/img/strand.jpg';
 
 const BOOKING_URL = 'https://praathuis.youcanbook.me';
 const MAPS_URL =
@@ -86,18 +86,30 @@ const tarieven = [
     ],
   },
 ];
+
+const praatZinnen = ['lucht op', 'geeft ruimte', 'zet dingen in beweging'];
+
+// A repeating wave, two periods wide, so sliding it by half loops seamlessly.
+const WAVE =
+  'M0,60 C240,105 480,15 720,60 C960,105 1200,15 1440,60 C1680,105 1920,15 2160,60 C2400,105 2640,15 2880,60 L2880,120 L0,120 Z';
 ---
 
 <Layout>
   <!-- ========== HOME ========== -->
   <section class="hero">
+    <div class="blobs" aria-hidden="true">
+      <span class="blob b1"></span>
+      <span class="blob b2"></span>
+      <span class="blob b3"></span>
+    </div>
+
     <div class="container hero-grid">
       <div class="hero-text">
-        <p class="eyebrow">Omdat praten helpt</p>
+        <p class="eyebrow hero-eyebrow">Omdat praten helpt</p>
         <h1>
-          <span>Soms zit je hoofd vol.</span>
-          <span>Soms weet je het even niet meer.</span>
-          <span>Soms heb je gewoon iemand nodig die luistert.</span>
+          <span class="line" style="--i:0">Soms zit je hoofd vol.</span>
+          <span class="line" style="--i:1">Soms weet je het even niet meer.</span>
+          <span class="line" style="--i:2">Soms heb je gewoon iemand nodig die luistert.</span>
         </h1>
         <p class="lead">Je hoeft niet te wachten tot het écht niet meer gaat.</p>
         <div class="actions">
@@ -106,34 +118,60 @@ const tarieven = [
         </div>
       </div>
       <div class="hero-img">
-        <Image
-          src={deur}
-          alt="Een zachtroze voordeur met een smeedijzeren klink"
-          widths={[480, 800, 1200]}
-          sizes="(min-width: 860px) 440px, 100vw"
-          loading="eager"
-        />
+        <div class="hero-img-inner" data-parallax="-0.05">
+          <div class="hero-img-float">
+            <Image
+              src={deur}
+              alt="Een zachtroze voordeur met een smeedijzeren klink"
+              widths={[480, 800, 1200, 2000]}
+              sizes="(min-width: 860px) 460px, 100vw"
+              loading="eager"
+            />
+          </div>
+        </div>
       </div>
+    </div>
+
+    <div class="waves" aria-hidden="true">
+      <svg class="wave wave-back" viewBox="0 0 2880 120" preserveAspectRatio="none">
+        <path d={WAVE}></path>
+      </svg>
+      <svg class="wave wave-front" viewBox="0 0 2880 120" preserveAspectRatio="none">
+        <path d={WAVE}></path>
+      </svg>
     </div>
   </section>
 
+  <!-- Rotating "Praten …" phrases -->
   <section class="band" aria-label="Waarom praten">
-    <ul class="container">
-      <li data-reveal>Praten lucht op</li>
-      <li data-reveal style="--delay:0.1s">Praten geeft ruimte</li>
-      <li data-reveal style="--delay:0.2s">Praten zet dingen in beweging</li>
-    </ul>
+    <div class="container">
+      <p class="visually-hidden">
+        Praten lucht op. Praten geeft ruimte. Praten zet dingen in beweging.
+      </p>
+      <p class="rotator" aria-hidden="true">
+        <span class="r-fixed">Praten</span>
+        <span class="r-words">
+          {praatZinnen.map((z, i) => <span style={`--i:${i}`}>{z}</span>)}
+        </span>
+      </p>
+      <ul class="band-static" aria-hidden="true">
+        {praatZinnen.map((z) => <li>Praten {z}</li>)}
+      </ul>
+    </div>
   </section>
 
   <!-- ========== GESPREKSPARTNER ========== -->
   <section id="gesprekspartner" class="container section split">
-    <div class="split-img" data-reveal>
-      <Image
-        src={barbara}
-        alt="Portret van Barbara Somers"
-        widths={[480, 800, 1200]}
-        sizes="(min-width: 860px) 400px, 100vw"
-      />
+    <div class="split-media">
+      <span class="halo" aria-hidden="true"></span>
+      <div class="split-img" data-reveal="unveil">
+        <Image
+          src={barbara}
+          alt="Portret van Barbara Somers"
+          widths={[480, 800]}
+          sizes="(min-width: 860px) 400px, 360px"
+        />
+      </div>
     </div>
     <div>
       <p class="eyebrow" data-reveal>Gesprekspartner</p>
@@ -159,7 +197,7 @@ const tarieven = [
       <ul class="werkwijze">
         {
           werkwijze.map((w, i) => (
-            <li data-reveal style={`--delay:${i * 0.06}s`}>
+            <li data-reveal="left" style={`--delay:${i * 0.12}s`}>
               <strong>{w.title}</strong> {w.text}
             </li>
           ))
@@ -181,24 +219,47 @@ const tarieven = [
       <p class="eyebrow" data-reveal>Aanbod</p>
       <h2 data-reveal>Waarvoor kun je bij mij terecht</h2>
       <div class="aanbod-grid">
-        <article class="card" data-reveal>
+        <article class="card" data-reveal="zoom">
           <h3>Om te praten</h3>
-          <ul class="tags">{praten.map((p) => <li>{p}</li>)}</ul>
+          <ul class="tags">{praten.map((p, i) => <li style={`--i:${i}`}>{p}</li>)}</ul>
         </article>
-        <article class="card" data-reveal style="--delay:0.1s">
+        <article class="card" data-reveal="zoom" style="--delay:0.15s">
           <h3>ADHD- en autismecoaching</h3>
           <p class="card-intro">Voor hulp en ondersteuning bij:</p>
-          <ul class="tags">{coaching.map((c) => <li>{c}</li>)}</ul>
+          <ul class="tags">{coaching.map((c, i) => <li style={`--i:${i}`}>{c}</li>)}</ul>
         </article>
       </div>
     </div>
-    <div class="aanbod-img" data-reveal>
+    <div class="aanbod-img">
       <Image
         src={bloemen}
         alt="Roze cosmea-bloemen tegen een lichte lucht"
         widths={[800, 1200, 1600]}
         sizes="100vw"
       />
+    </div>
+  </section>
+
+  <!-- ========== EVEN ADEMEN ========== -->
+  <section class="breathe" aria-labelledby="adem-title">
+    <div class="container breathe-grid">
+      <div class="breathe-visual" aria-hidden="true">
+        <span class="ring r1"></span>
+        <span class="ring r2"></span>
+        <span class="orb"></span>
+        <span class="breathe-label">
+          <span class="in">Adem in</span>
+          <span class="out">Adem uit</span>
+        </span>
+      </div>
+      <div>
+        <p class="eyebrow" data-reveal>Even stilstaan</p>
+        <h2 id="adem-title" data-reveal>Adem even mee</h2>
+        <p data-reveal>
+          Volg de cirkel. Adem rustig in terwijl hij groeit, en langzaam weer uit terwijl hij
+          kleiner wordt. Een kort moment, alleen voor jou.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -213,7 +274,7 @@ const tarieven = [
     <div class="prices">
       {
         tarieven.map((t, i) => (
-          <article class="price-card" data-reveal style={`--delay:${i * 0.08}s`}>
+          <article class="price-card" data-reveal style={`--delay:${i * 0.15}s`}>
             <h3>{t.title}</h3>
             <p class="price">
               {t.price} <span>{t.unit}</span>
@@ -230,9 +291,13 @@ const tarieven = [
 
   <!-- ========== INZICHT · OVERZICHT · UITZICHT ========== -->
   <section class="quote" aria-label="Inzicht, overzicht, uitzicht">
-    <Image src={wolken} alt="" widths={[800, 1400, 2000]} sizes="100vw" class="quote-bg" />
-    <p class="container" data-reveal>
-      <span>Inzicht</span><span>Overzicht</span><span>Uitzicht</span>
+    <div class="quote-bg" data-parallax="0.12">
+      <Image src={strand} alt="" widths={[800, 1200, 1600]} sizes="100vw" />
+    </div>
+    <p class="container quote-words">
+      <span data-reveal>Inzicht</span>
+      <span data-reveal style="--delay:0.3s">Overzicht</span>
+      <span data-reveal style="--delay:0.6s">Uitzicht</span>
     </p>
   </section>
 
@@ -245,7 +310,7 @@ const tarieven = [
       te leggen.
     </p>
     <div class="contact-grid">
-      <div class="contact-card" data-reveal>
+      <div class="contact-card" data-reveal="left">
         <h3>Bereikbaar via</h3>
         <ul>
           <li>
@@ -262,7 +327,7 @@ const tarieven = [
           </li>
         </ul>
       </div>
-      <div class="contact-card" data-reveal style="--delay:0.1s">
+      <div class="contact-card" data-reveal="right" style="--delay:0.12s">
         <h3>Praktijk</h3>
         <address>
           Praathuis<br />
@@ -280,57 +345,131 @@ const tarieven = [
 </Layout>
 
 <style>
-  /* ---------- Hero ---------- */
+  /* ================= Hero ================= */
   .hero {
+    position: relative;
+    overflow: hidden;
     background: var(--hero-bg);
+    padding-bottom: 70px;
+    transition: background 0.6s ease;
   }
+
+  /* Soft colour clouds drifting slowly behind the hero */
+  .blobs {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .blob {
+    position: absolute;
+    width: clamp(280px, 42vw, 620px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.75;
+    animation: drift 24s ease-in-out infinite alternate;
+  }
+  .b1 {
+    background: var(--blob-1);
+    top: -18%;
+    left: -10%;
+  }
+  .b2 {
+    background: var(--blob-2);
+    top: 20%;
+    right: -14%;
+    animation-duration: 30s;
+    animation-delay: -8s;
+  }
+  .b3 {
+    background: var(--blob-3);
+    bottom: -30%;
+    left: 30%;
+    animation-duration: 27s;
+    animation-delay: -15s;
+  }
+  @keyframes drift {
+    0% {
+      transform: translate(0, 0) scale(1);
+    }
+    50% {
+      transform: translate(6vw, 5vh) scale(1.15);
+    }
+    100% {
+      transform: translate(-4vw, 9vh) scale(0.92);
+    }
+  }
+
   .hero-grid {
+    position: relative;
+    z-index: 1;
     display: grid;
     gap: 2.5rem;
     align-items: center;
-    padding-block: clamp(3rem, 8vw, 5.5rem);
+    padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2rem, 5vw, 3rem);
   }
   @media (min-width: 860px) {
     .hero-grid {
       grid-template-columns: 1.3fr 1fr;
     }
   }
+
+  /* Headline: lines rise in one after another */
   h1 {
     font-size: clamp(1.7rem, 4.2vw, 2.6rem);
     display: flex;
     flex-direction: column;
     gap: 0.2em;
   }
-  h1 span {
-    animation: fade 0.9s ease both;
+  .line {
+    animation: rise 1.1s var(--ease) both;
+    animation-delay: calc(0.2s + var(--i) * 0.35s);
   }
-  h1 span:nth-child(2) {
-    animation-delay: 0.25s;
-  }
-  h1 span:nth-child(3) {
-    animation-delay: 0.5s;
+  .hero-eyebrow {
+    animation: track-in 1.4s var(--ease) both;
   }
   .lead {
     font-family: var(--serif);
     font-style: italic;
     font-size: 1.2rem;
     color: var(--accent);
-    animation: fade 0.9s 0.8s ease both;
+    animation: rise 1.1s 1.3s var(--ease) both;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 1.5rem;
-    animation: fade 0.9s 1s ease both;
+    animation: rise 1.1s 1.55s var(--ease) both;
   }
-  @keyframes fade {
+  @keyframes rise {
     from {
       opacity: 0;
+      transform: translateY(18px);
+      filter: blur(4px);
     }
     to {
       opacity: 1;
+      transform: none;
+      filter: none;
     }
+  }
+  @keyframes track-in {
+    from {
+      opacity: 0;
+      letter-spacing: 0.5em;
+    }
+    to {
+      opacity: 1;
+      letter-spacing: 0.18em;
+    }
+  }
+
+  /* Hero photo: unveils, then floats very gently */
+  .hero-img-float {
+    animation:
+      unveil 1.6s 0.4s var(--ease) both,
+      float 10s 2s ease-in-out infinite;
   }
   .hero-img :global(img) {
     width: 100%;
@@ -338,23 +477,124 @@ const tarieven = [
     object-fit: cover;
     border-radius: var(--hero-img-radius);
   }
+  @keyframes unveil {
+    from {
+      clip-path: inset(100% 0 0 0);
+      opacity: 0.3;
+    }
+    to {
+      clip-path: inset(0 0 0 0);
+      opacity: 1;
+    }
+  }
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+    }
+    50% {
+      transform: translateY(-10px) rotate(0.4deg);
+    }
+  }
   @media (max-width: 859px) {
     .hero-img :global(img) {
       aspect-ratio: 16 / 10;
+    }
+    :global(:root[data-design='roze']) .hero-img :global(img) {
       border-radius: var(--radius);
     }
   }
 
-  /* ---------- Band ---------- */
+  /* Waves at the bottom of the hero, sliding slowly */
+  .waves {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 80px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .wave {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    fill: var(--band-bg);
+    transition: fill 0.6s ease;
+  }
+  .wave-back {
+    opacity: 0.5;
+    height: 85%;
+    animation: wave-slide 26s linear infinite reverse;
+  }
+  .wave-front {
+    height: 60%;
+    animation: wave-slide 18s linear infinite;
+  }
+  @keyframes wave-slide {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* ================= Band with rotating phrases ================= */
   .band {
     background: var(--band-bg);
     color: var(--band-text);
+    padding-block: 1.75rem 2.25rem;
+    transition: background-color 0.6s ease;
   }
-  .band ul {
-    list-style: none;
-    margin-block: 0;
-    padding-block: 1.5rem;
+  .rotator {
+    margin: 0 auto;
+    max-width: none;
     display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 0.35em;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(1.4rem, 3.4vw, 2.1rem);
+  }
+  .r-words {
+    display: inline-grid;
+    min-width: 11ch;
+  }
+  .r-words span {
+    grid-area: 1 / 1;
+    white-space: nowrap;
+    opacity: 0;
+    animation: phrase 10.5s var(--ease) infinite;
+    animation-delay: calc(var(--i) * 3.5s);
+  }
+  @keyframes phrase {
+    0% {
+      opacity: 0;
+      transform: translateY(0.5em);
+      filter: blur(4px);
+    }
+    6%,
+    29% {
+      opacity: 1;
+      transform: none;
+      filter: none;
+    }
+    35%,
+    100% {
+      opacity: 0;
+      transform: translateY(-0.5em);
+      filter: blur(4px);
+    }
+  }
+  .band-static {
+    display: none;
+    list-style: none;
+    margin: 0;
+    padding: 0;
     flex-wrap: wrap;
     justify-content: space-around;
     gap: 0.5rem 2rem;
@@ -363,8 +603,32 @@ const tarieven = [
     font-size: clamp(1.05rem, 2.2vw, 1.3rem);
     text-align: center;
   }
+  :global(html.no-motion) .rotator {
+    display: none;
+  }
+  :global(html.no-motion) .band-static {
+    display: flex;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html:not(.motion-ok)) .rotator {
+      display: none;
+    }
+    :global(html:not(.motion-ok)) .band-static {
+      display: flex;
+    }
+  }
+  @media (max-width: 560px) {
+    .rotator {
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .r-words {
+      justify-items: center;
+    }
+  }
 
-  /* ---------- Sections ---------- */
+  /* ================= Sections ================= */
   .section {
     padding-block: 4.5rem;
   }
@@ -376,6 +640,7 @@ const tarieven = [
     margin-top: 1.75rem;
   }
 
+  /* ---------- Gesprekspartner ---------- */
   .split {
     display: grid;
     gap: 2.5rem;
@@ -385,10 +650,39 @@ const tarieven = [
       grid-template-columns: 0.8fr 1.2fr;
       align-items: start;
     }
-    .split-img {
+    .split-media {
       position: sticky;
-      top: 100px;
+      top: 110px;
     }
+  }
+  .split-media {
+    position: relative;
+    max-width: 400px;
+  }
+  .halo {
+    position: absolute;
+    inset: 8% -8% -6% 10%;
+    background: linear-gradient(135deg, var(--blush), var(--blob-3));
+    border-radius: 42% 58% 55% 45% / 45% 40% 60% 55%;
+    animation: morph 16s ease-in-out infinite alternate;
+    opacity: 0.8;
+  }
+  @keyframes morph {
+    0% {
+      border-radius: 42% 58% 55% 45% / 45% 40% 60% 55%;
+      transform: rotate(0deg);
+    }
+    50% {
+      border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%;
+      transform: rotate(6deg);
+    }
+    100% {
+      border-radius: 48% 52% 62% 38% / 38% 52% 48% 62%;
+      transform: rotate(-4deg);
+    }
+  }
+  .split-img {
+    position: relative;
   }
   .split-img :global(img) {
     width: 100%;
@@ -396,11 +690,6 @@ const tarieven = [
     object-fit: cover;
     object-position: top;
     border-radius: var(--radius);
-  }
-  @media (max-width: 859px) {
-    .split-img {
-      max-width: 360px;
-    }
   }
   .werkwijze {
     padding: 0;
@@ -411,13 +700,14 @@ const tarieven = [
   .werkwijze li {
     background: var(--blush-soft);
     border-left: 3px solid var(--terracotta);
-    border-radius: 0 10px 10px 0;
+    border-radius: 0 12px 12px 0;
     padding: 0.7rem 1rem;
   }
 
   /* ---------- Aanbod ---------- */
   .aanbod {
     background: var(--blush-soft);
+    transition: background-color 0.6s ease;
   }
   .aanbod .section {
     padding-bottom: 3rem;
@@ -459,11 +749,166 @@ const tarieven = [
     border-radius: var(--btn-radius);
     padding: 0.3em 0.9em;
     font-size: 0.92rem;
+    transition:
+      opacity 0.6s var(--ease),
+      transform 0.6s var(--ease),
+      background-color 0.3s ease;
+    transition-delay: calc(0.35s + var(--i) * 0.05s), calc(0.35s + var(--i) * 0.05s), 0s;
+  }
+  :global(.js) .card .tags li {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  :global(.js) .card:global(.is-visible) .tags li {
+    opacity: 1;
+    transform: none;
+  }
+  .tags li:hover {
+    background: var(--blush);
+  }
+  :global(html.no-motion) .card .tags li {
+    opacity: 1;
+    transform: none;
+  }
+  .aanbod-img {
+    overflow: hidden;
   }
   .aanbod-img :global(img) {
     width: 100%;
     height: clamp(180px, 28vw, 340px);
     object-fit: cover;
+    animation: kenburns 32s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns {
+    from {
+      transform: scale(1) translateX(0);
+    }
+    to {
+      transform: scale(1.12) translateX(-3%);
+    }
+  }
+
+  /* ---------- Even ademen ---------- */
+  .breathe {
+    padding-block: 4.5rem 1rem;
+  }
+  .breathe-grid {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    justify-items: center;
+  }
+  @media (min-width: 760px) {
+    .breathe-grid {
+      grid-template-columns: auto 1fr;
+      justify-items: start;
+      gap: 4rem;
+    }
+  }
+  .breathe-visual {
+    position: relative;
+    width: 260px;
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+  }
+  .orb,
+  .ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+  }
+  .orb {
+    background: radial-gradient(
+      circle at 35% 30%,
+      #ffffff 0%,
+      var(--blush) 55%,
+      var(--terracotta) 100%
+    );
+    box-shadow: 0 0 60px -10px var(--terracotta);
+    transform: scale(0.85);
+    animation: breathe 10s ease-in-out infinite;
+  }
+  .ring {
+    border: 2px solid var(--terracotta);
+    opacity: 0;
+    animation: ripple 10s ease-out infinite;
+  }
+  .r2 {
+    animation-delay: 0.6s;
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(0.62);
+    }
+    40%,
+    50% {
+      transform: scale(1);
+    }
+    90% {
+      transform: scale(0.62);
+    }
+  }
+  @keyframes ripple {
+    0%,
+    35% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    42% {
+      opacity: 0.45;
+    }
+    60%,
+    100% {
+      transform: scale(1.35);
+      opacity: 0;
+    }
+  }
+  .breathe-label {
+    position: relative;
+    display: grid;
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--text);
+  }
+  .breathe-label span {
+    grid-area: 1 / 1;
+    text-align: center;
+  }
+  .breathe-label .in {
+    animation: label-in 10s ease-in-out infinite;
+  }
+  .breathe-label .out {
+    opacity: 0;
+    animation: label-out 10s ease-in-out infinite;
+  }
+  @keyframes label-in {
+    0%,
+    40% {
+      opacity: 1;
+    }
+    47%,
+    95% {
+      opacity: 0;
+    }
+    100% {
+      opacity: 1;
+    }
+  }
+  @keyframes label-out {
+    0%,
+    45% {
+      opacity: 0;
+    }
+    52%,
+    88% {
+      opacity: 1;
+    }
+    95%,
+    100% {
+      opacity: 0;
+    }
   }
 
   /* ---------- Tarieven ---------- */
@@ -474,13 +919,37 @@ const tarieven = [
     margin-top: 1.75rem;
   }
   .price-card {
+    position: relative;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-top: 4px solid var(--terracotta);
     border-radius: var(--radius);
-    padding: 1.75rem;
+    padding: 1.9rem 1.75rem 1.75rem;
+  }
+  .price-card::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--terracotta), var(--accent));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 1.1s var(--ease) calc(var(--delay, 0s) + 0.4s);
+  }
+  .price-card:global(.is-visible)::before,
+  :global(html.no-motion) .price-card::before,
+  :global(html:not(.js)) .price-card::before {
+    transform: scaleX(1);
+  }
+  .prices .price-card:global(.is-visible):hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 40px -28px rgb(0 0 0 / 0.35);
+    transition:
+      transform 0.4s var(--ease),
+      box-shadow 0.4s var(--ease);
+    transition-delay: 0s;
   }
   .price-card h3 {
     margin-top: 0;
@@ -512,12 +981,13 @@ const tarieven = [
     overflow: hidden;
     display: grid;
     place-items: center;
-    min-height: clamp(220px, 30vw, 340px);
-    color: #fff;
+    min-height: clamp(240px, 32vw, 380px);
   }
-  .quote :global(.quote-bg) {
+  .quote-bg {
     position: absolute;
-    inset: 0;
+    inset: -18% 0;
+  }
+  .quote-bg :global(img) {
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -526,9 +996,9 @@ const tarieven = [
     content: '';
     position: absolute;
     inset: 0;
-    background: rgb(30 25 25 / 0.35);
+    background: linear-gradient(180deg, rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.2));
   }
-  .quote p {
+  .quote-words {
     position: relative;
     z-index: 1;
     margin-block: 0;
@@ -541,7 +1011,8 @@ const tarieven = [
     font-size: clamp(1.4rem, 4vw, 2.4rem);
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    text-shadow: 0 2px 12px rgb(0 0 0 / 0.4);
+    color: var(--text);
+    text-shadow: 0 1px 18px rgb(255 255 255 / 0.9);
   }
 
   /* ---------- Contact ---------- */
@@ -586,7 +1057,7 @@ const tarieven = [
 
   /* ================= Design variants ================= */
 
-  /* Salie: photo on the left, softer shapes */
+  /* Salie: photo on the left, organic shapes that slowly change form */
   @media (min-width: 860px) {
     :global(:root[data-design='salie']) .hero-grid {
       grid-template-columns: 1fr 1.3fr;
@@ -597,8 +1068,21 @@ const tarieven = [
   }
   :global(:root[data-design='salie']) .hero-img :global(img) {
     aspect-ratio: 1 / 1;
+    animation: morph-img 18s ease-in-out infinite alternate;
   }
-  :global(:root[data-design='salie']) .band ul {
+  @keyframes morph-img {
+    0% {
+      border-radius: 58% 42% 46% 54% / 48% 46% 54% 52%;
+    }
+    50% {
+      border-radius: 44% 56% 58% 42% / 56% 44% 56% 44%;
+    }
+    100% {
+      border-radius: 52% 48% 40% 60% / 42% 58% 42% 58%;
+    }
+  }
+  :global(:root[data-design='salie']) .rotator,
+  :global(:root[data-design='salie']) .band-static {
     font-style: normal;
   }
   :global(:root[data-design='salie']) .split-img :global(img) {
@@ -609,12 +1093,94 @@ const tarieven = [
     border-radius: var(--radius);
   }
 
-  /* Puur: centred text hero, wide photo underneath, lines instead of fills */
+  /* Lucht: centred and airy, round photo, bigger colour clouds */
+  :global(:root[data-design='lucht']) .hero-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  :global(:root[data-design='lucht']) .hero-img {
+    order: -1;
+    width: min(230px, 55vw);
+  }
+  :global(:root[data-design='lucht']) .hero-img-float {
+    padding: 10px;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.6);
+  }
+  :global(:root[data-design='lucht']) .hero-img :global(img) {
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+  }
+  :global(:root[data-design='lucht']) h1 {
+    align-items: center;
+  }
+  :global(:root[data-design='lucht']) .lead {
+    margin-inline: auto;
+  }
+  :global(:root[data-design='lucht']) .actions {
+    justify-content: center;
+  }
+  :global(:root[data-design='lucht']) .blob {
+    width: clamp(340px, 55vw, 800px);
+    opacity: 0.9;
+  }
+  :global(:root[data-design='lucht']) .lead,
+  :global(:root[data-design='lucht']) .rotator,
+  :global(:root[data-design='lucht']) .band-static {
+    font-style: normal;
+  }
+
+  /* Zand: big photo behind the hero, text on a soft card */
+  :global(:root[data-design='zand']) .hero-grid {
+    grid-template-columns: 1fr;
+    min-height: min(78vh, 700px);
+    align-content: center;
+  }
+  :global(:root[data-design='zand']) .hero-img {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  :global(:root[data-design='zand']) .hero-img-inner {
+    position: absolute;
+    inset: -12% 0;
+  }
+  :global(:root[data-design='zand']) .hero-img-float {
+    height: 100%;
+    animation: unveil 1.6s 0.2s var(--ease) both;
+  }
+  :global(:root[data-design='zand']) .hero-img :global(img) {
+    height: 100%;
+    aspect-ratio: auto;
+    border-radius: 0;
+  }
+  :global(:root[data-design='zand']) .hero-text {
+    position: relative;
+    z-index: 1;
+    max-width: 640px;
+    background: color-mix(in srgb, var(--surface) 90%, transparent);
+    backdrop-filter: blur(6px);
+    border-radius: var(--radius);
+    padding: clamp(1.5rem, 4vw, 2.75rem);
+    box-shadow: 0 30px 60px -34px rgb(0 0 0 / 0.3);
+    animation: rise 1.2s 0.3s var(--ease) both;
+  }
+  :global(:root[data-design='zand']) .blobs {
+    display: none;
+  }
+  :global(:root[data-design='zand']) h1 {
+    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
+  }
+  :global(:root[data-design='zand']) .price-card {
+    background: var(--blush-soft);
+  }
+
+  /* Puur: centred text hero, wide photo underneath, thin lines */
   :global(:root[data-design='puur']) .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
     justify-items: center;
-    padding-bottom: 0;
   }
   :global(:root[data-design='puur']) h1 {
     align-items: center;
@@ -629,6 +1195,7 @@ const tarieven = [
     font-family: var(--sans);
     font-style: normal;
     color: var(--muted);
+    margin-inline: auto;
   }
   :global(:root[data-design='puur']) .hero-img {
     width: 100%;
@@ -636,15 +1203,14 @@ const tarieven = [
   :global(:root[data-design='puur']) .hero-img :global(img) {
     aspect-ratio: 21 / 8;
   }
-  :global(:root[data-design='puur']) .band {
-    border-block: 1px solid var(--border);
+  :global(:root[data-design='puur']) .blob {
+    opacity: 0.5;
   }
-  :global(:root[data-design='puur']) .band ul {
+  :global(:root[data-design='puur']) .rotator,
+  :global(:root[data-design='puur']) .band-static {
     font-family: var(--sans);
     font-style: normal;
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
+    font-weight: 300;
   }
   :global(:root[data-design='puur']) .aanbod {
     background: transparent;
@@ -658,54 +1224,12 @@ const tarieven = [
   :global(:root[data-design='puur']) .tags li {
     background: transparent;
   }
-  :global(:root[data-design='puur']) .price-card {
-    border-top: 1px solid var(--text);
-  }
   :global(:root[data-design='puur']) .price {
     font-weight: 300;
   }
-  :global(:root[data-design='puur']) .quote p {
+  :global(:root[data-design='puur']) .quote-words {
     font-family: var(--sans);
     font-weight: 300;
     letter-spacing: 0.3em;
-  }
-
-  /* Warm: full-width photo behind the hero, text on a card */
-  :global(:root[data-design='warm']) .hero {
-    position: relative;
-    overflow: hidden;
-  }
-  :global(:root[data-design='warm']) .hero-grid {
-    grid-template-columns: 1fr;
-    min-height: min(82vh, 720px);
-    align-content: center;
-  }
-  :global(:root[data-design='warm']) .hero-img {
-    position: absolute;
-    inset: 0;
-  }
-  :global(:root[data-design='warm']) .hero-img :global(img) {
-    height: 100%;
-    aspect-ratio: auto;
-    border-radius: 0;
-  }
-  :global(:root[data-design='warm']) .hero-text {
-    position: relative;
-    z-index: 1;
-    max-width: 640px;
-    background: color-mix(in srgb, var(--surface) 92%, transparent);
-    border-radius: var(--radius);
-    padding: clamp(1.5rem, 4vw, 2.75rem);
-    box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.35);
-  }
-  :global(:root[data-design='warm']) h1 {
-    font-size: clamp(1.8rem, 4.5vw, 2.8rem);
-  }
-  :global(:root[data-design='warm']) .price-card {
-    border-top: none;
-    background: var(--blush-soft);
-  }
-  :global(:root[data-design='warm']) .quote::after {
-    background: color-mix(in srgb, var(--accent) 55%, transparent);
   }
 </style>

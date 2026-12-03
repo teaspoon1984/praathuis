@@ -9,6 +9,9 @@ import { DESIGNS } from '../config';
       {DESIGNS.map((d) => <option value={d.id}>{d.name}</option>)}
     </select>
     <span class="picker-note" id="design-note"></span>
+    <button type="button" class="picker-motion" data-motion-toggle aria-pressed="false">
+      Animaties uitzetten
+    </button>
   </div>
 </div>
 
@@ -42,8 +45,9 @@ import { DESIGNS } from '../config';
 
 <style>
   .picker {
-    background: #222;
-    color: #eee;
+    background: #f4efed;
+    color: #3a3330;
+    border-bottom: 1px solid #e8dfdb;
     font-family: system-ui, sans-serif;
     font-size: 0.85rem;
   }
@@ -63,11 +67,21 @@ import { DESIGNS } from '../config';
     font: inherit;
     padding: 0.3em 0.6em;
     border-radius: 6px;
-    border: 1px solid #555;
-    background: #333;
-    color: #fff;
+    border: 1px solid #d8ccc7;
+    background: #fff;
+    color: #3a3330;
   }
   .picker-note {
-    color: #bbb;
+    color: #6a5f5b;
+    flex: 1 1 200px;
+  }
+  .picker-motion {
+    font: inherit;
+    color: inherit;
+    background: #fff;
+    border: 1px solid #d8ccc7;
+    border-radius: 999px;
+    padding: 0.25em 0.9em;
+    cursor: pointer;
   }
 </style>
