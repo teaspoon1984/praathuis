@@ -320,7 +320,6 @@ h3 {
   inset: 8% -8% -6% 10%;
   background: linear-gradient(135deg, var(--blush), var(--blob-3));
   border-radius: 42% 58% 55% 45% / 45% 40% 60% 55%;
-  animation: morph 16s ease-in-out infinite alternate;
   opacity: 0.8;
 }
 @keyframes morph {
