@@ -717,16 +717,10 @@ address {
 .page-intro {
   font-size: 1.15rem;
   color: var(--muted);
-  max-width: 38rem;
+  max-width: none;
   margin: 0;
   animation: rise 1s 0.35s var(--ease) both;
 }
-@media (min-width: 860px) {
-  .page-head-inner {
-    grid-template-columns: 1.6fr 1fr;
-  }
-}
-
 /* ---------- Zo verloopt een eerste gesprek ---------- */
 .eerste > p {
   max-width: 40rem;
@@ -1429,4 +1423,7 @@ html.show-cta .sticky-cta {
     align-items: center;
     gap: 0.4rem;
   }
+}
+.contact > p {
+  max-width: none;
 }

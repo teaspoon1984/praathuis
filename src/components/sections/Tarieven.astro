@@ -18,8 +18,8 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
     )
   }
   <p data-reveal>
-    Kies het soort gesprek dat bij je past en plan zelf online een moment in. Liever eerst iets
-    vragen? <a href="/#contact" class="s-only">Neem gerust contact op</a><a
+    {showHeading && 'Kies het soort gesprek dat bij je past en plan zelf online een moment in. '}
+    Liever eerst iets vragen? <a href="/#contact" class="s-only">Neem gerust contact op</a><a
       href="/contact"
       class="p-only">Neem gerust contact op</a
     >.
