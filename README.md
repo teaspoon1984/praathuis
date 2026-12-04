@@ -52,3 +52,26 @@ Three designs, all with the same content:
 - Variants are listed in `src/config.ts`; their styles are at the bottom of `src/styles/sections.css`.
 - Once a design is chosen: set `DEFAULT_DESIGN` to it and `SHOW_DESIGN_PICKER` to `false`.
 - The "Zo verloopt een eerste gesprek" copy is a placeholder (`stappen` in `content.ts`).
+
+## Voor / Na (design critique improvements)
+
+The design bar has a **Voor / Na** switch to compare the site with and without the improvements
+from the design critique. Links: add `&verbeterd=1` (Na) or `&verbeterd=0` (Voor), e.g.
+`/?ontwerp=horizon&verbeterd=1`. The default is set by `IMPROVEMENTS_DEFAULT` in `src/config.ts`.
+
+"Na" changes, in every design:
+- Form fields with clearly visible borders (at least 3:1 contrast) and a clear focus ring
+- Phones: smaller headline and a compact "Menu" button, so "Maak een afspraak" is on the first screen
+- Floating booking button appears whenever the hero's own button is off screen
+- Animations come to rest after one or two rounds (the breathing exercise keeps going)
+- Labels: "Over mij" and "Tarieven & afspraak"; price buttons say what they book
+- Contact details (phone, email, address, booking) in the footer
+- Menu links at least 44px tall
+- One-page designs: "Adem even mee" moves after the prices
+- Horizon: Barbara introduced on the home page; the first-conversation steps shown once (other
+  pages link to them); a sturdier italic line under the headline
+
+Code: `.t-on` / `.t-off` elements and the `data-tweaks="on"` rules at the bottom of
+`src/styles/sections.css`. To keep "Na" for good: set `IMPROVEMENTS_DEFAULT = true`
+(or remove the `.t-off` parts and the "Voor" rules).
+

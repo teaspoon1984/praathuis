@@ -255,3 +255,10 @@ blockquote,
 figcaption {
   text-wrap: pretty;
 }
+
+/* ---------- "Voor / Na" comparison ----------
+   .t-off shows the original ("Voor"), .t-on the version with the critique improvements ("Na"). */
+:root:not([data-tweaks='on']) .t-on,
+:root[data-tweaks='on'] .t-off {
+  display: none !important;
+}

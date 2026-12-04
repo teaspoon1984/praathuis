@@ -23,7 +23,14 @@ const { id = 'gesprekspartner', showHeading = true } = Astro.props;
     </div>
   </div>
   <div>
-    {showHeading && <p class="eyebrow" data-reveal>Gesprekspartner</p>}
+    {
+      showHeading && (
+        <p class="eyebrow" data-reveal>
+          <span class="t-off">Gesprekspartner</span>
+          <span class="t-on">Over mij</span>
+        </p>
+      )
+    }
     <h2 data-reveal>Barbara Somers</h2>
 
     <h3 data-reveal>Even voorstellen</h3>

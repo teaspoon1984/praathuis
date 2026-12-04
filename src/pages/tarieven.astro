@@ -4,6 +4,7 @@ import PageHead from '../components/sections/PageHead.astro';
 import Tarieven from '../components/sections/Tarieven.astro';
 import EersteGesprek from '../components/sections/EersteGesprek.astro';
 import Quote from '../components/sections/Quote.astro';
+import StepsLink from '../components/sections/StepsLink.astro';
 ---
 
 <Layout
@@ -12,10 +13,13 @@ import Quote from '../components/sections/Quote.astro';
 >
   <PageHead
     eyebrow="Tarieven | Afspraak"
+    eyebrowAfter="Tarieven & afspraak"
     title="Een afspraak maken"
     intro="Kies het soort gesprek dat bij je past en plan zelf online een moment in."
   />
   <Tarieven showHeading={false} />
   <Quote />
-  <EersteGesprek />
+  <!-- Voor: the full steps again. Na: a link to them on the home page. -->
+  <div class="t-off"><EersteGesprek /></div>
+  <StepsLink />
 </Layout>

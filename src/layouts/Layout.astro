@@ -3,7 +3,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DesignPicker from '../components/DesignPicker.astro';
 import StickyCta from '../components/StickyCta.astro';
-import { DEFAULT_DESIGN, DESIGNS, SHOW_DESIGN_PICKER } from '../config';
+import { DEFAULT_DESIGN, DESIGNS, IMPROVEMENTS_DEFAULT, SHOW_DESIGN_PICKER } from '../config';
 import '../styles/global.css';
 import '../styles/sections.css';
 
@@ -22,7 +22,12 @@ const {
 ---
 
 <!doctype html>
-<html lang="nl" data-design={DEFAULT_DESIGN} data-structure={defaultStructure}>
+<html
+  lang="nl"
+  data-design={DEFAULT_DESIGN}
+  data-structure={defaultStructure}
+  data-tweaks={IMPROVEMENTS_DEFAULT ? 'on' : 'off'}
+>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -59,6 +64,12 @@ const {
             document.documentElement.dataset.design = d;
             document.documentElement.dataset.structure = structures[d];
           }
+          // "Voor / Na" comparison: ?verbeterd=1 or 0, else the last choice.
+          var v = new URLSearchParams(location.search).get('verbeterd');
+          try {
+            if (v === null) v = localStorage.getItem('praathuis-verbeterd');
+          } catch (e) {}
+          if (v === '1' || v === '0') document.documentElement.dataset.tweaks = v === '1' ? 'on' : 'off';
         </script>
       )
     }
@@ -148,12 +159,33 @@ const {
       const header = document.querySelector<HTMLElement>('.site-header');
       let ticking = false;
 
+      // Floating "Maak een afspraak" button.
+      // Before: appears after scrolling 520px. After ("Na"): appears whenever the hero's own
+      // booking button is not on screen, so on phones it is there from the start if needed.
+      const heroBtn = document.querySelector<HTMLElement>('.hero .btn');
+      let heroBtnVisible = true;
+      if (heroBtn) {
+        new IntersectionObserver(
+          ([e]) => {
+            heroBtnVisible = e.isIntersecting;
+            onScroll();
+          },
+          { threshold: 0.9 }
+        ).observe(heroBtn);
+      }
+      function wantCta(y: number, max: number) {
+        const nearBottom = y >= max - 260;
+        if (root.dataset.tweaks === 'on') return !nearBottom && (heroBtn ? !heroBtnVisible : y > 200);
+        return y > 520 && !nearBottom;
+      }
+      document.addEventListener('praathuis-tweaks', () => onScroll());
+
       function onScroll() {
         const y = window.scrollY;
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
         header?.classList.toggle('scrolled', y > 10);
-        root.classList.toggle('show-cta', y > 520 && y < max - 260);
+        root.classList.toggle('show-cta', wantCta(y, max));
         if (motionOn()) {
           const vh = window.innerHeight;
           for (const el of parallax) {

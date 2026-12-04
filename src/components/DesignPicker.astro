@@ -9,6 +9,10 @@ import { DESIGNS } from '../config';
       {DESIGNS.map((d) => <option value={d.id}>{d.name}</option>)}
     </select>
     <span class="picker-note" id="design-note"></span>
+    <div class="compare" role="group" aria-label="Verbeteringen vergelijken">
+      <button type="button" data-tweaks-set="off">Voor</button>
+      <button type="button" data-tweaks-set="on">Na</button>
+    </div>
     <button type="button" class="picker-motion" data-motion-toggle aria-pressed="false">
       Animaties uitzetten
     </button>
@@ -42,6 +46,32 @@ import { DESIGNS } from '../config';
     });
   }
   initPicker();
+
+  // "Voor / Na": compare the site with and without the critique improvements.
+  function initCompare() {
+    const root = document.documentElement;
+    const buttons = document.querySelectorAll('[data-tweaks-set]');
+    const sync = () =>
+      buttons.forEach((b) =>
+        b.setAttribute('aria-pressed', String(b.dataset.tweaksSet === root.dataset.tweaks))
+      );
+    buttons.forEach((b) =>
+      b.addEventListener('click', () => {
+        const on = b.dataset.tweaksSet === 'on';
+        root.dataset.tweaks = on ? 'on' : 'off';
+        try {
+          localStorage.setItem('praathuis-verbeterd', on ? '1' : '0');
+        } catch (e) {}
+        const url = new URL(location.href);
+        url.searchParams.set('verbeterd', on ? '1' : '0');
+        history.replaceState(history.state, '', url);
+        sync();
+        document.dispatchEvent(new Event('praathuis-tweaks'));
+      })
+    );
+    sync();
+  }
+  initCompare();
 </script>
 
 <style>
@@ -75,6 +105,26 @@ import { DESIGNS } from '../config';
   .picker-note {
     color: #6a5f5b;
     flex: 1 1 200px;
+  }
+  .compare {
+    display: inline-flex;
+    border: 1px solid #d8ccc7;
+    border-radius: 999px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .compare button {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 0;
+    padding: 0.25em 0.95em;
+    cursor: pointer;
+  }
+  .compare button[aria-pressed='true'] {
+    background: #3a3330;
+    color: #fff;
+    font-weight: 600;
   }
   .picker-motion {
     font: inherit;

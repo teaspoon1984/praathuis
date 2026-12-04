@@ -1380,7 +1380,7 @@ html.show-cta .sticky-cta {
   stroke-width: 2;
   stroke-linecap: round;
   opacity: 0.55;
-  animation: ripple 7s ease-in-out infinite alternate;
+  animation: water-drift 7s ease-in-out infinite alternate;
 }
 .ripples path:nth-child(2) {
   animation-delay: -2.5s;
@@ -1399,7 +1399,7 @@ html.show-cta .sticky-cta {
     opacity: 0.8;
   }
 }
-@keyframes ripple {
+@keyframes water-drift {
   from {
     transform: translateX(-14px);
   }
@@ -1426,4 +1426,169 @@ html.show-cta .sticky-cta {
 }
 .contact > p {
   max-width: none;
+}
+
+/* =====================================================================
+   "Na": improvements from the design critique (switch "Voor / Na" in the
+   design bar). Everything below only applies with data-tweaks="on".
+   ===================================================================== */
+
+/* 1. Form fields you can actually see (borders at least 3:1) and a clear focus ring */
+:root[data-tweaks='on'] {
+  --field-border: #a3877e;
+}
+:root[data-tweaks='on'][data-design='mos'] {
+  --field-border: #7f8f78;
+}
+:root[data-tweaks='on'][data-design='horizon'] {
+  --field-border: #80919a;
+}
+:root[data-tweaks='on'] .field input,
+:root[data-tweaks='on'] .field textarea {
+  background: var(--surface);
+  border-color: var(--field-border);
+}
+:root[data-tweaks='on'] .field input:focus,
+:root[data-tweaks='on'] .field textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent);
+}
+:root[data-tweaks='on'] .choices label {
+  border-color: var(--field-border);
+  background: var(--surface);
+  min-height: 44px;
+}
+:root[data-tweaks='on'] .choices label:has(input:checked) {
+  border-color: var(--accent);
+  background: var(--blush-soft);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+/* 2. Phones: smaller headline so "Maak een afspraak" is on the first screen */
+@media (max-width: 640px) {
+  :root[data-tweaks='on'] .hero-grid {
+    padding-top: 2rem;
+    gap: 1.5rem;
+  }
+  :root[data-tweaks='on'] .hero h1 {
+    font-size: 1.45rem;
+  }
+  :root[data-tweaks='on'][data-design='horizon'] .hero h1 {
+    font-size: 1.9rem;
+    line-height: 1.12;
+  }
+  :root[data-tweaks='on'] .hero .lead {
+    font-size: 1.1rem;
+  }
+  :root[data-tweaks='on'] .hero .actions {
+    margin-top: 1.1rem;
+  }
+}
+
+/* 3. Motion comes to rest: no endless loops (the breathing exercise keeps going on purpose) */
+:root[data-tweaks='on'] .blob {
+  animation-iteration-count: 2;
+}
+:root[data-tweaks='on'] .wave {
+  animation-iteration-count: 1;
+}
+:root[data-tweaks='on'] .aanbod-img img {
+  animation-iteration-count: 2;
+}
+:root[data-tweaks='on'] .hd-dots circle {
+  animation-iteration-count: 3;
+}
+:root[data-tweaks='on'] .hd-smoke {
+  animation-iteration-count: 2;
+}
+:root[data-tweaks='on'] .branch-sway {
+  animation-iteration-count: 2;
+}
+:root[data-tweaks='on'] .leaf-sway {
+  animation-iteration-count: 1, 2;
+}
+:root[data-tweaks='on'] .sun-halo,
+:root[data-tweaks='on'] .ripples path {
+  animation-iteration-count: 2;
+}
+/* The rotating "Praten …" phrases become one calm, still line */
+:root[data-tweaks='on'] .rotator {
+  display: none;
+}
+:root[data-tweaks='on'] .band-static {
+  display: flex;
+}
+
+/* 4. Horizon: the thin italic line under the headline, larger and sturdier */
+:root[data-tweaks='on'][data-design='horizon'] .hero .lead {
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+:root[data-tweaks='on'][data-design='horizon'] h3 {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* 5. One page: "Adem even mee" after the prices, not between the steps and the prices */
+:root[data-tweaks='on'] main > .s-only {
+  display: flex;
+  flex-direction: column;
+}
+:root[data-tweaks='on'] main > .s-only > .breathe {
+  order: 1;
+}
+:root[data-tweaks='on'] main > .s-only > :is(.quote, .contact) {
+  order: 2;
+}
+
+/* 6. Horizon home: meet Barbara */
+.home-intro {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+.home-intro img {
+  width: 100%;
+  max-width: 260px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+}
+.home-intro h2 {
+  margin-top: 0;
+}
+.home-intro p {
+  color: var(--muted);
+}
+@media (min-width: 760px) {
+  .home-intro {
+    grid-template-columns: 260px 1fr;
+  }
+}
+
+/* 7. "Zo verloopt een eerste gesprek" link instead of the full section again */
+.steps-link {
+  padding-block: 0 3.5rem;
+}
+.steps-link a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--blush-soft);
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+}
+.steps-link a span {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.steps-link a:hover {
+  border-color: var(--accent);
 }

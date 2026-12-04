@@ -11,6 +11,7 @@ import Quote from '../components/sections/Quote.astro';
 import Contact from '../components/sections/Contact.astro';
 import Teasers from '../components/sections/Teasers.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
+import HomeIntro from '../components/sections/HomeIntro.astro';
 ---
 
 <Layout>
@@ -30,8 +31,9 @@ import CtaBand from '../components/sections/CtaBand.astro';
 
   <!-- Multi-page designs: a short welcome that links to the other pages -->
   <div class="p-only">
+    <HomeIntro />
     <Teasers />
-    <EersteGesprek />
+    <EersteGesprek id="zo-verloopt" />
     <Breathe />
     <Quote />
     <CtaBand />

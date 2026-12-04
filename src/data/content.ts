@@ -59,6 +59,7 @@ export const coaching = [
 export const tarieven = [
   {
     title: 'Opstartgesprek',
+    cta: 'Plan een opstartgesprek',
     price: '€ 40',
     unit: 'per uur',
     text: [
@@ -68,6 +69,7 @@ export const tarieven = [
   },
   {
     title: 'Individueel gesprek',
+    cta: 'Plan een gesprek',
     price: '€ 50',
     unit: 'per uur',
     text: [
@@ -77,6 +79,7 @@ export const tarieven = [
   },
   {
     title: 'Huisbezoek',
+    cta: 'Plan een huisbezoek',
     price: '€ 60',
     unit: 'per uur + km-vergoeding',
     text: [

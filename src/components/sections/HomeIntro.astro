@@ -1,0 +1,25 @@
+---
+// "Na" only, home page of the multi-page design: meet Barbara before the four cards.
+import { Image } from 'astro:assets';
+import barbara from '../../assets/img/barbara.jpg';
+---
+
+<section class="container section home-intro t-on">
+  <Image
+    src={barbara}
+    alt="Barbara Somers"
+    widths={[260, 520]}
+    sizes="260px"
+    data-reveal="zoom"
+  />
+  <div data-reveal>
+    <p class="eyebrow">Even voorstellen</p>
+    <h2>Ik ben Barbara Somers</h2>
+    <p>
+      Met meer dan 25 jaar ervaring in het begeleiden van jongeren en volwassenen, met en zonder
+      autisme en/of ADHD, voel ik mij goed vertrouwd met zowel het neurodivergente als het
+      neurotypische brein.
+    </p>
+    <p><a href="/over-mij">Meer over mij en hoe ik werk →</a></p>
+  </div>
+</section>

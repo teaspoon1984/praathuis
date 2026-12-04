@@ -12,7 +12,10 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
   {
     showHeading && (
       <>
-        <p class="eyebrow" data-reveal>Tarieven | Afspraak</p>
+        <p class="eyebrow" data-reveal>
+          <span class="t-off">Tarieven | Afspraak</span>
+          <span class="t-on">Tarieven &amp; afspraak</span>
+        </p>
         <h2 data-reveal>Een afspraak maken</h2>
       </>
     )
@@ -34,7 +37,8 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
           </p>
           {t.text.map((p) => <p>{p}</p>)}
           <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">
-            Maak een afspraak
+            <span class="t-off">Maak een afspraak</span>
+            <span class="t-on">{t.cta}</span>
           </a>
         </article>
       ))

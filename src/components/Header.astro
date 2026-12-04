@@ -1,17 +1,18 @@
 ---
 import Logo from './Logo.astro';
 
+// `after` = the label with the critique improvements switched on ("Na"); otherwise `label`.
 const sectionLinks = [
-  { href: '/#gesprekspartner', label: 'Gesprekspartner' },
-  { href: '/#aanbod', label: 'Aanbod' },
-  { href: '/#tarieven', label: 'Tarieven | Afspraak' },
-  { href: '/#contact', label: 'Contact' },
+  { href: '/#gesprekspartner', label: 'Gesprekspartner', after: 'Over mij' },
+  { href: '/#aanbod', label: 'Aanbod', after: '' },
+  { href: '/#tarieven', label: 'Tarieven | Afspraak', after: 'Tarieven & afspraak' },
+  { href: '/#contact', label: 'Contact', after: '' },
 ];
 const pageLinks = [
-  { href: '/over-mij', label: 'Over mij' },
-  { href: '/aanbod', label: 'Aanbod' },
-  { href: '/tarieven', label: 'Tarieven | Afspraak' },
-  { href: '/contact', label: 'Contact' },
+  { href: '/over-mij', label: 'Over mij', after: '' },
+  { href: '/aanbod', label: 'Aanbod', after: '' },
+  { href: '/tarieven', label: 'Tarieven | Afspraak', after: 'Tarieven & afspraak' },
+  { href: '/contact', label: 'Contact', after: '' },
 ];
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
@@ -21,20 +22,61 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <a href="/" class="home" aria-label="Praathuis — naar de startpagina">
       <Logo class="header-logo" />
     </a>
-    <nav aria-label="Hoofdmenu" class="s-only">
-      {sectionLinks.map((l) => <a href={l.href}>{l.label}</a>)}
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="hoofdmenu">
+      <span class="menu-icon" aria-hidden="true"></span>
+      Menu
+    </button>
+    <nav aria-label="Hoofdmenu" class="s-only" id="hoofdmenu">
+      {
+        sectionLinks.map((l) => (
+          <a href={l.href}>
+            {l.after ? (
+            <>
+              <span class="t-off">{l.label}</span>
+              <span class="t-on">{l.after}</span>
+            </>
+          ) : (
+            l.label
+          )}
+          </a>
+        ))
+      }
     </nav>
     <nav aria-label="Hoofdmenu" class="p-only">
       {
         pageLinks.map((l) => (
           <a href={l.href} aria-current={path === l.href ? 'page' : undefined}>
-            {l.label}
+            {l.after ? (
+            <>
+              <span class="t-off">{l.label}</span>
+              <span class="t-on">{l.after}</span>
+            </>
+          ) : (
+            l.label
+          )}
           </a>
         ))
       }
     </nav>
   </div>
 </header>
+
+<script>
+  // Compact phone menu ("Na" only): open and close the panel.
+  const header = document.querySelector('.site-header');
+  const toggle = header?.querySelector<HTMLButtonElement>('.menu-toggle');
+  toggle?.addEventListener('click', () => {
+    const open = !header!.classList.contains('menu-open');
+    header!.classList.toggle('menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+  header?.querySelectorAll('nav a').forEach((a) =>
+    a.addEventListener('click', () => {
+      header.classList.remove('menu-open');
+      toggle?.setAttribute('aria-expanded', 'false');
+    })
+  );
+</script>
 
 <style>
   .site-header {
@@ -104,6 +146,88 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
   }
   nav a[aria-current='page'] {
     color: var(--text);
+  }
+  .menu-toggle {
+    display: none;
+  }
+
+  /* ---------- "Na": larger tap targets, compact menu on phones ---------- */
+  :global(:root[data-tweaks='on']) nav a {
+    padding-block: 0.7rem;
+  }
+  :global(:root[data-tweaks='on']) nav a::after {
+    bottom: 0.45rem;
+  }
+  @media (max-width: 640px) {
+    :global(:root[data-tweaks='on']) .inner {
+      justify-content: space-between;
+      flex-wrap: wrap;
+      min-height: 60px;
+    }
+    :global(:root[data-tweaks='on']) .home :global(.header-logo) {
+      width: 118px;
+    }
+    :global(:root[data-tweaks='on']) .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      min-height: 44px;
+      padding: 0 1rem;
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+      display: block;
+      width: 16px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      position: relative;
+    }
+    .menu-icon::before,
+    .menu-icon::after {
+      content: '';
+      position: absolute;
+      left: 0;
+    }
+    .menu-icon::before {
+      top: -5px;
+    }
+    .menu-icon::after {
+      top: 5px;
+    }
+    :global(:root[data-tweaks='on']) nav {
+      display: none;
+    }
+    :global(:root[data-tweaks='on']) .menu-open nav {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 0 16px 0.5rem;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 18px 30px -22px rgb(0 0 0 / 0.35);
+    }
+    :global(:root[data-tweaks='on']) .menu-open nav a {
+      font-size: 1.05rem;
+      padding: 0.75rem 0.25rem;
+      border-top: 1px solid var(--border);
+    }
+    :global(:root[data-tweaks='on']) .menu-open nav a::after {
+      display: none;
+    }
   }
   @media (max-width: 640px) {
     .inner {

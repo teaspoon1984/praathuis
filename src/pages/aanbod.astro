@@ -4,6 +4,7 @@ import PageHead from '../components/sections/PageHead.astro';
 import Aanbod from '../components/sections/Aanbod.astro';
 import EersteGesprek from '../components/sections/EersteGesprek.astro';
 import CtaBand from '../components/sections/CtaBand.astro';
+import StepsLink from '../components/sections/StepsLink.astro';
 ---
 
 <Layout
@@ -16,6 +17,8 @@ import CtaBand from '../components/sections/CtaBand.astro';
     intro="Om te praten over wat je bezighoudt, of voor ADHD- en autismecoaching."
   />
   <Aanbod showHeading={false} />
-  <EersteGesprek />
+  <!-- Voor: the full steps again. Na: a link to them on the home page. -->
+  <div class="t-off"><EersteGesprek /></div>
+  <StepsLink />
   <CtaBand />
 </Layout>

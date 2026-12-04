@@ -18,6 +18,7 @@ const teasers = [
     href: '/tarieven',
     icon: 'agenda',
     title: 'Tarieven | Afspraak',
+    after: 'Tarieven & afspraak',
     text: 'Opstartgesprek, individueel gesprek of huisbezoek. Plan zelf online een moment in.',
   },
   {
@@ -37,7 +38,16 @@ const teasers = [
       teasers.map((t, i) => (
         <a href={t.href} class="teaser" data-reveal style={`--delay:${i * 0.12}s`}>
           <Icon name={t.icon} />
-          <h3>{t.title}</h3>
+          <h3>
+            {'after' in t ? (
+              <>
+                <span class="t-off">{t.title}</span>
+                <span class="t-on">{t.after}</span>
+              </>
+            ) : (
+              t.title
+            )}
+          </h3>
           <p>{t.text}</p>
           <span class="teaser-more" aria-hidden="true">
             Lees meer →
