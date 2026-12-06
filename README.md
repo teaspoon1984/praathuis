@@ -32,7 +32,7 @@ the message filled in.
 All motion is slow and gentle, and can be switched off by visitors ("Animaties uitzetten" in the
 footer). It is also off automatically for visitors whose device asks for reduced motion.
 
-- Hero: drifting colour clouds, headline lines rising in, the hero image (see below), sliding waves.
+- Hero: drifting colour clouds, headline lines rising in, the photo revealing in its frame, sliding waves.
 - Band: the "Praten …" phrases rotate one at a time.
 - Menu: opens as a calm full-screen page; the links rise in one by one.
 - "Goed om te weten": the icons draw themselves when they come into view.
@@ -46,19 +46,24 @@ The site uses **Roze huis** (soft pink) with **Fraunces** for headings. The menu
 the logo without its tagline (`<Logo tagline={false} />`) and a **Menu** button that opens a
 full-screen menu (`src/components/Header.astro`, a native `<dialog>`: Esc closes it, focus stays inside).
 
-The design bar offers three options for the image next to the headline:
+The design bar offers three photos for the image next to the headline, each in its own frame
+(all from Unsplash, free to use under the Unsplash licence):
 
-| Link | Image |
+| Link | Photo |
 | --- | --- |
-| `/?ontwerp=deur` | Photo: a pink front door in an arch (`src/assets/img/deur.jpg`, Unsplash licence) |
-| `/?ontwerp=ontwarren` | Animation: a tangled line that unwinds into one calm line |
-| `/?ontwerp=samen` | Animation: two soft circles drift together and overlap |
+| `/?ontwerp=deur` | A pink front door, in an arch with a thin outline (`deur.jpg`) |
+| `/?ontwerp=stoel` | A pink velvet armchair, in a soft organic shape (`stoel.jpg`) |
+| `/?ontwerp=kopje` | Hands around a pink cup, in a circle with a drawn ring (`kopje.jpg`) |
 
 - Options are listed in `src/config.ts`; once Barbara has chosen, set `DEFAULT_HERO` to it and
-  `SHOW_DESIGN_PICKER` to `false`. Each animation plays once and then rests.
-- "Herken je dit?" (`Herkenbaar.astro`): visitors tap statements they recognise and get a short,
-  reassuring answer with a link to book or ask a question. Nothing is stored or sent.
-  The statements (`herkenbaar` in `content.ts`) are placeholder copy.
+  `SHOW_DESIGN_PICKER` to `false`. Each reveal plays once and then rests.
+- Spacing: every section uses the same `--space` above and below (`src/styles/sections.css`);
+  two sections on the same background share it instead of stacking it.
+- "Herken je dit?" (`Herkenbaar.astro`): visitors tap statements they recognise and get an answer
+  that matches exactly what they chose: one statement gives its own answer (`antwoord`); several
+  give an opening line for that number (`herkenbaarSamen`) plus a short line per statement (`kort`),
+  in the order tapped. No two choices give the same answer. Nothing is stored or sent.
+  All of this is placeholder copy in `content.ts`.
 - Placeholder copy: `stappen` and `goedOmTeWeten` in `content.ts`.
 
 ## Voor / Na (design critique improvements)

@@ -1,21 +1,21 @@
-// The site uses the "Roze huis" design. The design bar offers three options for the image
-// next to the headline at the top of the page:
+// The site uses the "Roze huis" design. The design bar offers three photos for the image
+// next to the headline at the top of the page, each in its own soft frame.
 // Once Barbara has chosen: set DEFAULT_HERO to her choice and SHOW_DESIGN_PICKER to false.
 export const DESIGNS = [
   {
     id: 'deur',
     name: 'Foto: roze voordeur',
-    note: 'Een roze voordeur die op een kier gaat · welkom binnen',
+    note: 'Een roze voordeur in een boog · welkom binnen',
   },
   {
-    id: 'ontwarren',
-    name: 'Animatie: ontwarren',
-    note: 'Een warrige lijn die zich rustig ontwart tot één kalme lijn',
+    id: 'stoel',
+    name: 'Foto: roze zetel',
+    note: 'Een zachte roze zetel in een organische vorm · neem plaats',
   },
   {
-    id: 'samen',
-    name: 'Animatie: samen',
-    note: 'Twee zachte cirkels die naar elkaar toe drijven',
+    id: 'kopje',
+    name: 'Foto: warm kopje',
+    note: 'Handen rond een roze kopje in een cirkel · even stilstaan',
   },
 ] as const;
 

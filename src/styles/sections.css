@@ -243,9 +243,19 @@ html.no-motion .band-static {
   }
 }
 
-/* ================= Sections ================= */
+/* ================= Sections =================
+   One rhythm for the whole page: every section has --space above and below its
+   content. Two sections on the same background share that space instead of
+   stacking it, so the gap between them is the same as everywhere else. */
+:root {
+  --space: clamp(3.5rem, 7vw, 5rem);
+}
 .section {
-  padding-block: 4.5rem;
+  padding-block: var(--space);
+}
+.section + .section,
+.herkenbaar ~ .aanbod > .section {
+  padding-top: 0;
 }
 h2 {
   font-size: clamp(1.6rem, 3.5vw, 2.2rem);
@@ -259,6 +269,9 @@ h3 {
 .split {
   display: grid;
   gap: 2.5rem;
+}
+.split > div > :last-child {
+  margin-bottom: 0;
 }
 @media (min-width: 860px) {
   .split {
@@ -324,7 +337,7 @@ h3 {
   transition: background-color 0.6s ease;
 }
 .aanbod .section {
-  padding-bottom: 3rem;
+  padding-bottom: var(--space);
 }
 .aanbod-grid {
   display: grid;
@@ -928,55 +941,56 @@ html.show-cta .sticky-cta {
     stroke-dashoffset: 0;
   }
 }
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-
 /* =====================================================================
-   The image next to the headline: three options, chosen in the design
-   bar (data-hero on <html>). Every animation plays once and then rests.
+   The image next to the headline: three photos, chosen in the design
+   bar (data-hero on <html>), each in its own soft frame. Every animation
+   plays once and then rests.
    ===================================================================== */
 .hero-img {
   min-width: 0;
 }
-.hero-door,
-.hero-untangle,
-.hero-together {
+.hero-photo {
   display: none;
+  position: relative;
+  margin: 0 auto;
 }
-:root[data-hero='deur'] .hero-door,
-:root[data-hero='ontwarren'] .hero-untangle,
-:root[data-hero='samen'] .hero-together {
+:root[data-hero='deur'] .photo-deur,
+:root[data-hero='stoel'] .photo-stoel,
+:root[data-hero='kopje'] .photo-kopje {
   display: block;
 }
-
-/* ---------- Foto: a pink front door, framed as an arch ---------- */
-.hero-door {
-  --arch: 50% 50% var(--radius) var(--radius) / 37.5% 37.5% var(--radius) var(--radius);
+.photo-frame {
   position: relative;
-  width: min(100%, 380px);
-  margin-inline: auto;
-  padding: 0 0 20px 20px;
-}
-.door-photo {
-  position: relative;
-  aspect-ratio: 3 / 4;
-  border-radius: var(--arch);
   overflow: hidden;
   box-shadow: 0 34px 60px -38px rgb(154 93 76 / 0.6);
-  animation: door-in 1.6s 0.3s var(--ease) both;
+  animation: photo-in 1.6s 0.3s var(--ease) both;
 }
-.door-photo img {
+.photo-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: door-settle 3s 0.3s var(--ease) both;
+  animation: photo-settle 3s 0.3s var(--ease) both;
+}
+@keyframes photo-settle {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+/* ---------- Foto: a pink front door, framed as an arch ---------- */
+.photo-deur {
+  --arch: 50% 50% var(--radius) var(--radius) / 37.5% 37.5% var(--radius) var(--radius);
+  width: min(100%, 380px);
+  padding: 0 0 20px 20px;
+}
+.photo-deur .photo-frame {
+  aspect-ratio: 3 / 4;
+  border-radius: var(--arch);
+  animation-name: door-in;
 }
 /* A thin arch drawn just behind the photo */
-.door-arch {
+.photo-deur .photo-line {
   position: absolute;
   left: 0;
   bottom: 0;
@@ -994,104 +1008,99 @@ html.show-cta .sticky-cta {
     clip-path: inset(0 0 0 0);
   }
 }
-@keyframes door-settle {
+
+/* ---------- Foto: a pink armchair, in a soft organic shape ---------- */
+.photo-stoel {
+  --blob: 60% 40% 38% 62% / 44% 36% 64% 56%;
+  width: min(100%, 400px);
+  padding: 22px 22px 0 0;
+}
+.photo-stoel .photo-frame {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--blob);
+  animation-name: blob-in;
+}
+.photo-stoel .photo-frame img {
+  object-position: 40% 70%;
+}
+/* A blush shape that settles in behind it, a little higher and to the right */
+.photo-stoel .photo-line {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: calc(100% - 22px);
+  aspect-ratio: 4 / 5;
+  border-radius: 56% 44% 52% 48% / 46% 56% 44% 54%;
+  background: linear-gradient(150deg, var(--blush), var(--blob-3));
+  opacity: 0.85;
+  animation: rise 1.2s 1s var(--ease) both;
+}
+@keyframes blob-in {
   from {
-    transform: scale(1.12);
+    opacity: 0;
+    transform: scale(0.92);
+    border-radius: 50%;
   }
 }
 
-/* ---------- Animatie: ontwarren — a tangle that becomes one calm line ---------- */
-.hero-untangle {
-  width: min(100%, 500px);
-  margin-inline: auto;
+/* ---------- Foto: hands around a warm cup, in a circle ---------- */
+.photo-kopje {
+  width: min(100%, 420px);
+  padding: 14px;
 }
-.untangle {
-  display: block;
+.photo-kopje .photo-frame {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation-name: circle-in;
+}
+.photo-kopje .photo-frame img {
+  object-position: 62% 38%;
+}
+/* A thin ring that draws itself around the photo */
+.photo-ring {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
+  height: 100%;
   overflow: visible;
+  transform: rotate(-60deg);
 }
-.untangle-line {
+.photo-ring circle {
   fill: none;
-  stroke: var(--accent);
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke: var(--terracotta);
+  stroke-width: 0.5;
   stroke-dasharray: 1;
-  stroke-dashoffset: 0;
-  animation: draw 4.6s 0.4s cubic-bezier(0.37, 0.1, 0.25, 1) both;
+  animation: draw 2.2s 1.1s var(--ease) both;
 }
-.untangle-dot {
-  fill: var(--terracotta);
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: dot-in 0.9s 4.6s var(--ease) both;
+/* A small blush circle resting against it */
+.photo-dot {
+  position: absolute;
+  right: 2%;
+  bottom: 6%;
+  z-index: 1;
+  width: 22%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(150deg, var(--blush), var(--blob-3));
+  box-shadow: 0 16px 30px -18px rgb(154 93 76 / 0.6);
+  animation: rise 1.2s 1.6s var(--ease) both;
 }
-@keyframes dot-in {
+@keyframes circle-in {
   from {
-    opacity: 0;
-    transform: scale(0);
+    clip-path: circle(0% at 50% 50%);
   }
-}
-
-/* ---------- Animatie: samen — two soft circles drift together ---------- */
-.hero-together {
-  width: min(100%, 440px);
-  margin-inline: auto;
-}
-.together {
-  display: block;
-  width: 100%;
-  height: auto;
-  overflow: visible;
-}
-.together {
-  isolation: isolate;
-}
-.tg-left,
-.tg-right {
-  mix-blend-mode: multiply;
-}
-.tg-left {
-  animation: tg-left 3.4s 0.3s cubic-bezier(0.25, 0.1, 0.2, 1) both;
-}
-.tg-right {
-  animation: tg-right 3.4s 0.3s cubic-bezier(0.25, 0.1, 0.2, 1) both;
-}
-.tg-ring {
-  fill: none;
-  stroke: var(--accent);
-  stroke-width: 1.5;
-  opacity: 0.4;
-  stroke-dasharray: 1;
-  animation: draw 2.6s 2.2s var(--ease) both;
-}
-@keyframes tg-left {
-  from {
-    transform: translateX(-80px);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
-  }
-}
-@keyframes tg-right {
-  from {
-    transform: translateX(80px);
-    opacity: 0;
-  }
-  30% {
-    opacity: 1;
+  to {
+    clip-path: circle(50% at 50% 50%);
   }
 }
 
 @media (max-width: 859px) {
-  .hero-door {
+  .photo-deur {
     width: min(78%, 300px);
   }
-  .hero-untangle,
-  .hero-together {
-    width: min(100%, 380px);
+  .photo-stoel,
+  .photo-kopje {
+    width: min(82%, 320px);
   }
 }
 
@@ -1100,8 +1109,9 @@ html.show-cta .sticky-cta {
    ===================================================================== */
 .herkenbaar {
   background: var(--blush-soft);
-  padding-block: clamp(3.5rem, 8vw, 5.5rem);
+  padding-block: var(--space);
 }
+/* One column: the question, then the statements to tap, then the answer */
 .herkenbaar-inner {
   display: grid;
   gap: 1.75rem;
@@ -1112,18 +1122,6 @@ html.show-cta .sticky-cta {
 .herkenbaar-head p:last-child {
   color: var(--muted);
   margin: 0;
-}
-@media (min-width: 900px) {
-  .herkenbaar-inner {
-    grid-template-columns: 1fr 1.45fr;
-    column-gap: 4rem;
-    align-items: start;
-  }
-  .herkenbaar-head {
-    grid-row: span 2;
-    position: sticky;
-    top: 110px;
-  }
 }
 .chips {
   list-style: none;
@@ -1205,14 +1203,41 @@ html.show-cta .sticky-cta {
   border-radius: var(--radius);
   box-shadow: 0 20px 40px -34px rgb(154 93 76 / 0.6);
 }
+.answer-body {
+  display: grid;
+  gap: 0.9rem;
+}
+.answer-body.is-new {
+  animation: rise 0.6s var(--ease) both;
+}
 .answer-text {
   margin: 0;
+  max-width: 44rem;
   font-family: var(--serif);
   font-size: 1.25rem;
   line-height: 1.45;
 }
-.answer-text.is-new {
-  animation: rise 0.6s var(--ease) both;
+.answer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.answer-list li {
+  position: relative;
+  padding-left: 1.4rem;
+}
+.answer-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--terracotta);
+  opacity: 0.75;
 }
 .answer-actions {
   display: flex;
