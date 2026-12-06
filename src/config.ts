@@ -1,21 +1,22 @@
 // The site uses the "Roze huis" design. The design bar offers three photos for the image
-// next to the headline at the top of the page, each in its own soft frame.
+// next to the headline at the top of the page, each in its own soft frame and with its own
+// kind of menu: deur = full-screen page, stoel = dropdown, kopje = side panel.
 // Once Barbara has chosen: set DEFAULT_HERO to her choice and SHOW_DESIGN_PICKER to false.
 export const DESIGNS = [
   {
     id: 'deur',
     name: 'Foto: roze voordeur',
-    note: 'Een roze voordeur in een boog · welkom binnen',
+    note: 'Een roze voordeur in een boog · menu als volledige pagina',
   },
   {
     id: 'stoel',
     name: 'Foto: roze zetel',
-    note: 'Een zachte roze zetel in een organische vorm · neem plaats',
+    note: 'Een roze zetel in een zachte vorm · menu klapt open onder de knop',
   },
   {
     id: 'kopje',
     name: 'Foto: warm kopje',
-    note: 'Handen rond een roze kopje in een cirkel · even stilstaan',
+    note: 'Handen rond een roze kopje in een cirkel · menu schuift rond open',
   },
 ] as const;
 

@@ -34,7 +34,7 @@ footer). It is also off automatically for visitors whose device asks for reduced
 
 - Hero: drifting colour clouds, headline lines rising in, the photo revealing in its frame, sliding waves.
 - Band: the "Praten …" phrases rotate one at a time.
-- Menu: opens as a calm full-screen page; the links rise in one by one.
+- Menu: a full-screen page, a dropdown or a side panel (depends on the photo); the links rise in one by one.
 - "Goed om te weten": the icons draw themselves when they come into view.
 - Scroll reveals: add `data-reveal` (fade up), `data-reveal="left"`, `"right"`, `"zoom"` or
   `"unveil"` to any element. Add `style="--delay:0.2s"` to stagger it.
@@ -55,6 +55,10 @@ The design bar offers three photos for the image next to the headline, each in i
 | `/?ontwerp=stoel` | A pink velvet armchair, in a soft organic shape (`stoel.jpg`) |
 | `/?ontwerp=kopje` | Hands around a pink cup, in a circle with a drawn ring (`kopje.jpg`) |
 
+- Each photo also comes with its own menu (`src/components/Header.astro`, one `<dialog>`
+  styled three ways): the door opens a **full-screen page**, the armchair a **dropdown** that
+  unfolds from the Menu button, the cup a **side panel** that opens as a circle from the button.
+  A click on the dimmed page beside the dropdown or panel closes it; Esc always does.
 - Options are listed in `src/config.ts`; once Barbara has chosen, set `DEFAULT_HERO` to it and
   `SHOW_DESIGN_PICKER` to `false`. Each reveal plays once and then rests.
 - Spacing: every section uses the same `--space` above and below (`src/styles/sections.css`);

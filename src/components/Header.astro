@@ -70,8 +70,24 @@ const links = [
 <script>
   const menu = document.querySelector<HTMLDialogElement>('#menu');
   const opener = document.querySelector<HTMLButtonElement>('.menu-open');
-  opener?.addEventListener('click', () => menu?.showModal());
+  opener?.addEventListener('click', () => {
+    if (!menu || !opener) return;
+    menu.showModal();
+    // Where the Menu button is, so the dropdown and the round reveal start from it
+    const b = opener.getBoundingClientRect();
+    const d = menu.getBoundingClientRect();
+    menu.style.setProperty('--btn-top', `${b.top}px`);
+    menu.style.setProperty('--btn-right', `${document.documentElement.clientWidth - b.right}px`);
+    menu.style.setProperty('--btn-x', `${b.left + b.width / 2 - d.left}px`);
+    menu.style.setProperty('--btn-y', `${b.top + b.height / 2 - d.top}px`);
+  });
   menu?.querySelector('.menu-close')?.addEventListener('click', () => menu.close());
+  // A click beside the dropdown or side panel (on the dimmed page) closes it
+  menu?.addEventListener('click', (e) => {
+    const r = menu.getBoundingClientRect();
+    const out = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    if (out && e.target === menu) menu.close();
+  });
   // Choosing a link closes the menu; focus returns to the Menu button.
   menu?.querySelectorAll('a[href^="/#"]').forEach((a) => a.addEventListener('click', () => menu.close()));
   menu?.addEventListener('close', () => opener?.focus({ preventScroll: true }));
@@ -305,6 +321,133 @@ const links = [
   .menu-contact a:hover {
     color: var(--accent);
     text-decoration: underline;
+  }
+
+  /* =====================================================================
+     The menu takes its form from the photo chosen in the design bar:
+     deur = full-screen page (above), stoel = dropdown, kopje = side panel.
+     ===================================================================== */
+
+  /* ---------- Roze zetel: a dropdown that unfolds from the Menu button ---------- */
+  :global(:root[data-hero='stoel']) .menu {
+    position: fixed;
+    inset: calc(var(--btn-top, 14px) - 10px) calc(var(--btn-right, 16px) - 10px) auto auto;
+    width: min(400px, calc(100% - 20px));
+    height: auto;
+    max-height: calc(100dvh - 20px);
+    border: 1px solid var(--border);
+    border-radius: 28px;
+    box-shadow: 0 34px 70px -34px rgb(110 60 50 / 0.5);
+  }
+  :global(:root[data-hero='stoel']) .menu::backdrop {
+    background: rgb(60 35 30 / 0.16);
+  }
+  :global(:root[data-hero='stoel']) .menu[open] {
+    animation: drop-in 0.55s var(--ease) both;
+  }
+  @keyframes drop-in {
+    from {
+      clip-path: inset(0 0 100% 55% round 28px);
+    }
+    to {
+      clip-path: inset(0 0 0 0 round 28px);
+    }
+  }
+  :global(:root[data-hero='stoel']) .menu-glow,
+  :global(:root[data-hero='stoel']) .menu-top .home,
+  :global(:root[data-hero='stoel']) .menu-side .eyebrow {
+    display: none;
+  }
+  /* The close button sits exactly where the Menu button was */
+  :global(:root[data-hero='stoel']) .menu-top {
+    width: auto;
+    min-height: 0;
+    padding: 10px 10px 0;
+    justify-content: flex-end;
+  }
+  :global(:root[data-hero='stoel']) .menu-body {
+    width: auto;
+    grid-template-columns: 1fr;
+    gap: 1.4rem;
+    padding: 0.25rem 1.6rem 1.6rem;
+  }
+  :global(:root[data-hero='stoel']) .menu-links a {
+    font-size: clamp(1.05rem, 4.6vw, 1.2rem);
+    padding: 0.6rem 0;
+  }
+  :global(:root[data-hero='stoel']) .menu-contact {
+    font-size: 0.92rem;
+  }
+
+  /* ---------- Warm kopje: a side panel that opens as a circle from the button ---------- */
+  :global(:root[data-hero='kopje']) .menu {
+    position: fixed;
+    inset: 0 0 0 auto;
+    width: min(440px, calc(100% - 28px));
+    height: 100%;
+    border-radius: 36px 0 0 36px;
+    box-shadow: -30px 0 70px -40px rgb(110 60 50 / 0.5);
+  }
+  :global(:root[data-hero='kopje']) .menu[open] {
+    display: flex;
+    flex-direction: column;
+    animation: circle-open 0.9s var(--ease) both;
+  }
+  :global(:root[data-hero='kopje']) .menu::backdrop {
+    background: rgb(60 35 30 / 0.22);
+    backdrop-filter: blur(3px);
+  }
+  @keyframes circle-open {
+    from {
+      clip-path: circle(0 at var(--btn-x, 90%) var(--btn-y, 36px));
+    }
+    to {
+      clip-path: circle(160% at var(--btn-x, 90%) var(--btn-y, 36px));
+    }
+  }
+  /* A soft blush circle resting in the bottom corner, like the one beside the photo */
+  :global(:root[data-hero='kopje']) .menu-glow {
+    position: absolute;
+    inset: auto 0 0 auto;
+    width: 220px;
+    border-radius: 0;
+    background: radial-gradient(circle at 100% 100%, var(--blush) 0 68%, transparent 68.5%);
+    opacity: 0.6;
+  }
+  :global(:root[data-hero='kopje']) .menu-top,
+  :global(:root[data-hero='kopje']) .menu-body {
+    width: auto;
+    margin-inline: 0;
+    padding-inline: clamp(1.25rem, 5vw, 2rem);
+  }
+  :global(:root[data-hero='kopje']) .menu-body {
+    flex: 1;
+    grid-template-columns: 1fr;
+    align-content: space-between;
+    gap: 2rem;
+    padding-block: 1.5rem 2rem;
+  }
+  :global(:root[data-hero='kopje']) .menu-links li {
+    border-bottom: 0;
+  }
+  :global(:root[data-hero='kopje']) .menu-links a {
+    font-size: clamp(1.1rem, 5.2vw, 1.7rem);
+    gap: 0.8rem;
+    padding: 0.45rem 0;
+  }
+  /* Numbers become small round badges */
+  :global(:root[data-hero='kopje']) .menu-num {
+    display: inline-grid;
+    place-items: center;
+    flex: none;
+    width: 1.85rem;
+    height: 1.85rem;
+    min-width: 0;
+    align-self: center;
+    border: 1.5px solid var(--terracotta);
+    border-radius: 50%;
+    font-size: 0.7rem;
+    letter-spacing: 0;
   }
 </style>
 
