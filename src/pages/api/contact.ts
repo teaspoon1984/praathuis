@@ -9,9 +9,14 @@
 // so pressing "reply" answers them directly.
 import type { APIRoute } from 'astro';
 import nodemailer from 'nodemailer';
-import { EMAIL } from '../../data/content';
+// The recipient comes from the editor's contact details. The file is bundled into the function when
+// the site is built (every save in the editor rebuilds), because content files aren't available
+// to the function at runtime.
+import gegevens from '../../content/site/gegevens.yaml?raw';
 
 export const prerender = false;
+
+const EMAIL = gegevens.match(/^email:\s*['"]?([^'"\s#]+)/m)?.[1] ?? '';
 
 const LIMITS = { short: 120, message: 5000 };
 const oneLine = (v: FormDataEntryValue | null, max = LIMITS.short) =>
@@ -22,7 +27,7 @@ const json = (status: number, body: object) =>
 export const POST: APIRoute = async ({ request }) => {
   const user = process.env.SMTP_USER;
   const pass = process.env.SMTP_PASS;
-  if (!user || !pass) return json(503, { error: 'not-configured' });
+  if (!user || !pass || !EMAIL) return json(503, { error: 'not-configured' });
 
   let data: FormData;
   try {
