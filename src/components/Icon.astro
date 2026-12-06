@@ -1,7 +1,7 @@
 ---
 // Simple line icons. Strokes use pathLength=1 so they can "draw" themselves.
 interface Props {
-  name: 'persoon' | 'praten' | 'agenda' | 'brief';
+  name: 'persoon' | 'praten' | 'agenda' | 'brief' | 'kopje' | 'duo' | 'vraag';
 }
 const { name } = Astro.props;
 const paths: Record<Props['name'], string[]> = {
@@ -12,6 +12,22 @@ const paths: Record<Props['name'], string[]> = {
   ],
   agenda: ['M10 14 H54 V54 H10 Z', 'M10 26 H54', 'M22 8 V18', 'M42 8 V18', 'M20 36 H26 M30 36 H36 M40 36 H46 M20 44 H26 M30 44 H36'],
   brief: ['M8 16 H56 V50 H8 Z', 'M8 18 L32 36 L56 18'],
+  kopje: [
+    'M12 26 H46 V38 C46 47 39 54 30 54 H28 C19 54 12 47 12 38 Z',
+    'M46 30 H50 A6 6 0 0 1 50 42 H45',
+    'M22 18 C20 15 24 13 22 9 M32 18 C30 15 34 13 32 9',
+  ],
+  duo: [
+    'M22 28 A8 8 0 1 0 22 12 A8 8 0 1 0 22 28',
+    'M6 52 C6 41 13 34 22 34 C28 34 32 37 35 41',
+    'M44 32 A7 7 0 1 0 44 18 A7 7 0 1 0 44 32',
+    'M32 52 C32 43 37 37 44 37 C52 37 58 43 58 52',
+  ],
+  vraag: [
+    'M32 8 C45 8 56 17 56 29 C56 41 45 50 32 50 C29 50 26 49 23 48 L12 54 L15 44 C10 40 8 35 8 29 C8 17 19 8 32 8 Z',
+    'M26 24 C26 20 29 18 32 18 C35 18 38 20 38 24 C38 28 32 29 32 33',
+    'M32 39 V40',
+  ],
 };
 ---
 

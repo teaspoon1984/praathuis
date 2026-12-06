@@ -3,12 +3,11 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import DesignPicker from '../components/DesignPicker.astro';
 import StickyCta from '../components/StickyCta.astro';
-import { DEFAULT_DESIGN, DESIGNS, IMPROVEMENTS_DEFAULT, SHOW_DESIGN_PICKER } from '../config';
+import { DEFAULT_HERO, DESIGNS, IMPROVEMENTS_DEFAULT, SHOW_DESIGN_PICKER } from '../config';
 import '../styles/global.css';
 import '../styles/sections.css';
 
-const structures = Object.fromEntries(DESIGNS.map((d) => [d.id, d.structure]));
-const defaultStructure = structures[DEFAULT_DESIGN];
+const heroIds = DESIGNS.map((d) => d.id);
 
 interface Props {
   title?: string;
@@ -24,8 +23,9 @@ const {
 <!doctype html>
 <html
   lang="nl"
-  data-design={DEFAULT_DESIGN}
-  data-structure={defaultStructure}
+  data-design="portret"
+  data-structure="single"
+  data-hero={DEFAULT_HERO}
   data-tweaks={IMPROVEMENTS_DEFAULT ? 'on' : 'off'}
 >
   <head>
@@ -54,16 +54,13 @@ const {
     </script>
     {
       SHOW_DESIGN_PICKER && (
-        <script is:inline define:vars={{ structures }}>
-          // Apply the design from ?ontwerp=… or the last one picked, before the page paints.
+        <script is:inline define:vars={{ heroIds }}>
+          // Apply the hero option from ?ontwerp=… or the last one picked, before the page paints.
           var d = new URLSearchParams(location.search).get('ontwerp');
           try {
-            if (!d) d = localStorage.getItem('praathuis-ontwerp');
+            if (!d) d = localStorage.getItem('praathuis-hero');
           } catch (e) {}
-          if (structures[d]) {
-            document.documentElement.dataset.design = d;
-            document.documentElement.dataset.structure = structures[d];
-          }
+          if (heroIds.indexOf(d) > -1) document.documentElement.dataset.hero = d;
           // "Voor / Na" comparison: ?verbeterd=1 or 0, else the last choice.
           var v = new URLSearchParams(location.search).get('verbeterd');
           try {
@@ -92,7 +89,7 @@ const {
       // ---------- No widows ----------
       // Join the last two words of each text block with a non-breaking space, so a
       // single word never ends up alone on the last line.
-      const NO_WIDOW = 'main p, main li, main h1, main h2, main h3, main .line, main address, main legend, main label, footer p';
+      const NO_WIDOW = 'main p, main li, main h1, main h2, main h3, main h4, main .line, main address, main legend, main label, footer p';
       document.querySelectorAll<HTMLElement>(NO_WIDOW).forEach((el) => {
         if (el.matches('h1') && el.querySelector('.line')) return;
         const texts: Text[] = [];

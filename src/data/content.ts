@@ -111,7 +111,29 @@ export const stappen = [
 
 // PLACEHOLDER COPY
 export const goedOmTeWeten = [
-  'Je hoeft niets voor te bereiden.',
-  'Je mag iemand meenemen als je dat prettig vindt.',
-  'Twijfel je nog? Stel gerust eerst een vraag.',
+  {
+    icon: 'kopje',
+    title: 'Niets voorbereiden',
+    text: 'Je hoeft niets klaar te hebben. We beginnen gewoon bij waar jij nu staat.',
+  },
+  {
+    icon: 'duo',
+    title: 'Neem gerust iemand mee',
+    text: 'Voelt dat prettiger? Dan mag je iemand meenemen naar het eerste gesprek.',
+  },
+  {
+    icon: 'vraag',
+    title: 'Eerst een vraag? Prima',
+    text: 'Twijfel je nog? Stel gerust eerst een vraag, zonder dat je meteen iets vastlegt.',
+  },
+] as const;
+
+// PLACEHOLDER COPY — "Herken je dit?": short statements a visitor can tap.
+export const herkenbaar = [
+  'Mijn hoofd staat nooit stil',
+  'Na een drukke dag ben ik helemaal op',
+  'Ik verlies snel het overzicht',
+  "Ik lig 's nachts te piekeren",
+  'Ik voel me vaak anders dan anderen',
+  'Ik weet niet goed waar ik moet beginnen',
 ];

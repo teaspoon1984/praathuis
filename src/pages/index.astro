@@ -3,39 +3,22 @@ import Layout from '../layouts/Layout.astro';
 import Hero from '../components/sections/Hero.astro';
 import Band from '../components/sections/Band.astro';
 import Gesprekspartner from '../components/sections/Gesprekspartner.astro';
+import Herkenbaar from '../components/sections/Herkenbaar.astro';
 import Aanbod from '../components/sections/Aanbod.astro';
-import Breathe from '../components/sections/Breathe.astro';
 import EersteGesprek from '../components/sections/EersteGesprek.astro';
 import Tarieven from '../components/sections/Tarieven.astro';
 import Quote from '../components/sections/Quote.astro';
 import Contact from '../components/sections/Contact.astro';
-import Teasers from '../components/sections/Teasers.astro';
-import CtaBand from '../components/sections/CtaBand.astro';
-import HomeIntro from '../components/sections/HomeIntro.astro';
 ---
 
 <Layout>
   <Hero />
   <Band />
-
-  <!-- One-page designs: everything on this page -->
-  <div class="s-only">
-    <Gesprekspartner />
-    <Aanbod />
-    <EersteGesprek id="eerste-gesprek" />
-    <Breathe />
-    <Tarieven />
-    <Quote />
-    <Contact />
-  </div>
-
-  <!-- Multi-page designs: a short welcome that links to the other pages -->
-  <div class="p-only">
-    <HomeIntro />
-    <Teasers />
-    <EersteGesprek id="zo-verloopt" />
-    <Breathe />
-    <Quote />
-    <CtaBand />
-  </div>
+  <Gesprekspartner />
+  <Herkenbaar />
+  <Aanbod />
+  <EersteGesprek id="eerste-gesprek" />
+  <Tarieven />
+  <Quote />
+  <Contact />
 </Layout>

@@ -1,0 +1,69 @@
+---
+import { herkenbaar, BOOKING_URL } from '../../data/content';
+---
+
+<!-- "Herken je dit?": visitors tap the statements that fit them and get a short,
+     reassuring answer. Nothing is stored or sent anywhere. -->
+<section id="herkenbaar" class="herkenbaar" aria-labelledby="herkenbaar-title">
+  <div class="container herkenbaar-inner">
+    <div class="herkenbaar-head">
+      <p class="eyebrow" data-reveal>Even checken</p>
+      <h2 id="herkenbaar-title" data-reveal>Herken je dit?</h2>
+      <p data-reveal>
+        Tik aan wat bij jou past. Er is geen goed of fout antwoord, en niemand ziet wat je kiest.
+      </p>
+    </div>
+
+    <ul class="chips" role="list" data-reveal>
+      {
+        herkenbaar.map((zin, i) => (
+          <li style={`--i:${i}`}>
+            <button type="button" class="chip" aria-pressed="false">
+              <span class="chip-mark" aria-hidden="true" />
+              {zin}
+            </button>
+          </li>
+        ))
+      }
+    </ul>
+
+    <div class="herkenbaar-answer" data-reveal>
+      <p
+        class="answer-text"
+        aria-live="polite"
+        data-a1="Je bent zeker niet de enige. Hier kunnen we samen naar kijken, in jouw&nbsp;tempo."
+        data-a3="Dat is veel om te dragen. Je hoeft het niet alleen uit te&nbsp;zoeken."
+      >
+        Zit er iets bij dat je herkent? Dan ben je hier op de juiste plek.
+      </p>
+      <div class="answer-actions">
+        <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">Plan een eerste gesprek</a>
+        <a href="#contact" class="answer-link">Of stel eerst een vraag</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.herkenbaar').forEach((section) => {
+    const answer = section.querySelector<HTMLElement>('.answer-text');
+    const chips = [...section.querySelectorAll<HTMLButtonElement>('.chip')];
+    const first = answer?.textContent?.trim() ?? '';
+    const update = () => {
+      if (!answer) return;
+      const n = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').length;
+      const text = n === 0 ? first : n < 3 ? answer.dataset.a1 : answer.dataset.a3;
+      if (answer.textContent?.trim() === text) return;
+      answer.textContent = text ?? first;
+      answer.classList.remove('is-new');
+      void answer.offsetWidth;
+      answer.classList.add('is-new');
+    };
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        chip.setAttribute('aria-pressed', String(chip.getAttribute('aria-pressed') !== 'true'));
+        update();
+      })
+    );
+  });
+</script>

@@ -1,0 +1,24 @@
+---
+// "Samen": two soft circles drift towards each other until they overlap, then rest.
+---
+
+<svg class="together" viewBox="0 0 440 320" aria-hidden="true">
+  <defs>
+    <radialGradient id="tg-a" cx="35%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#fde4dc"></stop>
+      <stop offset="1" stop-color="#f0bdb0"></stop>
+    </radialGradient>
+    <radialGradient id="tg-b" cx="65%" cy="35%" r="75%">
+      <stop offset="0" stop-color="#fbe9d6"></stop>
+      <stop offset="1" stop-color="#edc7d9"></stop>
+    </radialGradient>
+  </defs>
+  <g class="tg-left">
+    <circle cx="180" cy="160" r="104" fill="url(#tg-a)"></circle>
+    <circle class="tg-ring" cx="180" cy="160" r="116" pathLength="1"></circle>
+  </g>
+  <g class="tg-right">
+    <circle cx="260" cy="160" r="104" fill="url(#tg-b)"></circle>
+    <circle class="tg-ring" cx="260" cy="160" r="116" pathLength="1"></circle>
+  </g>
+</svg>

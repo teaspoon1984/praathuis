@@ -1,13 +1,8 @@
 @import '@fontsource-variable/inter';
-@import '@fontsource/noto-serif/400.css';
-@import '@fontsource/noto-serif/400-italic.css';
-@import '@fontsource/noto-serif/600.css';
 @import '@fontsource-variable/fraunces';
-@import '@fontsource/cormorant-garamond/500.css';
-@import '@fontsource/cormorant-garamond/500-italic.css';
-@import '@fontsource/cormorant-garamond/600.css';
+@import '@fontsource-variable/fraunces/wght-italic.css';
 
-/* Default design: "Roze huis". Variants are in sections.css.
+/* Design: "Roze huis", with Fraunces for headings.
    The site is always light: positive and serene, regardless of device dark mode. */
 :root {
   --bg: #fffaf8;
@@ -33,9 +28,9 @@
   --btn-radius: 999px;
   --hero-bg: linear-gradient(180deg, #fdf0ec 0%, #fffaf8 100%);
   --hero-img-radius: 220px 220px var(--radius) var(--radius);
-  --heading-weight: 600;
+  --heading-weight: 500;
   --max: 1080px;
-  --serif: 'Noto Serif', Georgia, serif;
+  --serif: 'Fraunces Variable', Georgia, serif;
   --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   color-scheme: light;
@@ -243,6 +238,7 @@ html.no-motion [data-parallax] {
 h1,
 h2,
 h3,
+h4,
 .line,
 legend {
   text-wrap: balance;

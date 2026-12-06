@@ -4,7 +4,7 @@ import { DESIGNS } from '../config';
 
 <div class="picker" role="region" aria-label="Ontwerp kiezen">
   <div class="picker-inner">
-    <label for="design-select">Kies een ontwerp:</label>
+    <label for="design-select">Beeld bovenaan:</label>
     <select id="design-select">
       {DESIGNS.map((d) => <option value={d.id}>{d.name}</option>)}
     </select>
@@ -31,13 +31,12 @@ import { DESIGNS } from '../config';
       select.value = d.id;
       note.textContent = d.note;
     };
-    show(root.dataset.design);
+    show(root.dataset.hero);
     select.addEventListener('change', () => {
       const id = select.value;
-      root.dataset.design = id;
-      root.dataset.structure = (designs.find((x) => x.id === id) || designs[0]).structure;
+      root.dataset.hero = id;
       try {
-        localStorage.setItem('praathuis-ontwerp', id);
+        localStorage.setItem('praathuis-hero', id);
       } catch (e) {}
       const url = new URL(location.href);
       url.searchParams.set('ontwerp', id);

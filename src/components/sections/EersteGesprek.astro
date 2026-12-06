@@ -1,4 +1,5 @@
 ---
+import Icon from '../Icon.astro';
 import { stappen, goedOmTeWeten } from '../../data/content';
 
 interface Props {
@@ -29,8 +30,22 @@ const { id } = Astro.props;
       ))
     }
   </ol>
-  <div class="good-to-know" data-reveal="zoom">
-    <h3>Goed om te weten</h3>
-    <ul>{goedOmTeWeten.map((g) => <li>{g}</li>)}</ul>
+  <div class="good-to-know">
+    <h3 class="gtk-title" data-reveal>Goed om te weten</h3>
+    <ul class="gtk-list" role="list">
+      {
+        goedOmTeWeten.map((g, i) => (
+          <li class="gtk-item" data-reveal style={`--delay:${i * 0.12}s`}>
+            <span class="gtk-badge" aria-hidden="true">
+              <Icon name={g.icon} />
+            </span>
+            <div>
+              <h4>{g.title}</h4>
+              <p>{g.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>

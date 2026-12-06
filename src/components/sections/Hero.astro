@@ -1,11 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Blobs from '../Blobs.astro';
 import Waves from '../Waves.astro';
-import Branch from '../Branch.astro';
-import HorizonArt from '../HorizonArt.astro';
-import HouseDrawing from '../HouseDrawing.astro';
+import HeroUntangle from '../HeroUntangle.astro';
+import HeroTogether from '../HeroTogether.astro';
+import deur from '../../assets/img/deur.jpg';
 import { BOOKING_URL } from '../../data/content';
-
 ---
 
 <section class="hero">
@@ -22,21 +22,28 @@ import { BOOKING_URL } from '../../data/content';
       <p class="lead">Je hoeft niet te wachten tot het écht niet meer gaat.</p>
       <div class="actions">
         <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">Maak een afspraak</a>
-        <a href="/#contact" class="btn btn-secondary s-only">Neem contact op</a>
-        <a href="/contact" class="btn btn-secondary p-only">Neem contact op</a>
+        <a href="/#contact" class="btn btn-secondary">Neem contact op</a>
       </div>
     </div>
 
+    <!-- Three options for this image, chosen in the design bar (data-hero on <html>) -->
     <div class="hero-img">
-      <div class="hero-drawing">
-        <HouseDrawing />
+      <div class="hero-door">
+        <span class="door-arch" aria-hidden="true"></span>
+        <div class="door-photo">
+          <Image
+            src={deur}
+            alt="Een roze voordeur met een sierlijke zwarte deurklink"
+            widths={[360, 560, 840]}
+            sizes="(min-width: 860px) 380px, 70vw"
+            loading="eager"
+          />
+        </div>
       </div>
-      <div class="hero-branch">
-        <Branch />
-      </div>
+      <div class="hero-untangle"><HeroUntangle /></div>
+      <div class="hero-together"><HeroTogether /></div>
     </div>
   </div>
 
-  <HorizonArt />
   <Waves />
 </section>
