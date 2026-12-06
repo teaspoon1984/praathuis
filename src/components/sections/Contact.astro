@@ -1,6 +1,6 @@
 ---
 import ContactForm from '../ContactForm.astro';
-import { BOOKING_URL, EMAIL, MAPS_URL, PHONE, PHONE_LINK } from '../../data/content';
+import { ADDRESS, BOOKING_URL, BTW, EMAIL, IBAN, MAPS_URL, PHONE, PHONE_LINK, contactSectie as c } from '../../data/content';
 
 interface Props {
   id?: string;
@@ -13,15 +13,12 @@ const { id = 'contact', showHeading = true } = Astro.props;
   {
     showHeading && (
       <>
-        <p class="eyebrow">Contact</p>
-        <h2>Neem contact op</h2>
+        {c.bovenkop && <p class="eyebrow">{c.bovenkop}</p>}
+        <h2>{c.titel}</h2>
       </>
     )
   }
-  <p>
-    Stuur gerust een berichtje, of bel. Een paar zinnen is genoeg — je hoeft nog niet alles uit te
-    leggen.
-  </p>
+  <p>{c.intro}</p>
   <div class="contact-layout">
     <div class="contact-form-wrap">
       <ContactForm />
@@ -48,13 +45,13 @@ const { id = 'contact', showHeading = true } = Astro.props;
         <h3>Praktijk</h3>
         <address>
           Praathuis<br />
-          Leliestraat 7/1<br />
-          8310 Assebroek
+          {ADDRESS.straat}<br />
+          {ADDRESS.postcodeGemeente}
         </address>
         <p><a href={MAPS_URL} target="_blank" rel="noopener">Bekijk op Google Maps</a></p>
         <p class="small">
-          KBC BE80 7370 7184 1677<br />
-          BTW BE1000.330.811
+          {IBAN}{IBAN && BTW && <br />}
+          {BTW && `BTW ${BTW}`}
         </p>
       </div>
     </div>

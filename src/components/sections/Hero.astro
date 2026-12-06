@@ -2,8 +2,7 @@
 import { Image } from 'astro:assets';
 import Blobs from '../Blobs.astro';
 import Waves from '../Waves.astro';
-import stoel from '../../assets/img/stoel.jpg';
-import { BOOKING_URL } from '../../data/content';
+import { BOOKING_URL, hero } from '../../data/content';
 ---
 
 <section class="hero">
@@ -11,13 +10,11 @@ import { BOOKING_URL } from '../../data/content';
 
   <div class="container hero-grid">
     <div class="hero-text">
-      <p class="eyebrow hero-eyebrow">Omdat praten helpt</p>
+      {hero.bovenkop && <p class="eyebrow hero-eyebrow">{hero.bovenkop}</p>}
       <h1>
-        <span class="line" style="--i:0">Soms zit je hoofd vol.</span>
-        <span class="line" style="--i:1">Soms weet je het even niet meer.</span>
-        <span class="line" style="--i:2">Soms heb je gewoon iemand nodig die luistert.</span>
+        {hero.regels.map((r, i) => <span class="line" style={`--i:${i}`}>{r}</span>)}
       </h1>
-      <p class="lead">Je hoeft niet te wachten tot het écht niet meer gaat.</p>
+      <p class="lead">{hero.ondertitel}</p>
       <div class="actions">
         <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">Maak een afspraak</a>
         <a href="/#contact" class="btn btn-secondary">Neem contact op</a>
@@ -29,8 +26,8 @@ import { BOOKING_URL } from '../../data/content';
         <span class="photo-line" aria-hidden="true"></span>
         <div class="photo-frame">
           <Image
-            src={stoel}
-            alt="Een roze fluwelen zetel naast een bijzettafeltje met bloemen en planten"
+            src={hero.foto}
+            alt={hero.fotoOmschrijving}
             widths={[360, 560, 840]}
             sizes="(min-width: 860px) 400px, 75vw"
             loading="eager"

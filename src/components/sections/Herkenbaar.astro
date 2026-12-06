@@ -1,5 +1,5 @@
 ---
-import { herkenbaar, herkenbaarSamen, BOOKING_URL } from '../../data/content';
+import { herkenbaar, herkenbaarSamen, herkenbaarSectie as h, BOOKING_URL } from '../../data/content';
 ---
 
 <!-- "Herken je dit?": visitors tap the statements that fit them and get an answer that
@@ -7,27 +7,25 @@ import { herkenbaar, herkenbaarSamen, BOOKING_URL } from '../../data/content';
 <section id="herkenbaar" class="herkenbaar" aria-labelledby="herkenbaar-title">
   <div class="container herkenbaar-inner">
     <div class="herkenbaar-head">
-      <p class="eyebrow" data-reveal>Even checken</p>
-      <h2 id="herkenbaar-title" data-reveal>Herken je dit?</h2>
-      <p data-reveal>
-        Tik aan wat bij jou past. Er is geen goed of fout antwoord, en niemand ziet wat je kiest.
-      </p>
+      {h.bovenkop && <p class="eyebrow" data-reveal>{h.bovenkop}</p>}
+      <h2 id="herkenbaar-title" data-reveal>{h.titel}</h2>
+      <p data-reveal>{h.intro}</p>
     </div>
 
     <ul class="chips" role="list" data-reveal>
       {
-        herkenbaar.map((h, i) => (
+        herkenbaar.map((z, i) => (
           <li>
             <button
               type="button"
               class="chip"
               aria-pressed="false"
               data-i={i}
-              data-antwoord={h.antwoord}
-              data-kort={h.kort}
+              data-antwoord={z.antwoord}
+              data-kort={z.kort}
             >
               <span class="chip-mark" aria-hidden="true" />
-              {h.zin}
+              {z.zin}
             </button>
           </li>
         ))
@@ -36,7 +34,7 @@ import { herkenbaar, herkenbaarSamen, BOOKING_URL } from '../../data/content';
 
     <div class="herkenbaar-answer" data-reveal>
       <div class="answer-body" aria-live="polite" data-samen={JSON.stringify(herkenbaarSamen)}>
-        <p class="answer-text">Zit er iets bij dat je herkent? Dan ben je hier op de juiste&nbsp;plek.</p>
+        <p class="answer-text">{h.start}</p>
       </div>
       <div class="answer-actions">
         <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">Plan een eerste gesprek</a>

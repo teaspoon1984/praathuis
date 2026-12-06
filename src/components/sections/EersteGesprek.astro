@@ -1,6 +1,6 @@
 ---
 import Icon from '../Icon.astro';
-import { stappen, goedOmTeWeten } from '../../data/content';
+import { eersteGesprekSectie as e } from '../../data/content';
 
 interface Props {
   id?: string;
@@ -9,39 +9,36 @@ const { id } = Astro.props;
 ---
 
 <section id={id} class="container section eerste">
-  <p class="eyebrow" data-reveal>Stap voor stap</p>
-  <h2 data-reveal>Zo verloopt een eerste gesprek</h2>
-  <p data-reveal>
-    Iets nieuws beginnen kan spannend zijn. Daarom hier precies wat je kunt verwachten — zonder
-    verrassingen.
-  </p>
+  {e.bovenkop && <p class="eyebrow" data-reveal>{e.bovenkop}</p>}
+  <h2 data-reveal>{e.titel}</h2>
+  <p data-reveal>{e.intro}</p>
   <ol class="steps">
     {
-      stappen.map((s, i) => (
+      e.stappen.map((s, i) => (
         <li class="step" data-reveal style={`--delay:${i * 0.15}s`}>
           <span class="step-num" aria-hidden="true">
             {i + 1}
           </span>
           <div>
-            <h3>{s.title}</h3>
-            <p>{s.text}</p>
+            <h3>{s.titel}</h3>
+            <p>{s.tekst}</p>
           </div>
         </li>
       ))
     }
   </ol>
   <div class="good-to-know">
-    <h3 class="gtk-title" data-reveal>Goed om te weten</h3>
+    <h3 class="gtk-title" data-reveal>{e.goedOmTeWetenTitel}</h3>
     <ul class="gtk-list" role="list">
       {
-        goedOmTeWeten.map((g, i) => (
+        e.goedOmTeWeten.map((g, i) => (
           <li class="gtk-item" data-reveal style={`--delay:${i * 0.12}s`}>
             <span class="gtk-badge" aria-hidden="true">
-              <Icon name={g.icon} />
+              <Icon name={g.icoon} />
             </span>
             <div>
-              <h4>{g.title}</h4>
-              <p>{g.text}</p>
+              <h4>{g.titel}</h4>
+              <p>{g.tekst}</p>
             </div>
           </li>
         ))

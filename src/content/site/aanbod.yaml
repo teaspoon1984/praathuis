@@ -1,0 +1,34 @@
+bovenkop: Aanbod
+titel: Waarvoor kun je bij mij terecht
+pratenTitel: Om te praten
+praten:
+  - over wat je overkomen is
+  - over verdriet of verlies
+  - over je eenzaamheid
+  - over je relatie
+  - over geweld
+  - over ingrijpende veranderingen
+  - over ouder worden
+  - over je werk
+  - over verslaving
+  - over een diagnose
+  - over de school
+  - over jezelf
+  - over om het even wat
+coachingTitel: ADHD- en autismecoaching
+coachingIntro: 'Voor hulp en ondersteuning bij:'
+coaching:
+  - psycho-educatie
+  - het verbeteren van denk- en doeprocessen
+  - plannen
+  - structureren
+  - overzicht houden
+  - emotieregulatie
+  - het begrijpen en aangaan van sociale contacten en relaties
+  - slaapproblemen
+  - piekeren
+  - vrijetijdsbesteding
+  - overprikkeling
+  - blokkades
+foto: /src/assets/img/aanbod/foto.jpg
+fotoOmschrijving: Roze cosmea-bloemen tegen een lichte lucht

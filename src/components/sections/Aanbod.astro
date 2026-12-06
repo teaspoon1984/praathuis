@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import bloemen from '../../assets/img/bloemen.jpg';
-import { praten, coaching } from '../../data/content';
+import { aanbodSectie as a } from '../../data/content';
 
 interface Props {
   id?: string;
@@ -15,27 +14,27 @@ const { id = 'aanbod', showHeading = true } = Astro.props;
     {
       showHeading && (
         <>
-          <p class="eyebrow" data-reveal>Aanbod</p>
-          <h2 data-reveal>Waarvoor kun je bij mij terecht</h2>
+          {a.bovenkop && <p class="eyebrow" data-reveal>{a.bovenkop}</p>}
+          <h2 data-reveal>{a.titel}</h2>
         </>
       )
     }
     <div class="aanbod-grid">
       <article class="card" data-reveal="zoom">
-        <h3>Om te praten</h3>
-        <ul class="tags">{praten.map((p, i) => <li style={`--i:${i}`}>{p}</li>)}</ul>
+        <h3>{a.pratenTitel}</h3>
+        <ul class="tags">{a.praten.map((p, i) => <li style={`--i:${i}`}>{p}</li>)}</ul>
       </article>
       <article class="card" data-reveal="zoom" style="--delay:0.15s">
-        <h3>ADHD- en autismecoaching</h3>
-        <p class="card-intro">Voor hulp en ondersteuning bij:</p>
-        <ul class="tags">{coaching.map((c, i) => <li style={`--i:${i}`}>{c}</li>)}</ul>
+        <h3>{a.coachingTitel}</h3>
+        {a.coachingIntro && <p class="card-intro">{a.coachingIntro}</p>}
+        <ul class="tags">{a.coaching.map((c, i) => <li style={`--i:${i}`}>{c}</li>)}</ul>
       </article>
     </div>
   </div>
   <div class="aanbod-img">
     <Image
-      src={bloemen}
-      alt="Roze cosmea-bloemen tegen een lichte lucht"
+      src={a.foto}
+      alt={a.fotoOmschrijving}
       widths={[800, 1200, 1600]}
       sizes="100vw"
     />

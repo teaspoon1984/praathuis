@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import barbara from '../../assets/img/barbara.jpg';
-import { werkwijze } from '../../data/content';
+import { gesprekspartner as g } from '../../data/content';
 
 interface Props {
   id?: string;
@@ -15,8 +14,8 @@ const { id = 'gesprekspartner', showHeading = true } = Astro.props;
     <span class="halo" aria-hidden="true"></span>
     <div class="split-img">
       <Image
-        src={barbara}
-        alt="Portret van Barbara Somers"
+        src={g.foto}
+        alt={g.fotoOmschrijving}
         widths={[480, 800]}
         sizes="(min-width: 860px) 400px, 360px"
       />
@@ -24,46 +23,30 @@ const { id = 'gesprekspartner', showHeading = true } = Astro.props;
   </div>
   <div>
     {
-      showHeading && (
+      showHeading && g.bovenkop && (
         <p class="eyebrow" data-reveal>
-          Gesprekspartner
+          {g.bovenkop}
         </p>
       )
     }
-    <h2 data-reveal>Barbara Somers</h2>
+    <h2 data-reveal>{g.titel}</h2>
 
-    <h3 data-reveal>Even voorstellen</h3>
-    <p data-reveal>
-      Met meer dan 25 jaar ervaring in het begeleiden van jongeren en volwassenen, met en zonder
-      autisme en/of ADHD, voel ik mij ondertussen goed vertrouwd met zowel het neurodivergente als
-      het neurotypische brein.
-    </p>
-    <p data-reveal>
-      Ik geloof dat echte verandering ontstaat wanneer iemand zich gezien, gehoord en veilig
-      voelt. In mijn praktijk creëer ik een rustige, open ruimte waar je zonder oordeel mag
-      onderzoeken wat er in je leeft.
-    </p>
+    <h3 data-reveal>{g.voorstellenTitel}</h3>
+    {g.voorstellen.map((t) => <p data-reveal>{t}</p>)}
 
-    <h3 data-reveal>Mijn manier van werken</h3>
-    <p data-reveal>
-      Mijn aanpak is zacht, respectvol en tegelijk doelgericht. We gaan samen op zoek naar
-      patronen, emoties en behoeften die misschien al lang onder de oppervlakte aanwezig zijn.
-    </p>
+    <h3 data-reveal>{g.werkwijzeTitel}</h3>
+    {g.werkwijze.map((t) => <p data-reveal>{t}</p>)}
     <ul class="werkwijze">
       {
-        werkwijze.map((w, i) => (
+        g.werkwijzePunten.map((w, i) => (
           <li data-reveal="left" style={`--delay:${i * 0.12}s`}>
-            <strong>{w.title}</strong> {w.text}
+            <strong>{w.vet}</strong> {w.tekst}
           </li>
         ))
       }
     </ul>
 
-    <h3 data-reveal>Wat je mag verwachten</h3>
-    <p data-reveal>
-      In onze sessies onderzoeken we wat jou bezighoudt, waar je tegenaan loopt en wat je nodig
-      hebt om weer in balans te komen. Soms is dat helderheid, soms rust, soms moed om iets te
-      veranderen. Mijn rol daarin is om jouw proces te ondersteunen.
-    </p>
+    <h3 data-reveal>{g.verwachtenTitel}</h3>
+    {g.verwachten.map((t) => <p data-reveal>{t}</p>)}
   </div>
 </section>

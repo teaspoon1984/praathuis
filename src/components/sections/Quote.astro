@@ -1,15 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import strand from '../../assets/img/strand.jpg';
+import { quote } from '../../data/content';
 ---
 
-<section class="quote" aria-label="Inzicht, overzicht, uitzicht">
+<section class="quote" aria-label={quote.woorden.join(', ')}>
   <div class="quote-bg" data-parallax="0.12">
-    <Image src={strand} alt="" widths={[800, 1200, 1600]} sizes="100vw" />
+    <Image src={quote.foto} alt="" widths={[800, 1200, 1600]} sizes="100vw" />
   </div>
   <p class="container quote-words">
-    <span data-reveal>Inzicht</span>
-    <span data-reveal style="--delay:0.3s">Overzicht</span>
-    <span data-reveal style="--delay:0.6s">Uitzicht</span>
+    {quote.woorden.map((w, i) => <span data-reveal style={`--delay:${i * 0.3}s`}>{w}</span>)}
   </p>
 </section>

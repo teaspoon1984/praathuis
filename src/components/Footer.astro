@@ -1,12 +1,13 @@
 ---
+import { ADDRESS, BTW } from '../data/content';
 const year = new Date().getFullYear();
 ---
 
 <footer>
   <div class="container inner">
     <div>
-      <p>© {year} Praathuis · Barbara Somers · Leliestraat 7/1, 8310 Assebroek</p>
-      <p class="small">BTW BE1000.330.811</p>
+      <p>© {year} Praathuis · Barbara Somers · {ADDRESS.straat}, {ADDRESS.postcodeGemeente}</p>
+      {BTW && <p class="small">BTW {BTW}</p>}
     </div>
     <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">
       Animaties uitzetten

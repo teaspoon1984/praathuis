@@ -1,0 +1,297 @@
+import { config, fields, singleton } from '@keystatic/core';
+
+// ---------------------------------------------------------------------------------------
+// Barbara's editor (Keystatic). Open /keystatic on the site, change words or photos, press
+// Save: the change goes to GitHub and Vercel republishes the site within a minute or two.
+//
+// While KEYSTATIC_CLOUD_PROJECT is empty, the editor only works locally (`npm run dev`,
+// then localhost:4321/keystatic) and saves straight to the files in this folder.
+// Fill it in ("team/project" from keystatic.cloud) to let Barbara edit the live site.
+// ---------------------------------------------------------------------------------------
+export const KEYSTATIC_CLOUD_PROJECT = '';
+
+// Photos live in src/assets/img; Astro resizes them for each screen automatically.
+// Each section keeps its photo in its own folder: Keystatic names the file after the field
+// ("foto.jpg"), so a shared folder would let one section's photo overwrite another's.
+const foto = (folder: string, label: string, description?: string) =>
+  fields.image({
+    label,
+    description,
+    directory: `src/assets/img/${folder}`,
+    publicPath: `/src/assets/img/${folder}/`,
+    validation: { isRequired: true },
+  });
+const fotoOmschrijving = () =>
+  fields.text({
+    label: 'Omschrijving van de foto',
+    description: 'Voor wie de foto niet kan zien (schermlezers) en voor Google. Eén korte zin.',
+  });
+const regel = (label: string, description?: string) =>
+  fields.text({ label, description, validation: { length: { min: 1 } } });
+const alinea = (label: string, description?: string) =>
+  fields.text({ label, description, multiline: true, validation: { length: { min: 1 } } });
+const alineas = (label: string) =>
+  fields.text({
+    label,
+    description: 'Laat een lege regel tussen twee alinea’s.',
+    multiline: true,
+    validation: { length: { min: 1 } },
+  });
+const lijst = (label: string, itemLabel: string, description?: string) =>
+  fields.array(regel(itemLabel), {
+    label,
+    description,
+    itemLabel: (p) => p.value || '(leeg)',
+  });
+const kop = () => ({
+  bovenkop: fields.text({
+    label: 'Klein kopje erboven',
+    description: 'Het kleine woordje in hoofdletters boven de titel.',
+  }),
+  titel: regel('Titel'),
+});
+
+// Text files for each part of the page, in src/content/site
+const path = (name: string) => `src/content/site/${name}`;
+
+export default config({
+  storage: KEYSTATIC_CLOUD_PROJECT ? { kind: 'cloud' } : { kind: 'local' },
+  ...(KEYSTATIC_CLOUD_PROJECT ? { cloud: { project: KEYSTATIC_CLOUD_PROJECT } } : {}),
+  ui: {
+    brand: { name: 'Praathuis' },
+    navigation: {
+      'De pagina, van boven naar onder': [
+        'bovenaan',
+        'band',
+        'overMij',
+        'herkenbaar',
+        'aanbod',
+        'eersteGesprek',
+        'tarieven',
+        'citaat',
+        'contact',
+      ],
+      Algemeen: ['gegevens'],
+    },
+  },
+  singletons: {
+    gegevens: singleton({
+      label: 'Contactgegevens en Google',
+      path: path('gegevens'),
+      format: { data: 'yaml' },
+      schema: {
+        email: regel('E-mailadres'),
+        telefoon: regel('Telefoonnummer', 'Zoals je het wilt tonen, bv. 0456 67 48 29.'),
+        afspraakLink: fields.url({
+          label: 'Link naar de online agenda',
+          validation: { isRequired: true },
+        }),
+        straat: regel('Straat en nummer'),
+        postcodeGemeente: regel('Postcode en gemeente'),
+        gemeenteKort: regel('Gemeente (kort, voor het menu)'),
+        rekeningnummer: fields.text({ label: 'Rekeningnummer' }),
+        btw: fields.text({ label: 'BTW-nummer' }),
+        googleTitel: regel(
+          'Titel in Google',
+          'De titel die in zoekresultaten en op het tabblad van de browser staat.'
+        ),
+        googleOmschrijving: alinea(
+          'Omschrijving in Google',
+          'Het korte stukje tekst onder de titel in zoekresultaten. Ongeveer 150 tekens.'
+        ),
+      },
+    }),
+
+    bovenaan: singleton({
+      label: 'Bovenaan (grote titel en foto)',
+      path: path('bovenaan'),
+      format: { data: 'yaml' },
+      schema: {
+        bovenkop: fields.text({ label: 'Klein kopje erboven' }),
+        regels: lijst(
+          'Grote titel',
+          'Regel',
+          'Elke regel verschijnt apart, één na één. Drie korte regels werken het best.'
+        ),
+        ondertitel: alinea('Zin onder de titel'),
+        foto: foto('bovenaan', 'Foto', 'Wordt in een zachte vorm uitgesneden. Een staande foto werkt het best.'),
+        fotoOmschrijving: fotoOmschrijving(),
+      },
+    }),
+
+    band: singleton({
+      label: 'Band "Praten …"',
+      path: path('band'),
+      format: { data: 'yaml' },
+      schema: {
+        zinnen: lijst(
+          'Wat praten doet',
+          'Aanvulling',
+          'Komt na het woord "Praten", één tegelijk. Bv. "lucht op".'
+        ),
+      },
+    }),
+
+    overMij: singleton({
+      label: 'Over mij',
+      path: path('over-mij'),
+      format: { data: 'yaml' },
+      schema: {
+        ...kop(),
+        foto: foto('over-mij', 'Portretfoto'),
+        fotoOmschrijving: fotoOmschrijving(),
+        voorstellenTitel: regel('Tussentitel 1'),
+        voorstellen: alineas('Tekst onder tussentitel 1'),
+        werkwijzeTitel: regel('Tussentitel 2'),
+        werkwijze: alineas('Tekst onder tussentitel 2'),
+        werkwijzePunten: fields.array(
+          fields.object({
+            vet: regel('Vetgedrukt begin'),
+            tekst: regel('Rest van de zin'),
+          }),
+          {
+            label: 'Opsomming onder tussentitel 2',
+            itemLabel: (p) => p.fields.vet.value || '(leeg)',
+          }
+        ),
+        verwachtenTitel: regel('Tussentitel 3'),
+        verwachten: alineas('Tekst onder tussentitel 3'),
+      },
+    }),
+
+    herkenbaar: singleton({
+      label: 'Herken je dit?',
+      path: path('herkenbaar'),
+      format: { data: 'yaml' },
+      schema: {
+        ...kop(),
+        intro: alinea('Uitleg onder de titel'),
+        start: alinea('Antwoord zolang er niets gekozen is'),
+        zinnen: fields.array(
+          fields.object({
+            zin: regel('Uitspraak om aan te tikken'),
+            antwoord: alinea(
+              'Antwoord als alleen deze gekozen is',
+              'Twee of drie korte zinnen.'
+            ),
+            kort: regel(
+              'Korte regel als er meerdere gekozen zijn',
+              'Begint met een kleine letter; komt in een lijstje onder de openingszin.'
+            ),
+          }),
+          {
+            label: 'Uitspraken',
+            description: 'Zes uitspraken werken het best.',
+            itemLabel: (p) => p.fields.zin.value || '(leeg)',
+          }
+        ),
+        samen: fields.object(
+          {
+            twee: alinea('Twee gekozen'),
+            drie: alinea('Drie gekozen'),
+            vier: alinea('Vier gekozen'),
+            vijf: alinea('Vijf gekozen'),
+            zes: alinea('Zes gekozen'),
+          },
+          {
+            label: 'Openingszin als er meerdere gekozen zijn',
+            description: 'Daaronder volgt het lijstje met de korte regels.',
+          }
+        ),
+      },
+    }),
+
+    aanbod: singleton({
+      label: 'Aanbod',
+      path: path('aanbod'),
+      format: { data: 'yaml' },
+      schema: {
+        ...kop(),
+        pratenTitel: regel('Titel linkerkaart'),
+        praten: lijst('Onderwerpen linkerkaart', 'Onderwerp'),
+        coachingTitel: regel('Titel rechterkaart'),
+        coachingIntro: fields.text({ label: 'Zin boven de onderwerpen rechts' }),
+        coaching: lijst('Onderwerpen rechterkaart', 'Onderwerp'),
+        foto: foto('aanbod', 'Brede foto onder de kaarten', 'Een liggende foto werkt het best.'),
+        fotoOmschrijving: fotoOmschrijving(),
+      },
+    }),
+
+    eersteGesprek: singleton({
+      label: 'Een eerste gesprek',
+      path: path('eerste-gesprek'),
+      format: { data: 'yaml' },
+      schema: {
+        ...kop(),
+        intro: alinea('Uitleg onder de titel'),
+        stappen: fields.array(
+          fields.object({ titel: regel('Titel'), tekst: alinea('Tekst') }),
+          { label: 'Stappen', itemLabel: (p) => p.fields.titel.value || '(leeg)' }
+        ),
+        goedOmTeWetenTitel: regel('Titel "Goed om te weten"'),
+        goedOmTeWeten: fields.array(
+          fields.object({
+            icoon: fields.select({
+              label: 'Icoon',
+              options: [
+                { label: 'Kopje', value: 'kopje' },
+                { label: 'Twee mensen', value: 'duo' },
+                { label: 'Vraagteken', value: 'vraag' },
+                { label: 'Persoon', value: 'persoon' },
+                { label: 'Praatwolkje', value: 'praten' },
+                { label: 'Agenda', value: 'agenda' },
+                { label: 'Brief', value: 'brief' },
+              ],
+              defaultValue: 'kopje',
+            }),
+            titel: regel('Titel'),
+            tekst: alinea('Tekst'),
+          }),
+          { label: 'Goed om te weten', itemLabel: (p) => p.fields.titel.value || '(leeg)' }
+        ),
+      },
+    }),
+
+    tarieven: singleton({
+      label: 'Tarieven en afspraak',
+      path: path('tarieven'),
+      format: { data: 'yaml' },
+      schema: {
+        ...kop(),
+        intro: alinea(
+          'Uitleg onder de titel',
+          'Daarna volgt altijd: "Liever eerst iets vragen? Neem gerust contact op."'
+        ),
+        prijzen: fields.array(
+          fields.object({
+            titel: regel('Soort gesprek'),
+            prijs: regel('Prijs', 'Bv. € 50'),
+            per: regel('Per', 'Bv. per uur'),
+            tekst: alineas('Uitleg'),
+          }),
+          { label: 'Prijzen', itemLabel: (p) => `${p.fields.titel.value} · ${p.fields.prijs.value}` }
+        ),
+      },
+    }),
+
+    citaat: singleton({
+      label: 'Drie woorden op de strandfoto',
+      path: path('citaat'),
+      format: { data: 'yaml' },
+      schema: {
+        woorden: lijst('Woorden', 'Woord', 'Ze verschijnen één na één. Drie werkt het best.'),
+        foto: foto('citaat', 'Achtergrondfoto', 'Een rustige, liggende foto; de woorden staan erop.'),
+      },
+    }),
+
+    contact: singleton({
+      label: 'Contact',
+      path: path('contact'),
+      format: { data: 'yaml' },
+      schema: {
+        ...kop(),
+        intro: alinea('Uitleg onder de titel'),
+      },
+    }),
+  },
+});

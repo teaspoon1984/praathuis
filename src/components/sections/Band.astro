@@ -4,7 +4,7 @@ import { praatZinnen } from '../../data/content';
 
 <section class="band" aria-label="Waarom praten">
   <div class="container">
-    <p class="visually-hidden">Praten lucht op. Praten geeft ruimte. Praten zet dingen in beweging.</p>
+    <p class="visually-hidden">{praatZinnen.map((z) => `Praten ${z}.`).join(' ')}</p>
     <p class="rotator" aria-hidden="true">
       <span class="r-fixed">Praten</span>
       <span class="r-words">

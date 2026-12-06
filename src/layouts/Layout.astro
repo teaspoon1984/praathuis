@@ -2,6 +2,7 @@
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
+import { SEO } from '../data/content';
 import '../styles/global.css';
 import '../styles/sections.css';
 
@@ -11,8 +12,8 @@ interface Props {
 }
 
 const {
-  title = 'Praathuis — omdat praten helpt | Barbara Somers, Assebroek',
-  description = 'Op zoek naar een plek waar je terecht kunt met je verhaal? Praathuis in Assebroek (Brugge): gesprekken en ADHD- en autismecoaching met Barbara Somers.',
+  title = SEO.title,
+  description = SEO.description,
 } = Astro.props;
 ---
 

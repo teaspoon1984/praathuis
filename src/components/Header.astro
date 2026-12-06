@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { BOOKING_URL, EMAIL, PHONE, PHONE_LINK, MAPS_URL } from '../data/content';
+import { ADDRESS, BOOKING_URL, EMAIL, PHONE, PHONE_LINK, MAPS_URL } from '../data/content';
 
 const links = [
   { href: '/#gesprekspartner', label: 'Over mij' },
@@ -61,7 +61,7 @@ const links = [
       <ul class="menu-contact" role="list">
         <li><a href={PHONE_LINK}>{PHONE}</a></li>
         <li><a href={`mailto:${EMAIL}`}>{EMAIL}</a></li>
-        <li><a href={MAPS_URL} target="_blank" rel="noopener">Leliestraat 7/1, Assebroek</a></li>
+        <li><a href={MAPS_URL} target="_blank" rel="noopener">{ADDRESS.straat}, {ADDRESS.gemeenteKort}</a></li>
       </ul>
     </aside>
   </div>

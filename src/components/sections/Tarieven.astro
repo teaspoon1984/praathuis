@@ -1,5 +1,5 @@
 ---
-import { BOOKING_URL, tarieven } from '../../data/content';
+import { BOOKING_URL, tarieven, tarievenSectie as t0 } from '../../data/content';
 
 interface Props {
   id?: string;
@@ -12,26 +12,24 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
   {
     showHeading && (
       <>
-        <p class="eyebrow" data-reveal>
-          Tarieven | Afspraak
-        </p>
-        <h2 data-reveal>Een afspraak maken</h2>
+        {t0.bovenkop && <p class="eyebrow" data-reveal>{t0.bovenkop}</p>}
+        <h2 data-reveal>{t0.titel}</h2>
       </>
     )
   }
   <p data-reveal>
-    {showHeading && 'Kies het soort gesprek dat bij je past en plan zelf online een moment in. '}
+    {showHeading && `${t0.intro} `}
     Liever eerst iets vragen? <a href="/#contact">Neem gerust contact op</a>.
   </p>
   <div class="prices">
     {
       tarieven.map((t, i) => (
         <article class="price-card" data-reveal style={`--delay:${i * 0.15}s`}>
-          <h3>{t.title}</h3>
+          <h3>{t.titel}</h3>
           <p class="price">
-            {t.price} <span>{t.unit}</span>
+            {t.prijs} <span>{t.per}</span>
           </p>
-          {t.text.map((p) => <p>{p}</p>)}
+          {t.tekst.map((p) => <p>{p}</p>)}
           <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">
             Maak een afspraak
           </a>

@@ -13,13 +13,31 @@ Website built with [Astro](https://astro.build), deployed on Vercel.
 
 ## Where things live
 
-- `src/data/content.ts` – all of Barbara's text, prices and contact details (one place for every page)
+- `src/content/site/*.yaml` – all of Barbara's text, prices and contact details, one file per section
+  (edited in the editor, see below); `src/data/content.ts` reads them for the sections
+- `keystatic.config.ts` – the editor: which fields Barbara sees, with their Dutch labels
 - `src/pages/index.astro` – the site is one page; the menu jumps to its sections
 - `src/components/sections/` – the building blocks (hero, aanbod, tarieven, eerste gesprek, contact …)
 - `src/components/ContactForm.astro` – contact form; `StickyCta.astro` – floating "Maak een afspraak" button
 - `src/layouts/Layout.astro` – shared page shell, scroll-reveal and parallax script
-- `src/assets/img/` – photos (Astro optimises and resizes them automatically)
+- `src/assets/img/<section>/foto.jpg` – photos, one folder per section (Astro resizes them automatically)
 - `src/styles/global.css` – house colours and fonts; `src/styles/sections.css` – section styles
+
+## Editor (Keystatic)
+
+Barbara edits text and photos at **/keystatic** ([Keystatic](https://keystatic.com)). Saving
+commits the change to GitHub, and Vercel republishes the site. Her guide, in Dutch:
+`HANDLEIDING.md`.
+
+- Locally: `npm run dev`, then open `localhost:4321/keystatic`; saving writes straight to the files.
+- Live site: needs a free [Keystatic Cloud](https://keystatic.cloud) project (up to 3 people, who
+  log in with e-mail and password; no GitHub account needed). Put its name (`team/project`) in
+  `KEYSTATIC_CLOUD_PROJECT` in `keystatic.config.ts`. Until then the editor is left out of the live
+  site, so the page stays fully static.
+- Each section's photo has its own folder because Keystatic names the file after the field
+  (`foto.jpg`); a shared folder would let photos overwrite each other.
+- To add a field: add it to the section in `keystatic.config.ts` and to its YAML file, then use
+  it in the component through `src/data/content.ts`.
 
 ## Contact form
 
@@ -55,5 +73,5 @@ the logo without its tagline (`<Logo tagline={false} />`) and a **Menu** button.
   that matches exactly what they chose: one statement gives its own answer (`antwoord`); several
   give an opening line for that number (`herkenbaarSamen`) plus a short line per statement (`kort`),
   in the order tapped. No two choices give the same answer. Nothing is stored or sent.
-  All of this is placeholder copy in `content.ts`.
-- Placeholder copy: `stappen` and `goedOmTeWeten` in `content.ts`.
+  All of this is placeholder copy (`herkenbaar.yaml`).
+- Placeholder copy: the steps and "Goed om te weten" (`eerste-gesprek.yaml`).
