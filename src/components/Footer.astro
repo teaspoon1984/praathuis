@@ -1,25 +1,8 @@
 ---
-import { BOOKING_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
 const year = new Date().getFullYear();
 ---
 
 <footer>
-  <!-- "Na" only: contact details where people look for them -->
-  <div class="container footer-contact t-on">
-    <div>
-      <p class="fc-label">Bel of mail</p>
-      <p><a href={PHONE_LINK}>{PHONE}</a></p>
-      <p><a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
-    </div>
-    <div>
-      <p class="fc-label">Praktijk</p>
-      <p>Leliestraat 7/1<br />8310 Assebroek</p>
-    </div>
-    <div>
-      <p class="fc-label">Afspraak</p>
-      <p><a href={BOOKING_URL} target="_blank" rel="noopener">Plan zelf online een moment in</a></p>
-    </div>
-  </div>
   <div class="container inner">
     <div>
       <p>© {year} Praathuis · Barbara Somers · Leliestraat 7/1, 8310 Assebroek</p>
@@ -38,32 +21,6 @@ const year = new Date().getFullYear();
     padding: 2rem 0;
     font-size: 0.88rem;
     transition: background-color 0.6s ease;
-  }
-  .footer-contact {
-    display: grid;
-    gap: 1.25rem 2rem;
-    padding-bottom: 1.5rem;
-    margin-bottom: 1.5rem;
-    border-bottom: 1px solid color-mix(in srgb, var(--footer-text) 18%, transparent);
-    font-size: 0.95rem;
-  }
-  .footer-contact p {
-    margin: 0;
-  }
-  .fc-label {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    margin-bottom: 0.35rem !important;
-  }
-  .footer-contact a {
-    color: inherit;
-  }
-  @media (min-width: 700px) {
-    .footer-contact {
-      grid-template-columns: repeat(3, 1fr);
-    }
   }
   .inner {
     display: flex;

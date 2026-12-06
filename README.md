@@ -34,7 +34,7 @@ footer). It is also off automatically for visitors whose device asks for reduced
 
 - Hero: drifting colour clouds, headline lines rising in, the photo revealing in its frame, sliding waves.
 - Band: the "Praten …" phrases rotate one at a time.
-- Menu: a full-screen page, a dropdown or a side panel (depends on the photo); the links rise in one by one.
+- Menu: a dropdown that unfolds from the Menu button; the links rise in one by one.
 - "Goed om te weten": the icons draw themselves when they come into view.
 - Scroll reveals: add `data-reveal` (fade up), `data-reveal="left"`, `"right"`, `"zoom"` or
   `"unveil"` to any element. Add `style="--delay:0.2s"` to stagger it.
@@ -43,24 +43,12 @@ footer). It is also off automatically for visitors whose device asks for reduced
 ## Design
 
 The site uses **Roze huis** (soft pink) with **Fraunces** for headings. The menu bar is replaced by
-the logo without its tagline (`<Logo tagline={false} />`) and a **Menu** button that opens a
-full-screen menu (`src/components/Header.astro`, a native `<dialog>`: Esc closes it, focus stays inside).
+the logo without its tagline (`<Logo tagline={false} />`) and a **Menu** button.
 
-The design bar offers three photos for the image next to the headline, each in its own frame
-(all from Unsplash, free to use under the Unsplash licence):
-
-| Link | Photo |
-| --- | --- |
-| `/?ontwerp=deur` | A pink front door, in an arch with a thin outline (`deur.jpg`) |
-| `/?ontwerp=stoel` | A pink velvet armchair, in a soft organic shape (`stoel.jpg`) |
-| `/?ontwerp=kopje` | Hands around a pink cup, in a circle with a drawn ring (`kopje.jpg`) |
-
-- Each photo also comes with its own menu (`src/components/Header.astro`, one `<dialog>`
-  styled three ways): the door opens a **full-screen page**, the armchair a **dropdown** that
-  unfolds from the Menu button, the cup a **side panel** that opens as a circle from the button.
-  A click on the dimmed page beside the dropdown or panel closes it; Esc always does.
-- Options are listed in `src/config.ts`; once Barbara has chosen, set `DEFAULT_HERO` to it and
-  `SHOW_DESIGN_PICKER` to `false`. Each reveal plays once and then rests.
+- Next to the headline: a pink velvet armchair in a soft organic frame (`stoel.jpg`, from Unsplash,
+  free to use under the Unsplash licence). Its reveal plays once and then rests.
+- Menu (`src/components/Header.astro`, a native `<dialog>`): a **dropdown** that unfolds from the
+  Menu button. A click on the dimmed page beside it closes it; so does Esc. Focus stays inside.
 - Spacing: every section uses the same `--space` above and below (`src/styles/sections.css`);
   two sections on the same background share it instead of stacking it.
 - "Herken je dit?" (`Herkenbaar.astro`): visitors tap statements they recognise and get an answer
@@ -69,22 +57,3 @@ The design bar offers three photos for the image next to the headline, each in i
   in the order tapped. No two choices give the same answer. Nothing is stored or sent.
   All of this is placeholder copy in `content.ts`.
 - Placeholder copy: `stappen` and `goedOmTeWeten` in `content.ts`.
-
-## Voor / Na (design critique improvements)
-
-The design bar has a **Voor / Na** switch to compare the site with and without the improvements
-from the design critique. Links: add `&verbeterd=1` (Na) or `&verbeterd=0` (Voor), e.g.
-`/?ontwerp=deur&verbeterd=1`. The default is set by `IMPROVEMENTS_DEFAULT` in `src/config.ts`.
-
-"Na" changes:
-- Form fields with clearly visible borders (at least 3:1 contrast) and a clear focus ring
-- Phones: smaller headline, so "Maak een afspraak" is on the first screen
-- Floating booking button appears whenever the hero's own button is off screen
-- Background animations (clouds, waves) come to rest after one or two rounds
-- Labels: "Over mij" and "Tarieven & afspraak"; price buttons say what they book
-- Contact details (phone, email, address, booking) in the footer
-
-Code: `.t-on` / `.t-off` elements and the `data-tweaks="on"` rules at the bottom of
-`src/styles/sections.css`. To keep "Na" for good: set `IMPROVEMENTS_DEFAULT = true`
-(or remove the `.t-off` parts and the "Voor" rules).
-

@@ -2,9 +2,7 @@
 import { Image } from 'astro:assets';
 import Blobs from '../Blobs.astro';
 import Waves from '../Waves.astro';
-import deur from '../../assets/img/deur.jpg';
 import stoel from '../../assets/img/stoel.jpg';
-import kopje from '../../assets/img/kopje.jpg';
 import { BOOKING_URL } from '../../data/content';
 ---
 
@@ -26,20 +24,7 @@ import { BOOKING_URL } from '../../data/content';
       </div>
     </div>
 
-    <!-- Three photo options for this image, chosen in the design bar (data-hero on <html>) -->
     <div class="hero-img">
-      <figure class="hero-photo photo-deur" data-option="deur">
-        <span class="photo-line" aria-hidden="true"></span>
-        <div class="photo-frame">
-          <Image
-            src={deur}
-            alt="Een roze voordeur met een sierlijke zwarte deurklink"
-            widths={[360, 560, 840]}
-            sizes="(min-width: 860px) 380px, 70vw"
-            loading="eager"
-          />
-        </div>
-      </figure>
       <figure class="hero-photo photo-stoel" data-option="stoel">
         <span class="photo-line" aria-hidden="true"></span>
         <div class="photo-frame">
@@ -51,21 +36,6 @@ import { BOOKING_URL } from '../../data/content';
             loading="eager"
           />
         </div>
-      </figure>
-      <figure class="hero-photo photo-kopje" data-option="kopje">
-        <span class="photo-dot" aria-hidden="true"></span>
-        <div class="photo-frame">
-          <Image
-            src={kopje}
-            alt="Twee handen rond een warm roze kopje"
-            widths={[360, 560, 840]}
-            sizes="(min-width: 860px) 420px, 75vw"
-            loading="eager"
-          />
-        </div>
-        <svg class="photo-ring" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="49" pathLength="1"></circle>
-        </svg>
       </figure>
     </div>
   </div>

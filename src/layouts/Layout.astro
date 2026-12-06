@@ -1,13 +1,9 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import DesignPicker from '../components/DesignPicker.astro';
 import StickyCta from '../components/StickyCta.astro';
-import { DEFAULT_HERO, DESIGNS, IMPROVEMENTS_DEFAULT, SHOW_DESIGN_PICKER } from '../config';
 import '../styles/global.css';
 import '../styles/sections.css';
-
-const heroIds = DESIGNS.map((d) => d.id);
 
 interface Props {
   title?: string;
@@ -21,13 +17,7 @@ const {
 ---
 
 <!doctype html>
-<html
-  lang="nl"
-  data-design="portret"
-  data-structure="single"
-  data-hero={DEFAULT_HERO}
-  data-tweaks={IMPROVEMENTS_DEFAULT ? 'on' : 'off'}
->
+<html lang="nl" data-design="portret" data-structure="single">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -52,29 +42,10 @@ const {
         if (pref === 'aan') root.classList.add('motion-ok');
       })();
     </script>
-    {
-      SHOW_DESIGN_PICKER && (
-        <script is:inline define:vars={{ heroIds }}>
-          // Apply the hero option from ?ontwerp=… or the last one picked, before the page paints.
-          var d = new URLSearchParams(location.search).get('ontwerp');
-          try {
-            if (!d) d = localStorage.getItem('praathuis-hero');
-          } catch (e) {}
-          if (heroIds.indexOf(d) > -1) document.documentElement.dataset.hero = d;
-          // "Voor / Na" comparison: ?verbeterd=1 or 0, else the last choice.
-          var v = new URLSearchParams(location.search).get('verbeterd');
-          try {
-            if (v === null) v = localStorage.getItem('praathuis-verbeterd');
-          } catch (e) {}
-          if (v === '1' || v === '0') document.documentElement.dataset.tweaks = v === '1' ? 'on' : 'off';
-        </script>
-      )
-    }
   </head>
   <body>
     <a class="skip-link" href="#main">Ga naar de inhoud</a>
     <div class="progress" aria-hidden="true"></div>
-    {SHOW_DESIGN_PICKER && <DesignPicker />}
     <Header />
     <main id="main">
       <slot />
@@ -156,26 +127,10 @@ const {
       const header = document.querySelector<HTMLElement>('.site-header');
       let ticking = false;
 
-      // Floating "Maak een afspraak" button.
-      // Before: appears after scrolling 520px. After ("Na"): appears whenever the hero's own
-      // booking button is not on screen, so on phones it is there from the start if needed.
-      const heroBtn = document.querySelector<HTMLElement>('.hero .btn');
-      let heroBtnVisible = true;
-      if (heroBtn) {
-        new IntersectionObserver(
-          ([e]) => {
-            heroBtnVisible = e.isIntersecting;
-            onScroll();
-          },
-          { threshold: 0.9 }
-        ).observe(heroBtn);
-      }
+      // Floating "Maak een afspraak" button: appears after scrolling 520px, hides near the end.
       function wantCta(y: number, max: number) {
-        const nearBottom = y >= max - 260;
-        if (root.dataset.tweaks === 'on') return !nearBottom && (heroBtn ? !heroBtnVisible : y > 200);
-        return y > 520 && !nearBottom;
+        return y > 520 && y < max - 260;
       }
-      document.addEventListener('praathuis-tweaks', () => onScroll());
 
       function onScroll() {
         const y = window.scrollY;
