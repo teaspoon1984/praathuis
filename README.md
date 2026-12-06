@@ -21,6 +21,7 @@ Website built with [Astro](https://astro.build), deployed on Vercel.
 - `src/components/ContactForm.astro` – contact form; `StickyCta.astro` – floating "Maak een afspraak" button
 - `src/layouts/Layout.astro` – shared page shell, scroll-reveal and parallax script
 - `src/assets/img/<section>/foto.jpg` – photos, one folder per section (Astro resizes them automatically)
+- `public/og-image.png` – the preview image shown when the link is shared (1200×630, black logo on white)
 - `src/styles/global.css` – house colours and fonts; `src/styles/sections.css` – section styles
 
 ## Editor (Keystatic)

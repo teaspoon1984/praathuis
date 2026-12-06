@@ -15,6 +15,8 @@ const {
   title = SEO.title,
   description = SEO.description,
 } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogImage = new URL('/og-image.png', Astro.site).href;
 ---
 
 <!doctype html>
@@ -27,6 +29,18 @@ const {
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:locale" content="nl_BE" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Praathuis" />
+    <meta property="og:url" content={canonical} />
+    <!-- Preview image when the link is shared (WhatsApp, Facebook, Messenger, LinkedIn, mail …) -->
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo van Praathuis: omdat praten helpt" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
     <script is:inline>

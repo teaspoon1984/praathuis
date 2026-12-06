@@ -11,6 +11,9 @@ const isDev = process.argv.includes('dev');
 const withEditor = isDev || Boolean(KEYSTATIC_CLOUD_PROJECT);
 
 export default defineConfig({
+  // The live address; link previews (og:image) need full URLs. Change it if the site moves
+  // to its own domain.
+  site: 'https://praathuis.vercel.app',
   integrations: [react(), ...(withEditor ? [keystatic()] : [])],
   adapter: vercel(),
 });
