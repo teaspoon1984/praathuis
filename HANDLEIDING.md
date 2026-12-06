@@ -4,7 +4,7 @@ Je past de teksten en foto's van de website zelf aan in een eenvoudige editor.
 
 ## Inloggen
 
-1. Ga naar **www.praathuis.be/keystatic**.
+1. Ga naar **www.praathuis.be/editor**.
 2. Log in met je e-mailadres en wachtwoord.
 
 ## Iets veranderen

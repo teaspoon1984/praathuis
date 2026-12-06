@@ -11,9 +11,10 @@ const isDev = process.argv.includes('dev');
 const withEditor = isDev || Boolean(KEYSTATIC_CLOUD_PROJECT);
 
 export default defineConfig({
-  // The live address; link previews (og:image) need full URLs. Change it if the site moves
-  // to its own domain.
+  // The live address; link previews (og:image) need full URLs.
   site: 'https://www.praathuis.be',
   integrations: [react(), ...(withEditor ? [keystatic()] : [])],
+  // Easy-to-remember address for the editor. Keystatic itself has to live at /keystatic.
+  redirects: withEditor ? { '/editor': '/keystatic' } : {},
   adapter: vercel(),
 });

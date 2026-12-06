@@ -26,7 +26,7 @@ Website built with [Astro](https://astro.build), deployed on Vercel.
 
 ## Editor (Keystatic)
 
-Barbara edits text and photos at **/keystatic** ([Keystatic](https://keystatic.com)). Saving
+Barbara edits text and photos at **/editor** (forwards to /keystatic) ([Keystatic](https://keystatic.com)). Saving
 commits the change to GitHub, and Vercel republishes the site. Her guide, in Dutch:
 `HANDLEIDING.md`.
 
