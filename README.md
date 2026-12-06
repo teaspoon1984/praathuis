@@ -42,9 +42,17 @@ commits the change to GitHub, and Vercel republishes the site. Her guide, in Dut
 
 ## Contact form
 
-Set `FORM_ENDPOINT` in `src/config.ts` to a form-service URL (e.g. Formspree or Web3Forms) so messages
-arrive by e-mail directly. While it is empty, the form opens the visitor's own e-mail program with
-the message filled in.
+Messages are sent in the background by `src/pages/api/contact.ts`, through a one.com mailbox, to the
+e-mail address set in the editor. No form service sees or stores them. The function runs in
+Frankfurt (`vercel.json`).
+
+To switch it on, add two environment variables in Vercel (Project → Settings → Environment
+Variables), then redeploy:
+
+- `SMTP_USER`: the one.com mailbox that sends, e.g. `website@praathuis.be`
+- `SMTP_PASS`: that mailbox's password
+
+Until both are set, the form opens the visitor's own e-mail program with the message filled in.
 
 ## Animations
 
