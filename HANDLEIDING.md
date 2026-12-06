@@ -24,5 +24,8 @@ Je past de teksten en foto's van de website zelf aan in een eenvoudige editor.
 - **Een foto vervangen:** klik op **Choose file** en kies een foto op je computer. Vul ook
   "Omschrijving van de foto" in: één korte zin over wat erop staat. Foto's mogen gewoon groot
   zijn; de website maakt ze zelf kleiner.
-- **Iets misgegaan?** Zolang je niet op Save hebt geklikt, is er niets veranderd. Ververs dan
-  gewoon de pagina. Na het opslaan kan Tias elke vorige versie terugzetten.
+- **Rustig uitproberen:** zolang je niet op Save klikt, verandert er niets op de website.
+- **Iets misgegaan?** Al opgeslagen en toch niet goed? Pas het gewoon opnieuw aan en klik weer op
+  Save. Of vraag het aan Tias: elke vorige versie wordt bewaard en kan altijd worden teruggezet.
+
+Er is ook een mooi opgemaakte versie om af te drukken: `Handleiding website Praathuis.pdf`.
