@@ -30,10 +30,10 @@ commits the change to GitHub, and Vercel republishes the site. Her guide, in Dut
 `HANDLEIDING.md`.
 
 - Locally: `npm run dev`, then open `localhost:4321/keystatic`; saving writes straight to the files.
-- Live site: needs a free [Keystatic Cloud](https://keystatic.cloud) project (up to 3 people, who
-  log in with e-mail and password; no GitHub account needed). Put its name (`team/project`) in
-  `KEYSTATIC_CLOUD_PROJECT` in `keystatic.config.ts`. Until then the editor is left out of the live
-  site, so the page stays fully static.
+- Live site: [Keystatic Cloud](https://keystatic.cloud) project `praathuis/praathuis`
+  (`KEYSTATIC_CLOUD_PROJECT` in `keystatic.config.ts`). Up to 3 people on the free plan; invite
+  them in the team on keystatic.cloud. They log in with e-mail and password, no GitHub account
+  needed. Emptying `KEYSTATIC_CLOUD_PROJECT` takes the editor off the live site again.
 - Each section's photo has its own folder because Keystatic names the file after the field
   (`foto.jpg`); a shared folder would let photos overwrite each other.
 - To add a field: add it to the section in `keystatic.config.ts` and to its YAML file, then use

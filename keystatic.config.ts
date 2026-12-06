@@ -8,7 +8,7 @@ import { config, fields, singleton } from '@keystatic/core';
 // then localhost:4321/keystatic) and saves straight to the files in this folder.
 // Fill it in ("team/project" from keystatic.cloud) to let Barbara edit the live site.
 // ---------------------------------------------------------------------------------------
-export const KEYSTATIC_CLOUD_PROJECT = '';
+export const KEYSTATIC_CLOUD_PROJECT = 'praathuis/praathuis';
 
 // Photos live in src/assets/img; Astro resizes them for each screen automatically.
 // Each section keeps its photo in its own folder: Keystatic names the file after the field
