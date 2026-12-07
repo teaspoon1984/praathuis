@@ -1,29 +1,52 @@
 bovenkop: Even checken
 titel: Herken je dit?
-intro: Tik aan wat bij jou past. Er is geen goed of fout antwoord, en niemand ziet wat je kiest.
+intro: >-
+  Klik op wat momenteel bij jou past. Er is geen goed of fout antwoord, en
+  niemand ziet wat je kiest.
 start: Zit er iets bij dat je herkent? Dan ben je hier op de juiste plek.
 zinnen:
   - zin: Mijn hoofd staat nooit stil
-    antwoord: Een hoofd dat altijd aanstaat, is vermoeiend. Samen zoeken we manieren om je gedachten te ordenen, zodat er weer wat rust komt.
+    antwoord: >-
+      Een hoofd dat altijd aanstaat, is vermoeiend. Samen zoeken we manieren om
+      je gedachten te ordenen, zodat er weer wat rust komt.
     kort: je gedachten ordenen, zodat er weer wat rust in je hoofd komt
   - zin: Na een drukke dag ben ik helemaal op
-    antwoord: "Dat is geen zwakte: veel prikkels kosten veel energie. We kijken samen waar jouw energie naartoe gaat en hoe je op jouw manier weer oplaadt."
+    antwoord: >-
+      Dat is geen zwakte: veel prikkels kosten veel energie. We kijken samen
+      waar jouw energie naartoe gaat en hoe je op jouw manier weer oplaadt.
     kort: ontdekken wat je energie kost en hoe je weer oplaadt
-  - zin: Ik verlies snel het overzicht
-    antwoord: Overzicht houden kun je leren. Samen maken we het behapbaar, met structuur, een planning en kleine stappen die je meteen kunt gebruiken.
+  - zin: 'Ik zit niet zo goed in mijn vel. '
+    antwoord: .
     kort: structuur en een planning die echt bij jou past
   - zin: Ik lig 's nachts te piekeren
-    antwoord: Als het stil wordt, worden gedachten vaak luider. We kijken wat je bezighoudt en geven het piekeren samen een plek, zodat je beter tot rust komt.
+    antwoord: >-
+      Als het stil wordt, worden gedachten vaak luider. We kijken wat je
+      bezighoudt en geven het piekeren samen een plek, zodat je beter tot rust
+      komt.
     kort: het piekeren een plek geven, zodat je beter slaapt
   - zin: Ik voel me vaak anders dan anderen
-    antwoord: Anders zijn is niet fout. In de gesprekken is er ruimte om te ontdekken wie je bent, wat je nodig hebt en hoe je je tot anderen verhoudt.
+    antwoord: >-
+      Anders zijn is niet fout. In de gesprekken is er ruimte om te ontdekken
+      wie je bent, wat je nodig hebt en hoe je je tot anderen verhoudt.
     kort: ontdekken wie je bent en wat jij nodig hebt
   - zin: Ik weet niet goed waar ik moet beginnen
-    antwoord: Dan begin je gewoon hier. Je hoeft niets voor te bereiden. In een eerste gesprek kijken we samen wat er speelt en wat een goede eerste stap is.
+    antwoord: >-
+      Dan begin je gewoon hier. Je hoeft niets voor te bereiden. In een eerste
+      gesprek kijken we samen wat er speelt en wat een goede eerste stap is.
     kort: samen een eerste stap zetten, zonder dat je alles al moet weten
 samen:
-  twee: "Twee dingen die vaak samengaan. Je bent zeker niet de enige. Daar kunnen we samen aan werken:"
-  drie: "Dat is best wat tegelijk, en goed dat je het benoemt. Samen kijken we naar:"
-  vier: "Vier dingen die zwaar kunnen wegen. Je hoeft ze niet allemaal tegelijk op te lossen. We beginnen bij wat nu het meest telt:"
-  vijf: "Dat is veel om te dragen. Je hoeft het niet alleen uit te zoeken. Stap voor stap werken we aan:"
-  zes: "Alles herkend? Dan is het fijn om iemand te hebben die met je meedenkt. Samen werken we aan:"
+  twee: >-
+    Twee dingen die vaak samengaan. Je bent zeker niet de enige. Daar kunnen we
+    samen aan werken.
+  drie: >-
+    Dat is best wat tegelijk, en goed dat je het benoemt. Samen zoeken we naar
+    een manier om dit te verbeteren 
+  vier: >-
+    Vier dingen die zwaar kunnen wegen. Je hoeft ze niet allemaal tegelijk op te
+    lossen. We beginnen bij wat nu het meest doorweegt. 
+  vijf: >-
+    Dat is veel om te dragen. Je hoeft het niet alleen uit te zoeken. Stap voor
+    stap werken we aan een manier om je terug tot bij jezelf te brengen. 
+  zes: >-
+    Alles herkend? Dan is het fijn om iemand te hebben die met je meedenkt. Een
+    frisse kijk kan al veel inzichten brengen. Een luisterend oor opluchting. 
