@@ -19,7 +19,7 @@ import { EMAIL } from '../data/content';
   </div>
   <div class="field-row">
     <div class="field">
-      <label for="cf-email">E-mail *</label>
+      <label for="cf-email">E-mail<span class="email-req"> *</span></label>
       <input id="cf-email" name="email" type="email" autocomplete="email" required />
     </div>
     <div class="field">
@@ -69,13 +69,17 @@ import { EMAIL } from '../data/content';
     const email = form.dataset.email || '';
     const tel = form.querySelector<HTMLInputElement>('input[name=telefoon]')!;
     const telMark = form.querySelector<HTMLElement>('.tel-req')!;
+    const mail = form.querySelector<HTMLInputElement>('input[name=email]')!;
+    const mailMark = form.querySelector<HTMLElement>('.email-req')!;
 
-    // Phone or SMS chosen: then the phone number is required.
+    // Phone or SMS chosen: the phone number is required and e-mail becomes optional.
     const syncPhone = () => {
       const choice = form.querySelector<HTMLInputElement>('input[name=voorkeur]:checked');
       const needed = !!choice && choice.value !== 'E-mail';
       tel.required = needed;
       telMark.hidden = !needed;
+      mail.required = !needed;
+      mailMark.hidden = needed;
       tel.setCustomValidity('');
     };
     form.querySelectorAll('input[name=voorkeur]').forEach((r) => r.addEventListener('change', syncPhone));
@@ -102,7 +106,7 @@ import { EMAIL } from '../data/content';
           '',
           '—',
           `Naam: ${name}`,
-          `E-mail: ${data.get('email')}`,
+          `E-mail: ${data.get('email') || '-'}`,
           `Telefoon: ${data.get('telefoon') || '-'}`,
           `Liefst antwoord via: ${data.get('voorkeur')}`,
         ].join('\n');

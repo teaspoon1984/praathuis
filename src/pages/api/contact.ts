@@ -46,11 +46,15 @@ export const POST: APIRoute = async ({ request }) => {
   const voorkeur = oneLine(data.get('voorkeur')) || 'E-mail';
   const bericht = String(data.get('bericht') ?? '').trim().slice(0, LIMITS.message);
 
-  if (!voornaam || !naam || !bericht || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+  // E-mail is needed when the answer goes by e-mail; with phone or SMS it is optional,
+  // but if it is filled in it must look like an address.
+  const byEmail = voorkeur === 'E-mail';
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!voornaam || !naam || !bericht || (byEmail && !emailOk) || (email && !emailOk)) {
     return json(422, { error: 'invalid' });
   }
   // Phone or SMS chosen: a phone number is needed to answer.
-  if (voorkeur !== 'E-mail' && !telefoon) return json(422, { error: 'phone-required' });
+  if (!byEmail && !telefoon) return json(422, { error: 'phone-required' });
 
   const name = `${voornaam} ${naam}`;
   const text = [
@@ -58,11 +62,13 @@ export const POST: APIRoute = async ({ request }) => {
     '',
     '—',
     `Naam: ${name}`,
-    `E-mail: ${email}`,
+    `E-mail: ${email || '-'}`,
     `Telefoon: ${telefoon || '-'}`,
     `Liefst antwoord via: ${voorkeur}`,
     '',
-    'Verstuurd via het contactformulier op praathuis.be. Klik op Beantwoorden om rechtstreeks te antwoorden.',
+    email
+      ? 'Verstuurd via het contactformulier op praathuis.be. Klik op Beantwoorden om rechtstreeks te antwoorden.'
+      : 'Verstuurd via het contactformulier op praathuis.be. Geen e-mailadres opgegeven: antwoord via telefoon of sms.',
   ].join('\n');
 
   try {
@@ -76,7 +82,7 @@ export const POST: APIRoute = async ({ request }) => {
     await transport.sendMail({
       from: { name: 'Website Praathuis', address: user },
       to: EMAIL,
-      replyTo: { name, address: email },
+      ...(email ? { replyTo: { name, address: email } } : {}),
       subject: `Bericht via praathuis.be van ${name}`,
       text,
     });
