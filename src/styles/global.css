@@ -44,6 +44,9 @@
 
 html {
   overflow-x: clip;
+  /* Keep the scrollbar's space even while the open menu stops scrolling, so the page
+     doesn't jump sideways when the menu opens or closes. */
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: 74px;
   font-size: 112.5%; /* 18px basis, rustig leesbaar */

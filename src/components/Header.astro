@@ -72,11 +72,12 @@ const links = [
   const opener = document.querySelector<HTMLButtonElement>('.menu-open');
   opener?.addEventListener('click', () => {
     if (!menu || !opener) return;
-    menu.showModal();
-    // Where the Menu button is, so the dropdown unfolds from it
+    // Where the Menu button is, so the dropdown unfolds from it. Measured before the menu
+    // opens: opening it stops the page scrolling, which changes the reported page width.
     const b = opener.getBoundingClientRect();
     menu.style.setProperty('--btn-top', `${b.top}px`);
     menu.style.setProperty('--btn-right', `${document.documentElement.clientWidth - b.right}px`);
+    menu.showModal();
   });
   menu?.querySelector('.menu-close')?.addEventListener('click', () => menu.close());
   // A click beside the dropdown (on the dimmed page) closes it
