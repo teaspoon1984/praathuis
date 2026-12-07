@@ -87,6 +87,7 @@
   font-family: var(--serif);
   font-style: italic;
   font-size: 1.2rem;
+  line-height: 1.3; /* tighter than body text when it runs over two lines */
   color: var(--accent);
   animation: rise 1.1s 1.3s var(--ease) both;
 }

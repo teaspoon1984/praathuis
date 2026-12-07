@@ -48,7 +48,7 @@ html {
      doesn't jump sideways when the menu opens or closes. */
   scrollbar-gutter: stable;
   scroll-behavior: smooth;
-  scroll-padding-top: 74px;
+  scroll-padding-top: 80px;
   font-size: 112.5%; /* 18px basis, rustig leesbaar */
 }
 
