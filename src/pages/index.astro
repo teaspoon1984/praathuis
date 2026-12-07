@@ -9,9 +9,40 @@ import EersteGesprek from '../components/sections/EersteGesprek.astro';
 import Tarieven from '../components/sections/Tarieven.astro';
 import Quote from '../components/sections/Quote.astro';
 import Contact from '../components/sections/Contact.astro';
+import { ADDRESS, EMAIL, PHONE_LINK, SEO, tarieven } from '../data/content';
+
+// What Google shows about the practice (name, address, phone …) in search results and on Maps.
+// Everything comes from the editor, so it stays up to date when Barbara changes her details.
+const site = Astro.site!.href;
+const prices = tarieven.map((t) => Number(t.prijs.replace(/[^\d]/g, ''))).filter(Boolean);
+const [postcode, ...plaats] = ADDRESS.postcodeGemeente.split(' ');
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site}#praathuis`,
+  name: 'Praathuis',
+  description: SEO.description,
+  url: site,
+  logo: new URL('/favicon.svg', site).href,
+  image: new URL('/og-image.png', site).href,
+  email: EMAIL,
+  telephone: PHONE_LINK.replace('tel:', ''),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: ADDRESS.straat,
+    postalCode: postcode,
+    addressLocality: plaats.join(' '),
+    addressRegion: 'West-Vlaanderen',
+    addressCountry: 'BE',
+  },
+  areaServed: 'Brugge',
+  founder: { '@type': 'Person', name: 'Barbara Somers' },
+  ...(prices.length && { priceRange: `€${Math.min(...prices)}–€${Math.max(...prices)}` }),
+};
 ---
 
 <Layout>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(business)} />
   <Hero />
   <Band />
   <Gesprekspartner />

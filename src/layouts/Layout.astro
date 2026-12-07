@@ -3,19 +3,24 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import StickyCta from '../components/StickyCta.astro';
 import { SEO } from '../data/content';
+import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 import '../styles/sections.css';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Keep this page out of Google (e.g. the 404 page) */
+  noindex?: boolean;
 }
 
 const {
   title = SEO.title,
   description = SEO.description,
+  noindex = false,
 } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// The page's own address, without a trailing slash (/privacy, not /privacy/)
+const canonical = new URL(Astro.url.pathname.replace(/(.)\/$/, '$1'), Astro.site).href;
 const ogImage = new URL('/og-image.png', Astro.site).href;
 ---
 
@@ -42,7 +47,11 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
     <meta name="twitter:image" content={ogImage} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
+    <slot name="head" />
+    <!-- Visitor counts (Vercel Web Analytics): no cookies, nothing stored on the visitor's device -->
+    <Analytics />
     <script is:inline>
       // Runs before the page paints: JS flag + animation preference.
       (function () {

@@ -7,7 +7,9 @@ const year = new Date().getFullYear();
   <div class="container inner">
     <div>
       <p>© {year} Praathuis · Barbara Somers · {ADDRESS.straat}, {ADDRESS.postcodeGemeente}</p>
-      {BTW && <p class="small">BTW {BTW}</p>}
+      <p class="small">
+        {BTW && <>BTW {BTW} · </>}<a href="/privacy">Privacyverklaring</a>
+      </p>
     </div>
     <button type="button" class="motion-toggle" data-motion-toggle aria-pressed="false">
       Animaties uitzetten
@@ -37,6 +39,9 @@ const year = new Date().getFullYear();
   .small {
     font-size: 0.8rem;
     opacity: 0.85;
+  }
+  .small a {
+    color: inherit;
   }
   .motion-toggle {
     font: inherit;

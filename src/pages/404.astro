@@ -1,0 +1,25 @@
+---
+// Shown for any address that doesn't exist on the site.
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout
+  title="Pagina niet gevonden | Praathuis"
+  description="Deze pagina bestaat niet (meer)."
+  noindex
+>
+  <section class="section text-page not-found">
+    <div class="container">
+      <p class="eyebrow">Pagina niet gevonden</p>
+      <h1>Deze pagina bestaat niet (meer)</h1>
+      <p class="intro">
+        Misschien is de link verouderd, of zit er een tikfout in het adres. Geen probleem: op de
+        startpagina vind je alles terug.
+      </p>
+      <p class="actions-404">
+        <a href="/" class="btn">Naar de startpagina</a>
+        <a href="/#contact" class="btn btn-secondary">Neem contact op</a>
+      </p>
+    </div>
+  </section>
+</Layout>

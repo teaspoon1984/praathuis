@@ -862,6 +862,9 @@ html.no-motion .gtk-badge .icon path {
   font-size: 0.85rem;
   color: var(--muted);
 }
+.privacy a {
+  color: inherit;
+}
 .form-status {
   margin: 1rem 0 0;
 }
@@ -1170,3 +1173,47 @@ html.show-cta .sticky-cta {
   max-width: none;
 }
 
+
+/* ---------- Text pages (privacy, 404) ---------- */
+.text-page .container {
+  max-width: 44rem;
+}
+.text-page h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  margin-bottom: 0.5rem;
+}
+.text-page .updated {
+  font-size: 0.88rem;
+  color: var(--muted, inherit);
+  opacity: 0.8;
+}
+.text-page .intro {
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+.text-page h2 {
+  font-size: clamp(1.3rem, 3vw, 1.6rem);
+  margin-top: 2.5rem;
+}
+.text-page h3 {
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+}
+.text-page address {
+  font-style: normal;
+}
+.text-page a:not(.btn) {
+  color: var(--accent);
+}
+.text-page .back {
+  margin-top: 3rem;
+}
+.not-found {
+  min-height: 55vh;
+}
+.actions-404 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
