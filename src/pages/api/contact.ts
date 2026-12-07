@@ -49,6 +49,8 @@ export const POST: APIRoute = async ({ request }) => {
   if (!voornaam || !naam || !bericht || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return json(422, { error: 'invalid' });
   }
+  // Phone or SMS chosen: a phone number is needed to answer.
+  if (voorkeur !== 'E-mail' && !telefoon) return json(422, { error: 'phone-required' });
 
   const name = `${voornaam} ${naam}`;
   const text = [

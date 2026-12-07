@@ -23,7 +23,7 @@ import { EMAIL } from '../data/content';
       <input id="cf-email" name="email" type="email" autocomplete="email" required />
     </div>
     <div class="field">
-      <label for="cf-telefoon">Telefoon</label>
+      <label for="cf-telefoon">Telefoon<span class="tel-req" hidden> *</span></label>
       <input id="cf-telefoon" name="telefoon" type="tel" autocomplete="tel" />
     </div>
   </div>
@@ -67,6 +67,26 @@ import { EMAIL } from '../data/content';
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const endpoint = form.dataset.endpoint || '';
     const email = form.dataset.email || '';
+    const tel = form.querySelector<HTMLInputElement>('input[name=telefoon]')!;
+    const telMark = form.querySelector<HTMLElement>('.tel-req')!;
+
+    // Phone or SMS chosen: then the phone number is required.
+    const syncPhone = () => {
+      const choice = form.querySelector<HTMLInputElement>('input[name=voorkeur]:checked');
+      const needed = !!choice && choice.value !== 'E-mail';
+      tel.required = needed;
+      telMark.hidden = !needed;
+      tel.setCustomValidity('');
+    };
+    form.querySelectorAll('input[name=voorkeur]').forEach((r) => r.addEventListener('change', syncPhone));
+    form.addEventListener('reset', () => setTimeout(syncPhone));
+    tel.addEventListener('input', () => tel.setCustomValidity(''));
+    tel.addEventListener('invalid', () => {
+      if (tel.validity.valueMissing) {
+        tel.setCustomValidity('Vul je telefoonnummer in, zodat ik je kan bellen of een bericht kan sturen.');
+      }
+    });
+    syncPhone();
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
