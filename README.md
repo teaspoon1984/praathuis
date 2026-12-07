@@ -39,6 +39,8 @@ commits the change to GitHub, and Vercel republishes the site. Her guide, in Dut
   needed. Emptying `KEYSTATIC_CLOUD_PROJECT` takes the editor off the live site again.
 - Each section's photo has its own folder because Keystatic names the file after the field
   (`foto.jpg`); a shared folder would let photos overwrite each other.
+- The privacy page (`/privacy`) is the "Privacyverklaring" singleton, stored as
+  `src/content/site/privacy.mdoc` (Markdoc). Contact details on that page come from Contactgegevens.
 - To add a field: add it to the section in `keystatic.config.ts` and to its YAML file, then use
   it in the component through `src/data/content.ts`.
 

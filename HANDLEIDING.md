@@ -11,7 +11,8 @@ Je past de teksten en foto's van de website zelf aan in een eenvoudige editor.
 
 1. Kies links het deel van de pagina dat je wilt aanpassen. Ze staan in dezelfde volgorde als op
    de website, van boven naar onder. Je telefoonnummer, adres en de tekst voor Google staan onder
-   **Contactgegevens en Google**.
+   **Contactgegevens en Google**. De tekst van de privacypagina staat onder **Privacyverklaring**;
+   pas daar ook de datum aan als je iets verandert.
 2. Pas de tekst aan in de vakjes. Onder elk vakje staat kort wat het is.
 3. Klik rechtsboven op **Save** (opslaan).
 4. Na een à twee minuten staat de wijziging op de website. Ververs de pagina om ze te zien.
