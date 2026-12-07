@@ -3,10 +3,10 @@ import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
 import keystatic from '@keystatic/astro';
 import vercel from '@astrojs/vercel';
-import { KEYSTATIC_CLOUD_PROJECT } from './keystatic.config';
+import { KEYSTATIC_CLOUD_PROJECT } from './keystatic.cloud';
 
 // The editor (/keystatic) is part of the live site once a Keystatic Cloud project is set in
-// keystatic.config.ts. Before that, it only runs locally with `npm run dev`.
+// keystatic.cloud.ts. Before that, it only runs locally with `npm run dev`.
 const isDev = process.argv.includes('dev');
 const withEditor = isDev || Boolean(KEYSTATIC_CLOUD_PROJECT);
 

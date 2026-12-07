@@ -1,14 +1,14 @@
 import { config, fields, singleton } from '@keystatic/core';
 
 // ---------------------------------------------------------------------------------------
-// Barbara's editor (Keystatic). Open /keystatic on the site, change words or photos, press
+// Barbara's editor (Keystatic). Open /editor on the site, change words or photos, press
 // Save: the change goes to GitHub and Vercel republishes the site within a minute or two.
-//
-// While KEYSTATIC_CLOUD_PROJECT is empty, the editor only works locally (`npm run dev`,
-// then localhost:4321/keystatic) and saves straight to the files in this folder.
-// Fill it in ("team/project" from keystatic.cloud) to let Barbara edit the live site.
+// The Keystatic Cloud project is set in keystatic.cloud.ts; the logo, colours and font of the
+// editor in src/keystatic-brand.tsx and public/keystatic-theme.css.
 // ---------------------------------------------------------------------------------------
-export const KEYSTATIC_CLOUD_PROJECT = 'praathuis/praathuis';
+import { KEYSTATIC_CLOUD_PROJECT } from './keystatic.cloud';
+import { BrandMark } from './src/keystatic-brand';
+export { KEYSTATIC_CLOUD_PROJECT };
 
 // Photos live in src/assets/img; Astro resizes them for each screen automatically.
 // Each section keeps its photo in its own folder: Keystatic names the file after the field
@@ -58,7 +58,7 @@ export default config({
   storage: KEYSTATIC_CLOUD_PROJECT ? { kind: 'cloud' } : { kind: 'local' },
   ...(KEYSTATIC_CLOUD_PROJECT ? { cloud: { project: KEYSTATIC_CLOUD_PROJECT } } : {}),
   ui: {
-    brand: { name: 'Praathuis' },
+    brand: { name: 'Praathuis', mark: BrandMark },
     navigation: {
       'De pagina, van boven naar onder': [
         'bovenaan',

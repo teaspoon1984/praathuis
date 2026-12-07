@@ -1,0 +1,78 @@
+/* The editor's look (/keystatic): the site's terracotta accent and Inter font instead of
+   Keystatic's standard blue. Loaded on every editor page by src/middleware.ts.
+   Keystatic's accent colour is its "indigo" scale; swapping its 12 steps recolours buttons,
+   links, focus rings and selected items in one go. A Keystatic update can rename these
+   variables; the editor then simply falls back to its own blue. */
+
+@font-face {
+  font-family: 'Inter Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('/fonts/inter-variable.woff2') format('woff2-variations');
+}
+
+.kui-theme.kui-scheme--auto,
+.kui-theme.kui-scheme--light {
+  --kui-color-scale-indigo1: #fffcfb;
+  --kui-color-scale-indigo2: #fdf6f3;
+  --kui-color-scale-indigo3: #fdf0ec;
+  --kui-color-scale-indigo4: #fae6df;
+  --kui-color-scale-indigo5: #f7dcd4;
+  --kui-color-scale-indigo6: #f1cfc4;
+  --kui-color-scale-indigo7: #e6b8aa;
+  --kui-color-scale-indigo8: #d9a597;
+  --kui-color-scale-indigo9: #9a5d4c;
+  --kui-color-scale-indigo10: #8a5142;
+  --kui-color-scale-indigo11: #7f4a3b;
+  --kui-color-scale-indigo12: #4a2c23;
+  /* Greys warmed towards the site's off-white and text colour. */
+  --kui-color-scale-slate1: #ffffff;
+  --kui-color-scale-slate2: #fffaf8;
+  --kui-color-scale-slate3: #fbf3f0;
+  --kui-color-scale-slate4: #f5ebe7;
+  --kui-color-scale-slate5: #ecdfda;
+  --kui-color-scale-slate6: #ddcdc7;
+  --kui-color-scale-slate7: #c4b2ab;
+  --kui-color-scale-slate8: #9e8e88;
+  --kui-color-scale-slate9: #7a6c67;
+  --kui-color-scale-slate10: #574b47;
+  --kui-color-scale-slate11: #3a3330;
+}
+
+.kui-theme.kui-scheme--dark {
+  --kui-color-scale-indigo1: #1b1412;
+  --kui-color-scale-indigo2: #221916;
+  --kui-color-scale-indigo3: #2e1f1a;
+  --kui-color-scale-indigo4: #3a2620;
+  --kui-color-scale-indigo5: #452d26;
+  --kui-color-scale-indigo6: #54362d;
+  --kui-color-scale-indigo7: #6b4539;
+  --kui-color-scale-indigo8: #8a5a4a;
+  --kui-color-scale-indigo9: #a3624f;
+  --kui-color-scale-indigo10: #b06c58;
+  --kui-color-scale-indigo11: #e8a896;
+  --kui-color-scale-indigo12: #f7dcd4;
+}
+
+/* In dark mode the greys stay Keystatic's own. */
+@media (prefers-color-scheme: dark) {
+  .kui-theme.kui-scheme--auto {
+    --kui-color-scale-indigo1: #1b1412;
+    --kui-color-scale-indigo2: #221916;
+    --kui-color-scale-indigo3: #2e1f1a;
+    --kui-color-scale-indigo4: #3a2620;
+    --kui-color-scale-indigo5: #452d26;
+    --kui-color-scale-indigo6: #54362d;
+    --kui-color-scale-indigo7: #6b4539;
+    --kui-color-scale-indigo8: #8a5a4a;
+    --kui-color-scale-indigo9: #a3624f;
+    --kui-color-scale-indigo10: #b06c58;
+    --kui-color-scale-indigo11: #e8a896;
+    --kui-color-scale-indigo12: #f7dcd4;
+  }
+}
+
+.kui-theme.kui-theme {
+  --kui-typography-font-family-base: 'Inter Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}

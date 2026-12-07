@@ -15,7 +15,9 @@ Website built with [Astro](https://astro.build), deployed on Vercel.
 
 - `src/content/site/*.yaml` – all of Barbara's text, prices and contact details, one file per section
   (edited in the editor, see below); `src/data/content.ts` reads them for the sections
-- `keystatic.config.ts` – the editor: which fields Barbara sees, with their Dutch labels
+- `keystatic.config.ts` – the editor: which fields Barbara sees, with their Dutch labels;
+  `src/keystatic-brand.tsx` (logo) and `public/keystatic-theme.css` (colours, font) – its look,
+  matching the site; `src/middleware.ts` adds that stylesheet to the editor pages
 - `src/pages/index.astro` – the site is one page; the menu jumps to its sections
 - `src/components/sections/` – the building blocks (hero, aanbod, tarieven, eerste gesprek, contact …)
 - `src/components/ContactForm.astro` – contact form; `StickyCta.astro` – floating "Maak een afspraak" button
@@ -32,7 +34,7 @@ commits the change to GitHub, and Vercel republishes the site. Her guide, in Dut
 
 - Locally: `npm run dev`, then open `localhost:4321/keystatic`; saving writes straight to the files.
 - Live site: [Keystatic Cloud](https://keystatic.cloud) project `praathuis/praathuis`
-  (`KEYSTATIC_CLOUD_PROJECT` in `keystatic.config.ts`). Up to 3 people on the free plan; invite
+  (`KEYSTATIC_CLOUD_PROJECT` in `keystatic.cloud.ts`). Up to 3 people on the free plan; invite
   them in the team on keystatic.cloud. They log in with e-mail and password, no GitHub account
   needed. Emptying `KEYSTATIC_CLOUD_PROJECT` takes the editor off the live site again.
 - Each section's photo has its own folder because Keystatic names the file after the field

@@ -1,5 +1,5 @@
 // All of Barbara's text, photos and practical details. They live in src/content/site/*.yaml,
-// which she edits in the editor at /keystatic (see keystatic.config.ts). This file reads them
+// which she edits in the editor at /editor (see keystatic.config.ts). This file reads them
 // once, when the site is built, and hands them to the sections.
 import { createReader } from '@keystatic/core/reader';
 import type { ImageMetadata } from 'astro';
