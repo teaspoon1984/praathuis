@@ -71,7 +71,7 @@ export default config({
         'citaat',
         'contact',
       ],
-      Algemeen: ['gegevens'],
+      Algemeen: ['gegevens', 'privacy'],
     },
   },
   singletons: {
@@ -291,6 +291,39 @@ export default config({
       schema: {
         ...kop(),
         intro: alinea('Uitleg onder de titel'),
+      },
+    }),
+
+    // The page www.praathuis.be/privacy. Name, address, e-mail and phone are added
+    // automatically from Contactgegevens, under the introduction.
+    privacy: singleton({
+      label: 'Privacyverklaring',
+      path: path('privacy'),
+      format: { contentField: 'tekst' },
+      schema: {
+        bijgewerkt: fields.date({
+          label: 'Laatst bijgewerkt op',
+          description: 'Zet hier de datum waarop je de tekst voor het laatst veranderde.',
+          validation: { isRequired: true },
+        }),
+        intro: alinea(
+          'Inleiding',
+          'Bovenaan de pagina. Daaronder volgen vanzelf je naam, adres, e-mail en telefoon (uit Contactgegevens).'
+        ),
+        tekst: fields.markdoc({
+          label: 'De rest van de tekst',
+          description:
+            'Gebruik de knoppen bovenaan om een tussentitel of een link te maken. Een tussentitel maak je met het menu waar "Paragraph" staat: kies "Heading 2" voor een grote, "Heading 3" voor een kleinere.',
+          options: {
+            heading: [2, 3],
+            image: false,
+            table: false,
+            code: false,
+            codeBlock: false,
+            blockquote: false,
+            divider: false,
+          },
+        }),
       },
     }),
   },

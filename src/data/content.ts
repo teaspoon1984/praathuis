@@ -4,6 +4,7 @@
 import { createReader } from '@keystatic/core/reader';
 import type { ImageMetadata } from 'astro';
 import keystaticConfig from '../../keystatic.config';
+import Markdoc from '@markdoc/markdoc';
 
 const reader = createReader(process.cwd(), keystaticConfig);
 const read = <T>(p: Promise<T | null>, name: string) =>
@@ -96,3 +97,15 @@ export const tarieven = tarievenData.prijzen.map((t) => ({ ...t, tekst: paragrap
 export const quote = { ...citaat, foto: photo(citaat.foto) };
 
 export const contactSectie = contact;
+
+// ---------- Privacy statement (/privacy) ----------
+const privacyData = await read(s.privacy.read({ resolveLinkedFiles: true }), 'privacy');
+export const privacy = {
+  bijgewerkt: new Date(privacyData.bijgewerkt).toLocaleDateString('nl-BE', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  }),
+  intro: privacyData.intro,
+  html: Markdoc.renderers.html(Markdoc.transform(privacyData.tekst.node)),
+};

@@ -1,11 +1,8 @@
 ---
-// Privacy statement. Contact details come from the editor (Contactgegevens).
-// Barbara: check this text, especially how long messages are kept ("Hoe lang …").
+// Privacy statement. Barbara edits it in the editor under "Privacyverklaring"
+// (src/content/site/privacy.mdoc). Name, address, e-mail and phone come from Contactgegevens.
 import Layout from '../layouts/Layout.astro';
-import { ADDRESS, BOOKING_URL, BTW, EMAIL, PHONE, PHONE_LINK } from '../data/content';
-
-const UPDATED = '7 december 2026';
-const bookingHost = BOOKING_URL ? new URL(BOOKING_URL).hostname.replace(/^www\./, '') : '';
+import { ADDRESS, BTW, EMAIL, PHONE, PHONE_LINK, privacy } from '../data/content';
 ---
 
 <Layout
@@ -16,13 +13,9 @@ const bookingHost = BOOKING_URL ? new URL(BOOKING_URL).hostname.replace(/^www\./
     <div class="container">
       <p class="eyebrow">Privacy</p>
       <h1>Privacyverklaring</h1>
-      <p class="updated">Laatst bijgewerkt op {UPDATED}.</p>
+      <p class="updated">Laatst bijgewerkt op {privacy.bijgewerkt}.</p>
 
-      <p class="intro">
-        Bij Praathuis deel je soms heel persoonlijke dingen. Daarom ga ik zorgvuldig om met je
-        gegevens. Hier lees je welke gegevens ik via deze website ontvang, waarom, hoe lang ik ze
-        bewaar en welke rechten je hebt.
-      </p>
+      <p class="intro">{privacy.intro}</p>
 
       <h2>Wie is verantwoordelijk voor je gegevens?</h2>
       <address>
@@ -32,86 +25,7 @@ const bookingHost = BOOKING_URL ? new URL(BOOKING_URL).hostname.replace(/^www\./
         <a href={`mailto:${EMAIL}`}>{EMAIL}</a> · <a href={PHONE_LINK}>{PHONE}</a>
       </address>
 
-      <h2>Welke gegevens en waarvoor?</h2>
-      <h3>Het contactformulier</h3>
-      <p>
-        Als je het formulier invult, ontvang ik je voornaam, naam, e-mailadres, je telefoonnummer
-        (als je dat invult), hoe je liefst antwoord krijgt en je bericht. Ik gebruik die gegevens
-        alleen om je te antwoorden en, als je dat wilt, een gesprek met je te plannen.
-      </p>
-      <p>
-        Je bericht komt als e-mail in mijn mailbox terecht. De website zelf bewaart het niet. Je
-        hoeft in het formulier niet uitgebreid te vertellen waarover je wilt praten. Vertel je zelf
-        iets over je gezondheid of je situatie, dan gebruik ik dat alleen om je verder te helpen,
-        omdat jij het mij toevertrouwt.
-      </p>
-
-      {
-        bookingHost && (
-          <>
-            <h3>Online een afspraak maken</h3>
-            <p>
-              Een afspraak plan je via {bookingHost}, een aparte dienst. Daar vul je je naam en
-              e-mailadres in en kies je een moment; die gegevens krijg ik ook te zien. Voor wat{' '}
-              {bookingHost} zelf met je gegevens doet, geldt hun eigen privacyverklaring.
-            </p>
-          </>
-        )
-      }
-
-      <h3>Je bezoek aan de website</h3>
-      <p>
-        Om te weten hoeveel mensen de website bezoeken en welke pagina’s ze bekijken, tel ik
-        bezoeken anoniem met Vercel Web Analytics. Dat gebeurt zonder cookies, zonder je over
-        andere websites te volgen en zonder een profiel van je te maken: ik zie alleen totalen, zoals
-        het aantal bezoekers, het land en het soort toestel.
-      </p>
-      <p>
-        Om de pagina’s te kunnen tonen en de website te beschermen tegen misbruik, verwerkt het
-        bedrijf dat de website host (Vercel) technische gegevens zoals je IP-adres. Die worden
-        kort bewaard en niet voor andere doelen gebruikt.
-      </p>
-
-      <h3>Cookies</h3>
-      <p>
-        Deze website plaatst geen cookies. Zet je de animaties uit (onderaan de pagina), dan
-        onthoudt je eigen browser die keuze. Die keuze blijft op je toestel en wordt nergens
-        naartoe gestuurd.
-      </p>
-
-      <h2>Wie krijgt je gegevens nog te zien?</h2>
-      <p>
-        Niemand anders, behalve de diensten die nodig zijn om de website en e-mail te laten werken:
-        Vercel (hosting van de website, met servers in Frankfurt) en one.com (mijn e-mail, in de
-        EU). Zij gebruiken je gegevens alleen in mijn opdracht. Ik verkoop je gegevens nooit en deel
-        ze niet met anderen, tenzij de wet mij daartoe verplicht.
-      </p>
-
-      <h2>Hoe lang bewaar ik je gegevens?</h2>
-      <p>
-        Ik bewaar je bericht en mijn antwoord zolang dat nodig is om je verder te helpen. Komt er
-        geen afspraak van, dan verwijder ik je bericht ten laatste één jaar na ons laatste contact.
-      </p>
-
-      <h2>Wat zijn je rechten?</h2>
-      <p>
-        Je mag altijd vragen welke gegevens ik van je heb, ze laten verbeteren of verwijderen, je
-        verzetten tegen het gebruik ervan, of ze in een gangbaar formaat opvragen. Mail me
-        daarvoor op <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Ik antwoord binnen een maand.
-      </p>
-      <p>
-        Ben je niet tevreden over hoe ik met je gegevens omga? Laat het me eerst weten, dan zoeken
-        we samen een oplossing. Je kunt ook een klacht indienen bij de{' '}
-        <a href="https://www.gegevensbeschermingsautoriteit.be" target="_blank" rel="noopener"
-          >Gegevensbeschermingsautoriteit</a
-        >, Drukpersstraat 35, 1000 Brussel.
-      </p>
-
-      <h2>Wijzigingen</h2>
-      <p>
-        Als er iets verandert aan hoe ik met je gegevens omga, pas ik deze verklaring aan. De datum
-        bovenaan toont wanneer dat voor het laatst gebeurde.
-      </p>
+      <div class="text-page-body" set:html={privacy.html} />
 
       <p class="back"><a href="/" class="btn btn-secondary">Terug naar de startpagina</a></p>
     </div>
