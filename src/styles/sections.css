@@ -496,14 +496,27 @@ html:not(.js) .price-card::before {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  /* Softened so any photo sits calmly next to the pale page */
-  filter: saturate(0.7) contrast(0.8) brightness(1.06);
 }
 .quote::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: rgb(255 250 248 / 0.5);
+  background: rgb(255 250 248 / 0.15);
+}
+.quote-opt {
+  display: none;
+}
+html:not([data-optie]) .quote-opt-1,
+html[data-optie='1'] .quote-opt-1,
+html[data-optie='2'] .quote-opt-2,
+html[data-optie='3'] .quote-opt-3 {
+  display: block;
+}
+.quote-opt-1 img {
+  object-position: 50% 38%;
+}
+.quote-opt-3 img {
+  object-position: 50% 82%;
 }
 .quote-words {
   position: relative;
@@ -1288,4 +1301,121 @@ html.show-cta .sticky-cta {
 }
 .card-links a::after {
   content: ' →';
+}
+
+/* ---------- Drawing at the top (options 1–3, preview) ---------- */
+.hero-art {
+  max-width: 420px;
+  margin: 0 auto;
+}
+.hero-art.waiting .art * {
+  animation-play-state: paused;
+}
+@media (max-width: 859px) {
+  .hero-art {
+    max-width: 340px;
+  }
+}
+.art {
+  display: none;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+html:not([data-optie]) .art-1,
+html[data-optie='1'] .art-1,
+html[data-optie='2'] .art-2,
+html[data-optie='3'] .art-3 {
+  display: block;
+}
+.art-blob {
+  fill: var(--blush-soft);
+  transform-origin: 50% 55%;
+  animation: art-blob 1.6s 0.1s var(--ease) both;
+}
+.art-fill {
+  fill: #fff;
+  animation: fade-in 1.2s 1.7s ease both;
+}
+.art-lines path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: draw 1.1s calc(0.3s + var(--n) * 0.32s) var(--ease) both;
+}
+.art-lines .art-smoke,
+.art-lines .art-steam,
+.art-lines .art-wave {
+  stroke: var(--terracotta);
+  stroke-width: 2.5;
+  animation-duration: 1.8s;
+}
+.art-glow {
+  fill: var(--blob-2);
+  animation: fade-in 1.4s var(--t) ease both;
+}
+.art-dot,
+.art-dots circle {
+  fill: var(--accent);
+  animation: fade-in 0.6s var(--t) ease both;
+}
+.art-dots circle {
+  fill: var(--terracotta);
+}
+.art-bubble-fill {
+  fill: #fff;
+  animation: fade-in 1s 2.9s ease both;
+}
+.art-sky {
+  animation: fade-in 1.4s 0.9s ease both;
+}
+.art-sun {
+  fill: var(--blob-1);
+  animation: sun-rise 4s 1.3s var(--ease) both;
+}
+@keyframes art-blob {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+@keyframes sun-rise {
+  from {
+    transform: translateY(96px);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Preview switcher for the three options */
+.optie-picker {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.5rem 0.4rem 0.9rem;
+  background: var(--text);
+  color: #fff;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.5);
+}
+.optie-picker a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+}
+.optie-picker a[aria-current='true'] {
+  background: var(--accent);
 }

@@ -1,13 +1,22 @@
 ---
+// Preview: three options for the wide photo band, chosen with ?optie=1|2|3. No words on it.
 import { Image } from 'astro:assets';
-import { quote } from '../../data/content';
+import pampas from '../../assets/img/opties/pampas.jpg';
+import wolken from '../../assets/img/opties/wolken.jpg';
+import zee from '../../assets/img/opties/zee.jpg';
+const opties = [
+  { src: pampas, alt: 'Pluimen van pampasgras tegen een zachte beige muur' },
+  { src: wolken, alt: 'Een pastelkleurige lucht met zachtroze wolken' },
+  { src: zee, alt: 'Een stille, mistige zee aan de horizon' },
+];
 ---
 
-<section class="quote" aria-label={quote.woorden.join(', ')}>
-  <div class="quote-bg" data-parallax="0.12">
-    <Image src={quote.foto} alt="" widths={[800, 1200, 1600]} sizes="100vw" />
-  </div>
-  <p class="container quote-words">
-    {quote.woorden.map((w, i) => <span data-reveal style={`--delay:${i * 0.3}s`}>{w}</span>)}
-  </p>
+<section class="quote">
+  {
+    opties.map((o, i) => (
+      <div class={`quote-bg quote-opt quote-opt-${i + 1}`} data-parallax="0.12">
+        <Image src={o.src} alt={o.alt} widths={[800, 1200, 1600]} sizes="100vw" />
+      </div>
+    ))
+  }
 </section>

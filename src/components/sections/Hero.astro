@@ -1,7 +1,7 @@
 ---
-import { Image } from 'astro:assets';
 import Blobs from '../Blobs.astro';
 import Waves from '../Waves.astro';
+import HeroArt from '../HeroArt.astro';
 import { BOOKING_URL, hero } from '../../data/content';
 ---
 
@@ -22,18 +22,7 @@ import { BOOKING_URL, hero } from '../../data/content';
     </div>
 
     <div class="hero-img">
-      <figure class="hero-photo photo-stoel" data-option="stoel">
-        <span class="photo-line" aria-hidden="true"></span>
-        <div class="photo-frame">
-          <Image
-            src={hero.foto}
-            alt={hero.fotoOmschrijving}
-            widths={[360, 560, 840]}
-            sizes="(min-width: 860px) 400px, 75vw"
-            loading="eager"
-          />
-        </div>
-      </figure>
+      <HeroArt />
     </div>
   </div>
 
