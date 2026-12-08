@@ -78,6 +78,15 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
     <StickyCta />
 
     <script>
+      // Tell screen reader users when a link opens in a new window (the booking agenda, Google Maps…).
+      document.querySelectorAll('a[target="_blank"]').forEach((a) => {
+        if (a.querySelector('.new-window')) return;
+        const hint = document.createElement('span');
+        hint.className = 'visually-hidden new-window';
+        hint.textContent = ' (opent in een nieuw venster)';
+        a.append(hint);
+      });
+
       const root = document.documentElement;
       const motionOn = () => !root.classList.contains('no-motion');
 

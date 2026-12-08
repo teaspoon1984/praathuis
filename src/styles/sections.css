@@ -1185,7 +1185,6 @@ html.show-cta .sticky-cta {
 .text-page .updated {
   font-size: 0.88rem;
   color: var(--muted, inherit);
-  opacity: 0.8;
 }
 .text-page .intro {
   font-size: 1.1rem;
