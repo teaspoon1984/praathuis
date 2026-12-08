@@ -33,7 +33,8 @@ import { EMAIL } from '../data/content';
     <div class="choices">
       <label><input type="radio" name="voorkeur" value="E-mail" checked /> Per e-mail</label>
       <label><input type="radio" name="voorkeur" value="Telefoon" /> Telefonisch</label>
-      <label><input type="radio" name="voorkeur" value="Sms / WhatsApp" /> Sms of WhatsApp</label>
+      <label><input type="radio" name="voorkeur" value="Sms" /> Per sms</label>
+      <label><input type="radio" name="voorkeur" value="WhatsApp" /> Via WhatsApp</label>
     </div>
   </fieldset>
 
@@ -72,7 +73,7 @@ import { EMAIL } from '../data/content';
     const mail = form.querySelector<HTMLInputElement>('input[name=email]')!;
     const mailMark = form.querySelector<HTMLElement>('.email-req')!;
 
-    // Phone or SMS chosen: the phone number is required and e-mail becomes optional.
+    // Phone, SMS or WhatsApp chosen: the phone number is required and e-mail becomes optional.
     const syncPhone = () => {
       const choice = form.querySelector<HTMLInputElement>('input[name=voorkeur]:checked');
       const needed = !!choice && choice.value !== 'E-mail';

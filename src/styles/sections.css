@@ -184,8 +184,9 @@
   grid-area: 1 / 1;
   white-space: nowrap;
   opacity: 0;
-  animation: phrase 10.5s var(--ease) infinite;
-  animation-delay: calc(var(--i) * 3.5s);
+  /* Three phrases, one every --word-step; the keyframes below assume three */
+  animation: phrase calc(var(--word-step) * 3) var(--ease) infinite;
+  animation-delay: calc(var(--i) * var(--word-step));
 }
 @keyframes phrase {
   0% {
@@ -193,13 +194,13 @@
     transform: translateY(0.5em);
     filter: blur(4px);
   }
-  6%,
-  29% {
+  10%,
+  30% {
     opacity: 1;
     transform: none;
     filter: none;
   }
-  35%,
+  38%,
   100% {
     opacity: 0;
     transform: translateY(-0.5em);
@@ -671,6 +672,7 @@ address {
   grid-template-columns: auto 1fr;
   gap: 1rem;
   align-items: start;
+  align-content: start;
   padding: 1.25rem;
   background: var(--surface);
   border-radius: var(--radius);
@@ -731,6 +733,10 @@ html.no-motion .gtk-badge .icon path {
   .gtk-list {
     grid-template-columns: repeat(3, 1fr);
     gap: 1.25rem;
+  }
+  /* Exactly four tips: two by two, so none is left alone on a row */
+  .gtk-list:has(> li:nth-child(4):last-child) {
+    grid-template-columns: repeat(2, 1fr);
   }
   .gtk-item {
     grid-template-columns: 1fr;
@@ -952,74 +958,9 @@ html.show-cta .sticky-cta {
     stroke-dashoffset: 0;
   }
 }
-/* =====================================================================
-   The image next to the headline: a pink armchair in a soft organic
-   frame. Every animation plays once and then rests.
-   ===================================================================== */
+/* The drawing next to the headline (see "Drawing at the top" below) */
 .hero-img {
   min-width: 0;
-}
-.hero-photo {
-  position: relative;
-  margin: 0 auto;
-}
-.photo-frame {
-  position: relative;
-  overflow: hidden;
-  box-shadow: 0 34px 60px -38px rgb(154 93 76 / 0.6);
-  animation: photo-in 1.6s 0.3s var(--ease) both;
-}
-.photo-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: photo-settle 3s 0.3s var(--ease) both;
-}
-@keyframes photo-settle {
-  from {
-    transform: scale(1.12);
-  }
-}
-
-/* ---------- Foto: a pink armchair, in a soft organic shape ---------- */
-.photo-stoel {
-  --blob: 60% 40% 38% 62% / 44% 36% 64% 56%;
-  width: min(100%, 400px);
-  padding: 22px 22px 0 0;
-}
-.photo-stoel .photo-frame {
-  aspect-ratio: 4 / 5;
-  border-radius: var(--blob);
-  animation-name: blob-in;
-}
-.photo-stoel .photo-frame img {
-  object-position: 40% 70%;
-}
-/* A blush shape that settles in behind it, a little higher and to the right */
-.photo-stoel .photo-line {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: calc(100% - 22px);
-  aspect-ratio: 4 / 5;
-  border-radius: 56% 44% 52% 48% / 46% 56% 44% 54%;
-  background: linear-gradient(150deg, var(--blush), var(--blob-3));
-  opacity: 0.85;
-  animation: rise 1.2s 1s var(--ease) both;
-}
-@keyframes blob-in {
-  from {
-    opacity: 0;
-    transform: scale(0.92);
-    border-radius: 50%;
-  }
-}
-
-@media (max-width: 859px) {
-  .photo-stoel {
-    width: min(82%, 320px);
-  }
 }
 
 /* =====================================================================

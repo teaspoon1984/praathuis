@@ -64,7 +64,7 @@ export const BTW = gegevens.btw;
 export const SEO = { title: gegevens.googleTitel, description: gegevens.googleOmschrijving };
 
 // ---------- Sections, top to bottom ----------
-export const hero = { ...bovenaan, foto: photo(bovenaan.foto) };
+export const hero = bovenaan;
 
 export const praatZinnen = band.zinnen;
 

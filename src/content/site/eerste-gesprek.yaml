@@ -7,7 +7,7 @@ stappen:
   - titel: Ik neem contact met je op
     tekst: Ik antwoord je zo snel mogelijk en we zoeken samen een moment dat past. Liever alles per mail of bericht dan aan de telefoon? Dat is helemaal goed.
   - titel: Het opstartgesprek
-    tekst: We maken rustig kennis, in de praktijk of bij jou thuis. Jij vertelt wat je wilt delen, in je eigen tempo. Stiltes mogen, net als even pauzeren, rondlopen of iets in je handen houden.
+    tekst: We maken rustig kennis, in de praktijk of bij jou thuis. Jij vertelt wat je wilt delen, in je eigen tempo. Stiltes mogen er zijn, net als even pauzeren of rondlopen.
   - titel: Samen kijken we verder
     tekst: Na het gesprek beslis jij of je wilt verdergaan. Er is geen enkele verplichting. Gaan we verder, dan spreken we samen af hoe vaak we elkaar zien en waaraan we werken.
 goedOmTeWetenTitel: Goed om te weten
@@ -21,3 +21,6 @@ goedOmTeWeten:
   - icoon: vraag
     titel: Eerst een vraag? Prima
     tekst: Twijfel je nog? Stel gerust eerst een vraag, zonder dat je meteen iets vastlegt.
+  - icoon: agenda
+    titel: Geen plaats meer in de agenda?
+    tekst: Vind je online geen vrij moment meer? Bel me gerust. We bekijken dan samen de mogelijkheden om alsnog een passend moment te vinden.

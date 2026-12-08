@@ -8,6 +8,6 @@ import { quote } from '../../data/content';
     <Image src={quote.foto} alt="" widths={[800, 1200, 1600]} sizes="100vw" />
   </div>
   <p class="container quote-words">
-    {quote.woorden.map((w, i) => <span data-reveal style={`--delay:${i * 0.3}s`}>{w}</span>)}
+    {quote.woorden.map((w, i) => <span data-reveal style={`--delay:calc(var(--word-step) * ${i})`}>{w}</span>)}
   </p>
 </section>

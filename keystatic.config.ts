@@ -179,7 +179,7 @@ export default config({
     }),
 
     bovenaan: singleton({
-      label: 'Bovenaan (grote titel en foto)',
+      label: 'Bovenaan (grote titel)',
       path: path('bovenaan'),
       format: { data: 'yaml' },
       schema: {
@@ -190,8 +190,6 @@ export default config({
           'Elke regel verschijnt apart, één na één. Drie korte regels werken het best.'
         ),
         ondertitel: alinea('Zin onder de titel'),
-        foto: foto('bovenaan', 'Foto', 'Wordt in een zachte vorm uitgesneden. Een staande foto werkt het best.'),
-        fotoOmschrijving: fotoOmschrijving(),
       },
     }),
 
