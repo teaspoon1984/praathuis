@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import { aanbodSectie as a } from '../../data/content';
+import { aanbodSectie as a, diensten } from '../../data/content';
+const links = (kaart: string) => diensten.filter((d) => d.kaart === kaart);
 
 interface Props {
   id?: string;
@@ -23,11 +24,17 @@ const { id = 'aanbod', showHeading = true } = Astro.props;
       <article class="card" data-reveal="zoom">
         <h3>{a.pratenTitel}</h3>
         <ul class="tags">{a.praten.map((p, i) => <li style={`--i:${i}`}>{p}</li>)}</ul>
+        {links('praten').length > 0 && (
+          <ul class="card-links">{links('praten').map((d) => <li><a href={d.href}>{d.linkTekst}</a></li>)}</ul>
+        )}
       </article>
       <article class="card" data-reveal="zoom" style="--delay:0.15s">
         <h3>{a.coachingTitel}</h3>
         {a.coachingIntro && <p class="card-intro">{a.coachingIntro}</p>}
         <ul class="tags">{a.coaching.map((c, i) => <li style={`--i:${i}`}>{c}</li>)}</ul>
+        {links('coaching').length > 0 && (
+          <ul class="card-links">{links('coaching').map((d) => <li><a href={d.href}>{d.linkTekst}</a></li>)}</ul>
+        )}
       </article>
     </div>
   </div>

@@ -1217,3 +1217,75 @@ html.show-cta .sticky-cta {
   gap: 0.75rem;
   margin-top: 2rem;
 }
+
+/* ---------- Service pages (/adhd-coaching-brugge …) ---------- */
+.dienst .crumbs {
+  font-size: 0.88rem;
+  margin-bottom: 1.5rem;
+}
+.dienst .crumbs a::before {
+  content: '← ';
+}
+.dienst .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1.75rem 0 0.5rem;
+}
+.dienst .text-page-body ul {
+  padding-left: 1.2rem;
+}
+.dienst .text-page-body li {
+  margin-bottom: 0.35rem;
+}
+.dienst .text-page-body li::marker {
+  color: var(--accent);
+}
+.dienst-barbara {
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  margin-top: 3rem;
+}
+.dienst-barbara .portret {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.dienst-barbara h2 {
+  margin-top: 0;
+  font-size: 1.3rem;
+}
+.dienst-barbara p:last-child {
+  margin-bottom: 0;
+}
+.dienst .andere h2 {
+  font-size: 1.3rem;
+}
+.dienst .andere ul {
+  padding-left: 1.2rem;
+}
+@media (max-width: 520px) {
+  .dienst-barbara {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
+
+/* Links from the Aanbod cards to the service pages */
+.card-links {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 0.4rem;
+}
+.card-links a {
+  color: var(--accent);
+  font-weight: 600;
+}
+.card-links a::after {
+  content: ' →';
+}

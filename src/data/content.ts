@@ -109,3 +109,22 @@ export const privacy = {
   intro: privacyData.intro,
   html: Markdoc.renderers.html(Markdoc.transform(privacyData.tekst.node)),
 };
+
+// ---------- Pages per service (e.g. /adhd-coaching-brugge) ----------
+// Barbara edits them in the editor under "Pagina's per aanbod" (src/content/diensten).
+// These addresses already belong to other pages, so a service page can't use them.
+const RESERVED = ['privacy', 'editor', 'keystatic', 'api', '404', 'index'];
+const dienstenData = await reader.collections.diensten.all({ resolveLinkedFiles: true });
+export const diensten = dienstenData
+  .map(({ slug, entry }) => {
+    if (RESERVED.includes(slug)) {
+      throw new Error(`Service page "${entry.titel}" can't use the address /${slug}; choose another one.`);
+    }
+    return {
+      slug,
+      href: `/${slug}`,
+      ...entry,
+      html: Markdoc.renderers.html(Markdoc.transform(entry.tekst.node)),
+    };
+  })
+  .sort((a, b) => (a.volgorde ?? 99) - (b.volgorde ?? 99) || a.titel.localeCompare(b.titel, 'nl'));

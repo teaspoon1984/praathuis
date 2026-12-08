@@ -1,0 +1,78 @@
+---
+// One page per service (www.praathuis.be/adhd-coaching-brugge and so on). Barbara edits
+// them in the editor under "Pagina's per aanbod" (src/content/diensten). Below her text,
+// the page reuses parts of the start page: a short introduction of Barbara, the prices and
+// the contact form, so each page works on its own when someone arrives from Google.
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import Tarieven from '../components/sections/Tarieven.astro';
+import Contact from '../components/sections/Contact.astro';
+import { BOOKING_URL, diensten, gesprekspartner as g } from '../data/content';
+
+export function getStaticPaths() {
+  return diensten.map((d) => ({ params: { dienst: d.slug }, props: { d } }));
+}
+const { d } = Astro.props as { d: (typeof diensten)[number] };
+const andere = diensten.filter((x) => x.slug !== d.slug);
+const site = Astro.site!.href;
+
+// Tells Google this page describes one service of the practice on the start page.
+const service = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: d.titel,
+  description: d.googleOmschrijving,
+  url: new URL(d.href, site).href,
+  areaServed: 'Brugge',
+  provider: { '@id': `${site}#praathuis` },
+};
+---
+
+<Layout title={d.googleTitel} description={d.googleOmschrijving}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(service)} />
+
+  <article class="section text-page dienst">
+    <div class="container">
+      <p class="crumbs"><a href="/#aanbod">Aanbod</a></p>
+      {d.bovenkop && <p class="eyebrow">{d.bovenkop}</p>}
+      <h1>{d.titel}</h1>
+      <p class="intro">{d.intro}</p>
+      <div class="actions">
+        {BOOKING_URL && <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">Maak een afspraak</a>}
+        <a href="#contact" class="btn btn-secondary">Stel eerst een vraag</a>
+      </div>
+
+      <div class="text-page-body" set:html={d.html} />
+
+      <aside class="card dienst-barbara" aria-labelledby="wie">
+        <Image src={g.foto} alt={g.fotoOmschrijving ?? ''} widths={[160, 320]} sizes="160px" class="portret" />
+        <div>
+          <h2 id="wie">{g.titel}</h2>
+          <p>{g.voorstellen[0]}</p>
+          <p><a href="/#gesprekspartner">Meer over mij en mijn manier van werken</a></p>
+        </div>
+      </aside>
+
+      {
+        andere.length > 0 && (
+          <nav class="andere" aria-label="Ander aanbod">
+            <h2>Ook bij Praathuis</h2>
+            <ul>
+              {andere.map((x) => (
+                <li>
+                  <a href={x.href}>{x.titel}</a>
+                </li>
+              ))}
+              <li>
+                <a href="/#eerste-gesprek">Zo verloopt een eerste gesprek</a>
+              </li>
+            </ul>
+          </nav>
+        )
+      }
+    </div>
+  </article>
+
+  <Tarieven />
+  <Contact />
+</Layout>

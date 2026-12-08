@@ -1,5 +1,5 @@
 ---
-import { ADDRESS, BTW } from '../data/content';
+import { ADDRESS, BTW, diensten } from '../data/content';
 const year = new Date().getFullYear();
 ---
 
@@ -7,6 +7,18 @@ const year = new Date().getFullYear();
   <div class="container inner">
     <div>
       <p>© {year} Praathuis · Barbara Somers · {ADDRESS.straat}, {ADDRESS.postcodeGemeente}</p>
+      {
+        diensten.length > 0 && (
+          <p class="small diensten">
+            {diensten.map((d, i) => (
+              <>
+                {i > 0 && ' · '}
+                <a href={d.href}>{d.titel}</a>
+              </>
+            ))}
+          </p>
+        )
+      }
       <p class="small">
         {BTW && <>BTW {BTW} · </>}<a href="/privacy">Privacyverklaring</a>
       </p>
@@ -40,8 +52,12 @@ const year = new Date().getFullYear();
     font-size: 0.8rem;
     opacity: 0.85;
   }
-  .small a {
+  .small a,
+  .diensten a {
     color: inherit;
+  }
+  .diensten a {
+    white-space: nowrap;
   }
   .motion-toggle {
     font: inherit;

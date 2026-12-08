@@ -1,4 +1,4 @@
-import { config, fields, singleton } from '@keystatic/core';
+import { collection, config, fields, singleton } from '@keystatic/core';
 
 // ---------------------------------------------------------------------------------------
 // Barbara's editor (Keystatic). Open /editor on the site, change words or photos, press
@@ -51,6 +51,23 @@ const kop = () => ({
   titel: regel('Titel'),
 });
 
+// Longer texts with headings and links (the privacy statement, the service pages)
+const langeTekst = (label: string) =>
+  fields.markdoc({
+    label,
+    description:
+      'Gebruik de knoppen bovenaan om een tussentitel of een link te maken. Een tussentitel maak je met het menu waar "Paragraph" staat: kies "Heading 2" voor een grote, "Heading 3" voor een kleinere.',
+    options: {
+      heading: [2, 3],
+      image: false,
+      table: false,
+      code: false,
+      codeBlock: false,
+      blockquote: false,
+      divider: false,
+    },
+  });
+
 // Text files for each part of the page, in src/content/site
 const path = (name: string) => `src/content/site/${name}`;
 
@@ -71,9 +88,68 @@ export default config({
         'citaat',
         'contact',
       ],
+      'Aparte pagina’s': ['diensten'],
       Algemeen: ['gegevens', 'privacy'],
     },
   },
+  // One page per service, e.g. www.praathuis.be/adhd-coaching-brugge. They help people find
+  // Praathuis on Google when they search for one specific thing. Each page also shows the
+  // prices, a short introduction of Barbara and the contact form, which come from the
+  // sections above. The cards under "Aanbod" on the start page link to these pages.
+  collections: {
+    diensten: collection({
+      label: 'Pagina’s per aanbod',
+      path: 'src/content/diensten/*',
+      slugField: 'titel',
+      format: { contentField: 'tekst' },
+      entryLayout: 'content',
+      columns: ['titel'],
+      schema: {
+        titel: fields.slug({
+          name: {
+            label: 'Titel bovenaan de pagina',
+            description: 'Noem het aanbod en de plaats, bv. "ADHD-coaching in Brugge". Zo vindt Google de pagina.',
+            validation: { length: { min: 1 } },
+          },
+          slug: {
+            label: 'Webadres',
+            description:
+              'Het stukje na www.praathuis.be/. Verander het liefst niet meer zodra de pagina online staat: Google en links gebruiken het.',
+          },
+        }),
+        bovenkop: fields.text({
+          label: 'Klein kopje erboven',
+          description: 'Het kleine woordje in hoofdletters boven de titel.',
+        }),
+        kaart: fields.select({
+          label: 'Link vanaf de startpagina',
+          description: 'Onder welke kaart bij "Aanbod" de link naar deze pagina komt.',
+          options: [
+            { label: 'Linkerkaart (Om te praten)', value: 'praten' },
+            { label: 'Rechterkaart (ADHD- en autismecoaching)', value: 'coaching' },
+          ],
+          defaultValue: 'coaching',
+        }),
+        linkTekst: regel('Tekst van die link', 'Bv. "Meer over ADHD-coaching".'),
+        volgorde: fields.integer({
+          label: 'Volgorde',
+          description: 'Kleinere nummers komen eerst, in de links en onderaan de pagina’s.',
+          defaultValue: 1,
+        }),
+        googleTitel: regel(
+          'Titel voor Google',
+          'Wat Google als blauwe titel toont. Hou het kort, bv. "ADHD-coaching in Brugge | Praathuis".'
+        ),
+        googleOmschrijving: alinea(
+          'Omschrijving voor Google',
+          'De grijze tekst onder de titel in Google. Eén of twee zinnen.'
+        ),
+        intro: alinea('Inleiding', 'De eerste, wat grotere alinea onder de titel.'),
+        tekst: langeTekst('De rest van de tekst'),
+      },
+    }),
+  },
+
   singletons: {
     gegevens: singleton({
       label: 'Contactgegevens en Google',
@@ -310,20 +386,7 @@ export default config({
           'Inleiding',
           'Bovenaan de pagina. Daaronder volgen vanzelf je naam, adres, e-mail en telefoon (uit Contactgegevens).'
         ),
-        tekst: fields.markdoc({
-          label: 'De rest van de tekst',
-          description:
-            'Gebruik de knoppen bovenaan om een tussentitel of een link te maken. Een tussentitel maak je met het menu waar "Paragraph" staat: kies "Heading 2" voor een grote, "Heading 3" voor een kleinere.',
-          options: {
-            heading: [2, 3],
-            image: false,
-            table: false,
-            code: false,
-            codeBlock: false,
-            blockquote: false,
-            divider: false,
-          },
-        }),
+        tekst: langeTekst('De rest van de tekst'),
       },
     }),
   },
