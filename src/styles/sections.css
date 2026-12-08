@@ -463,13 +463,16 @@ html:not(.js) .price-card::before {
   font-family: var(--sans);
   font-weight: 600;
   font-size: 1.75rem;
-  letter-spacing: -0.02em;
-  font-variant-numeric: tabular-nums;
+  /* Tighter between the digits (as in "€ 75"), with the space after the € kept as it was */
+  letter-spacing: -0.04em;
+  word-spacing: 0.04em;
   color: var(--accent);
   margin: 0 0 0.75rem;
   line-height: 1.2;
 }
 .price span {
+  letter-spacing: 0;
+  word-spacing: 0;
   font-family: var(--sans);
   font-size: 0.9rem;
   color: var(--muted);
