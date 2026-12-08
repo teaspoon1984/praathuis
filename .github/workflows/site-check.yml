@@ -1,0 +1,56 @@
+# Checks www.praathuis.be every 3 hours. If something is wrong, the run fails and GitHub
+# e-mails the repository owner. It never sends a real message through the contact form:
+# it posts an empty form, which the site rejects (422) only when the form is working.
+# Run it by hand under Actions → "Site check" → "Run workflow".
+name: Site check
+
+on:
+  schedule:
+    - cron: '17 */3 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the site
+        shell: bash
+        run: |
+          set -u
+          SITE=https://www.praathuis.be
+          fail=0
+          ok()  { echo "✓ $1"; }
+          bad() { echo "::error::$1"; fail=1; }
+          get() { curl -sS -o /tmp/page -w '%{http_code}' --retry 2 --retry-delay 20 --max-time 30 "$1" || echo 000; }
+
+          # 1. The pages open and show Praathuis
+          for path in / /gesprekken-brugge /adhd-coaching-brugge /autismecoaching-brugge /privacy; do
+            code=$(get "$SITE$path")
+            if [ "$code" = 200 ] && grep -q 'Praathuis' /tmp/page; then ok "$path opens"
+            else bad "$SITE$path answered $code instead of a working page"; fi
+          done
+
+          # 2. praathuis.be (without www) still leads to the site
+          final=$(curl -sS -L -o /dev/null -w '%{url_effective} %{http_code}' --max-time 30 http://praathuis.be/ || echo 'none 000')
+          case "$final" in
+            "$SITE/ 200") ok "praathuis.be redirects to www" ;;
+            *) bad "praathuis.be did not lead to $SITE/ (got: $final)" ;;
+          esac
+
+          # 3. The contact form is running and has its mail settings
+          code=$(curl -sS -o /tmp/form -w '%{http_code}' --max-time 30 -F voornaam= "$SITE/api/contact" || echo 000)
+          case "$code" in
+            422) ok "contact form is running" ;;
+            503) bad "contact form is missing its mail settings (SMTP_USER/SMTP_PASS in Vercel)" ;;
+            *)   bad "contact form answered $code: $(head -c 200 /tmp/form)" ;;
+          esac
+
+          # 4. The security certificate is valid for at least two more weeks
+          end=$(echo | openssl s_client -connect www.praathuis.be:443 -servername www.praathuis.be 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+          if [ -n "$end" ] && [ $(( ($(date -d "$end" +%s) - $(date +%s)) / 86400 )) -ge 14 ]; then ok "certificate valid until $end"
+          else bad "certificate expires soon or could not be read ($end)"; fi
+
+          exit $fail
