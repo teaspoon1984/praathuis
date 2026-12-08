@@ -51,6 +51,8 @@ export const EMAIL = gegevens.email;
 export const PHONE = gegevens.telefoon;
 export const PHONE_LINK = `tel:+32${PHONE.replace(/\D/g, '').replace(/^0/, '')}`;
 export const BOOKING_URL = gegevens.afspraakLink ?? '';
+// Cal.com trial: "user/event" for the embedded calendar on /afspraak
+export const CAL_LINK = (gegevens.calLink ?? '').replace(/^https?:\/\/(app\.)?cal\.com\//, '').replace(/^\/+|\/+$/g, '');
 export const ADDRESS = {
   straat: gegevens.straat,
   postcodeGemeente: gegevens.postcodeGemeente,

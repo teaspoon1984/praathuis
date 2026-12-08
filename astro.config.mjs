@@ -19,7 +19,7 @@ export default defineConfig({
     ...(withEditor ? [keystatic()] : []),
     // sitemap-index.xml for Google: every public page, never the editor
     sitemap({
-      filter: (page) => !/\/(keystatic|editor|api)(\/|$)/.test(new URL(page).pathname),
+      filter: (page) => !/\/(keystatic|editor|api|afspraak)(\/|$)/.test(new URL(page).pathname),
       // Same addresses as the pages' own canonical links: /privacy, not /privacy/
       serialize: (item) => ({ ...item, url: item.url.replace(/(.)\/$/, '$1') }),
     }),

@@ -162,6 +162,11 @@ export default config({
           label: 'Link naar de online agenda',
           validation: { isRequired: true },
         }),
+        calLink: fields.text({
+          label: 'Cal.com-agenda (proef)',
+          description:
+            'Je Cal.com-adres zonder https://cal.com/ ervoor, bv. "praathuis/eerste-gesprek". Wordt getoond op de pagina /afspraak.',
+        }),
         straat: regel('Straat en nummer'),
         postcodeGemeente: regel('Postcode en gemeente'),
         gemeenteKort: regel('Gemeente (kort, voor het menu)'),
