@@ -185,6 +185,50 @@
   font-size: clamp(1.4rem, 3.4vw, 2.1rem);
   text-wrap: balance;
 }
+/* Bottom band: the same sliding waves as below the hero, here rising out of its top edge,
+   and the sentence appearing one word at a time once it scrolls into view. */
+.band-onderaan {
+  position: relative;
+  margin-top: 80px;
+}
+.band-onderaan .waves {
+  bottom: calc(100% - 1px);
+}
+.js .band-zin[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+.band-zin span {
+  display: inline-block;
+}
+.js .band-zin span {
+  opacity: 0;
+  transform: translateY(0.45em);
+  filter: blur(4px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease),
+    filter 0.9s var(--ease);
+  transition-delay: calc(0.2s + var(--w) * 0.4s);
+}
+.js .band-zin.is-visible span {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+html.no-motion .band-zin span {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html:not(.motion-ok) .band-zin span {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
 .r-words {
   display: inline-grid;
   min-width: 11ch;

@@ -1,4 +1,5 @@
 ---
+import Waves from '../Waves.astro';
 import { praatZinnen } from '../../data/content';
 
 // Two bands on the home page: the one below the hero rotates "Praten …" phrases; the one above
@@ -11,8 +12,11 @@ const { zin } = Astro.props;
 
 {zin ? (
   <section class="band band-onderaan" aria-label="Tot slot">
+    <Waves />
     <div class="container">
-      <p class="band-zin">{zin}</p>
+      <p class="band-zin" data-reveal="words">
+        {zin.split(/\s+/).map((w, i) => <><span style={`--w:${i}`}>{w}</span>{' '}</>)}
+      </p>
     </div>
   </section>
 ) : (
