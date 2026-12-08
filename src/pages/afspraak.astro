@@ -70,7 +70,7 @@ import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content
         }
         p(cal, ar);
       };
-    })(window, 'https://app.cal.com/embed/embed.js', 'init');
+    })(window, 'https://cal.com/embed/embed.js', 'init');
 
     // Site colours (src/styles/global.css). The site is always light.
     const colours = {
@@ -90,7 +90,7 @@ import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content
       'cal-border-booker': '#f1e2dc',
     };
 
-    Cal('init', 'praathuis', { origin: 'https://app.cal.com' });
+    Cal('init', 'praathuis', { origin: 'https://cal.com' });
     box.innerHTML = '';
     Cal.ns.praathuis('inline', {
       elementOrSelector: '#cal-agenda',
