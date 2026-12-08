@@ -17,7 +17,7 @@ import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content
       <p class="eyebrow">Afspraak</p>
       <h1>Kies een moment dat jou past</h1>
       <p class="intro">
-        Kies hieronder een dag en een uur. Je krijgt meteen een bevestiging per e&#8209;mail. Lukt het
+        Kies hieronder eerst het soort gesprek, daarna een dag en een uur. Je krijgt meteen een bevestiging per e&#8209;mail. Lukt het
         niet of past geen enkel moment? Bel of stuur een bericht naar{' '}
         <a href={PHONE_LINK}>{PHONE}</a> of mail naar{' '}<a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
@@ -77,6 +77,8 @@ import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content
       'cal-brand': '#9a5d4c',
       'cal-brand-emphasis': '#7f4a3b',
       'cal-brand-text': '#ffffff',
+      'cal-brand-subtle': '#d9a597',
+      'cal-brand-accent': '#ffffff',
       'cal-text': '#3a3330',
       'cal-text-emphasis': '#3a3330',
       'cal-text-subtle': '#6b605c',
@@ -88,6 +90,10 @@ import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content
       'cal-border': '#f1e2dc',
       'cal-border-subtle': '#f1e2dc',
       'cal-border-booker': '#f1e2dc',
+      'cal-border-emphasis': '#d9a597',
+      'cal-border-booker-width': '1px',
+      // Rounder corners, like the site's cards
+      radius: '12px',
     };
 
     Cal('init', 'praathuis', { origin: 'https://cal.com' });
@@ -101,7 +107,8 @@ import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content
       theme: 'light',
       hideEventTypeDetails: false,
       layout: 'month_view',
-      styles: { branding: { brandColor: '#9a5d4c' } },
+      // Transparent page behind Cal.com's own white cards, so they sit on the site's background
+      styles: { body: { background: 'transparent' }, branding: { brandColor: '#9a5d4c' } },
       cssVarsPerTheme: { light: colours, dark: colours },
     });
     Cal.ns.praathuis('on', { action: 'linkFailed', callback: fail });
@@ -112,16 +119,25 @@ import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content
   .afspraak h1 {
     font-size: clamp(2rem, 5vw, 2.8rem);
   }
+  /* No frame of our own: Cal.com draws its own white cards on the page background */
   .cal-agenda {
-    margin-top: 2rem;
+    margin-top: 1rem;
     min-height: 420px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    overflow: hidden;
+    /* Cal.com pads its own page; pull it back so its cards line up with the text above */
+    margin-inline: -21px;
+  }
+  /* On phones Cal.com's calendar has no padding of its own, so keep the page's gutter */
+  @media (max-width: 767px) {
+    .cal-agenda {
+      margin-inline: 0;
+    }
   }
   /* :global because the script writes these messages into the box */
   .afspraak :global(.cal-status) {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    max-width: none;
     padding: 2rem;
     margin: 0;
     color: var(--muted);
