@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import { quote } from '../../data/content';
+---
+
+<section class="quote" aria-label={quote.woorden.join(', ')}>
+  <div class="quote-bg" data-parallax="0.12">
+    <Image src={quote.foto} alt="" widths={[800, 1200, 1600]} sizes="100vw" />
+  </div>
+  <p class="container quote-words">
+    {quote.woorden.map((w, i) => <span data-reveal style={`--delay:${i * 0.3}s`}>{w}</span>)}
+  </p>
+</section>

@@ -13,7 +13,7 @@ const read = <T>(p: Promise<T | null>, name: string) =>
     return v;
   });
 const s = reader.singletons;
-const [gegevens, bovenaan, band, overMij, herkenbaarData, aanbod, eersteGesprek, tarievenData, bandOnderaan, contact] =
+const [gegevens, bovenaan, band, overMij, herkenbaarData, aanbod, eersteGesprek, tarievenData, citaat, contact] =
   await Promise.all([
     read(s.gegevens.read(), 'gegevens'),
     read(s.bovenaan.read(), 'bovenaan'),
@@ -23,7 +23,7 @@ const [gegevens, bovenaan, band, overMij, herkenbaarData, aanbod, eersteGesprek,
     read(s.aanbod.read(), 'aanbod'),
     read(s.eersteGesprek.read(), 'eerste-gesprek'),
     read(s.tarieven.read(), 'tarieven'),
-    read(s.bandOnderaan.read(), 'band-onderaan'),
+    read(s.citaat.read(), 'citaat'),
     read(s.contact.read(), 'contact'),
   ]);
 
@@ -94,7 +94,7 @@ export const eersteGesprekSectie = eersteGesprek;
 export const tarievenSectie = tarievenData;
 export const tarieven = tarievenData.prijzen.map((t) => ({ ...t, tekst: paragraphs(t.tekst) }));
 
-export const bandOnderaanZin = bandOnderaan.zin;
+export const quote = { ...citaat, foto: photo(citaat.foto) };
 
 export const contactSectie = contact;
 

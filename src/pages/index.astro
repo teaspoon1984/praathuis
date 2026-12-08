@@ -7,8 +7,9 @@ import Herkenbaar from '../components/sections/Herkenbaar.astro';
 import Aanbod from '../components/sections/Aanbod.astro';
 import EersteGesprek from '../components/sections/EersteGesprek.astro';
 import Tarieven from '../components/sections/Tarieven.astro';
+import Quote from '../components/sections/Quote.astro';
 import Contact from '../components/sections/Contact.astro';
-import { ADDRESS, bandOnderaanZin, EMAIL, PHONE_LINK, SEO, tarieven } from '../data/content';
+import { ADDRESS, EMAIL, PHONE_LINK, SEO, tarieven } from '../data/content';
 
 // What Google shows about the practice (name, address, phone …) in search results and on Maps.
 // Everything comes from the editor, so it stays up to date when Barbara changes her details.
@@ -49,6 +50,6 @@ const business = {
   <Aanbod />
   <EersteGesprek id="eerste-gesprek" />
   <Tarieven />
-  <Band zin={bandOnderaanZin} />
+  <Quote />
   <Contact />
 </Layout>
