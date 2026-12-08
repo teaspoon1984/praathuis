@@ -460,8 +460,11 @@ html:not(.js) .price-card::before {
   margin-top: 0;
 }
 .price {
-  font-family: var(--serif);
-  font-size: 2rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1.75rem;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
   color: var(--accent);
   margin: 0 0 0.75rem;
   line-height: 1.2;
