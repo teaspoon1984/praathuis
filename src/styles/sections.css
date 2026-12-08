@@ -206,10 +206,10 @@
   transform: translateY(0.45em);
   filter: blur(4px);
   transition:
-    opacity 0.9s var(--ease),
-    transform 0.9s var(--ease),
-    filter 0.9s var(--ease);
-  transition-delay: calc(0.2s + var(--w) * 0.4s);
+    opacity 1.3s var(--ease),
+    transform 1.3s var(--ease),
+    filter 1.3s var(--ease);
+  transition-delay: calc(0.2s + var(--w) * 0.7s);
 }
 .js .band-zin.is-visible span {
   opacity: 1;
