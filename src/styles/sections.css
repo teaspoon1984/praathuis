@@ -513,10 +513,10 @@ html[data-optie='3'] .quote-opt-3 {
   display: block;
 }
 .quote-opt-1 img {
-  object-position: 50% 38%;
+  object-position: 50% 45%;
 }
-.quote-opt-3 img {
-  object-position: 50% 82%;
+.quote-opt-2 img {
+  object-position: 50% 40%;
 }
 .quote-words {
   position: relative;
