@@ -587,6 +587,8 @@ address {
   grid-template-columns: auto 1fr;
   gap: 1.1rem;
   align-items: start;
+  /* Keep each step's text at the top when a neighbour is taller */
+  align-content: start;
 }
 .step h3 {
   margin: 0.35rem 0 0.3rem;

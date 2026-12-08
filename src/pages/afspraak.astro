@@ -1,16 +1,14 @@
 ---
-// TRIAL: book an appointment through an embedded Cal.com calendar.
-// The Cal.com address is set in the editor under Contactgegevens → "Cal.com-agenda (proef)".
-// For testing, ?cal=user/event in the address overrides it.
-// Kept out of Google (noindex, not in the sitemap) until the trial is approved.
+// Book an appointment through the embedded Cal.com calendar. Every "Maak een afspraak" button
+// leads here. The Cal.com address is set in the editor under Contactgegevens → "Online agenda (Cal.com)".
+// If the calendar can't load, the page links to the same agenda on cal.com itself.
 import Layout from '../layouts/Layout.astro';
-import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content';
+import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
 ---
 
 <Layout
   title="Maak een afspraak | Praathuis"
   description="Kies zelf een moment voor een gesprek met Barbara Somers bij Praathuis in Assebroek."
-  noindex
 >
   <section class="section afspraak">
     <div class="container">
@@ -27,18 +25,17 @@ import { BOOKING_URL, CAL_LINK, EMAIL, PHONE, PHONE_LINK } from '../data/content
       </div>
       <noscript>
         <p class="cal-status">
-          De agenda heeft JavaScript nodig. <a href={BOOKING_URL}>Maak hier je afspraak</a>.
+          De agenda heeft JavaScript nodig. <a href={CAL_URL}>Maak hier je afspraak</a>.
         </p>
       </noscript>
     </div>
   </section>
 </Layout>
 
-<script is:inline define:vars={{ fallback: BOOKING_URL }}>
+<script is:inline define:vars={{ fallback: CAL_URL }}>
   (() => {
     const box = document.getElementById('cal-agenda');
-    const fromUrl = new URLSearchParams(location.search).get('cal');
-    const calLink = (fromUrl || box.dataset.cal || '').replace(/^\/+|\/+$/g, '');
+    const calLink = (box.dataset.cal || '').replace(/^\/+|\/+$/g, '');
     const status = (html) => (box.innerHTML = `<p class="cal-status">${html}</p>`);
     const fail = () =>
       status(`De agenda kon niet geladen worden. <a href="${fallback}">Maak hier je afspraak</a>.`);

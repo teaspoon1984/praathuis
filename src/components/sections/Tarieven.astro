@@ -30,7 +30,7 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
             {t.prijs} <span>{t.per}</span>
           </p>
           {t.tekst.map((p) => <p>{p}</p>)}
-          <a href={BOOKING_URL} class="btn" target="_blank" rel="noopener">
+          <a href={BOOKING_URL} class="btn">
             Maak een afspraak
           </a>
         </article>

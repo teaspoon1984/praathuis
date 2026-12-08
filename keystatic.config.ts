@@ -158,14 +158,11 @@ export default config({
       schema: {
         email: regel('E-mailadres'),
         telefoon: regel('Telefoonnummer', 'Zoals je het wilt tonen, bv. 0456 67 48 29.'),
-        afspraakLink: fields.url({
-          label: 'Link naar de online agenda',
-          validation: { isRequired: true },
-        }),
         calLink: fields.text({
-          label: 'Cal.com-agenda (proef)',
+          label: 'Online agenda (Cal.com)',
           description:
-            'Je Cal.com-adres zonder https://cal.com/ ervoor, bv. "praathuis/eerste-gesprek". Wordt getoond op de pagina /afspraak.',
+            'Je Cal.com-adres zonder https://cal.com/ ervoor: "praathuisbrugge" toont al je soorten afspraken, "praathuisbrugge/opstartgesprek" alleen dat ene. Wordt getoond op de pagina /afspraak.',
+          validation: { length: { min: 1 } },
         }),
         straat: regel('Straat en nummer'),
         postcodeGemeente: regel('Postcode en gemeente'),

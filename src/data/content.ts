@@ -50,9 +50,11 @@ export function photo(path: string): ImageMetadata {
 export const EMAIL = gegevens.email;
 export const PHONE = gegevens.telefoon;
 export const PHONE_LINK = `tel:+32${PHONE.replace(/\D/g, '').replace(/^0/, '')}`;
-export const BOOKING_URL = gegevens.afspraakLink ?? '';
-// Cal.com trial: "user/event" for the embedded calendar on /afspraak
+// Every "Maak een afspraak" button goes to /afspraak, where the Cal.com calendar is embedded.
+export const BOOKING_URL = '/afspraak';
+// Cal.com address ("user" or "user/event") for that calendar, and its own page as a fallback
 export const CAL_LINK = (gegevens.calLink ?? '').replace(/^https?:\/\/(app\.)?cal\.com\//, '').replace(/^\/+|\/+$/g, '');
+export const CAL_URL = `https://cal.com/${CAL_LINK}`;
 export const ADDRESS = {
   straat: gegevens.straat,
   postcodeGemeente: gegevens.postcodeGemeente,
