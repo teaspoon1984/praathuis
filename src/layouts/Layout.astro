@@ -119,6 +119,83 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
         }
       });
 
+      // ---------- Short words and new sentences ----------
+      // 1. Short words (one or two letters: "in", "je", "De") stay with the word after them,
+      //    so a line never ends on one.
+      // 2. When a new sentence starts so close to the end of a line that only its first word
+      //    or two fit there, the whole sentence starts on the next line instead.
+      const SHORT = /^\(?\p{L}{1,2}$/u;
+      // Glue at most two short words to the word after them ("in je eigen"), so lines stay even.
+      const glueShort = (data: string) => {
+        const parts = data.split(' ');
+        const out: string[] = [];
+        let chain = 0;
+        for (let i = parts.length - 1; i >= 0; i--) {
+          if (i < parts.length - 1 && SHORT.test(parts[i]) && parts[i + 1] && chain < 2) {
+            out[0] = parts[i] + '\u00a0' + out[0];
+            chain++;
+          } else {
+            out.unshift(parts[i]);
+            chain = 0;
+          }
+        }
+        return out.join(' ');
+      };
+      const SENTENCE = /([.!?…]["”’)]?) +(?=["“‘(]?[\p{Lu}\d])/u;
+      const breaks: HTMLBRElement[] = [];
+      document.querySelectorAll<HTMLElement>(NO_WIDOW).forEach((el) => {
+        const texts: Text[] = [];
+        const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+        while (walker.nextNode()) texts.push(walker.currentNode as Text);
+        for (let t of texts) {
+          t.data = glueShort(t.data);
+          if (!el.matches('p, li')) continue;
+          // Put a (hidden) line break before each new sentence; it is shown only when needed.
+          let m: RegExpExecArray | null;
+          while ((m = SENTENCE.exec(t.data))) {
+            const rest = t.splitText(m.index + m[0].length);
+            const br = document.createElement('br');
+            br.className = 'zin-br';
+            br.hidden = true;
+            rest.before(br);
+            breaks.push(br);
+            t = rest;
+          }
+        }
+      });
+      const placeBreaks = () => {
+        breaks.forEach((br) => (br.hidden = true));
+        for (const br of breaks) {
+          const text = br.nextSibling;
+          if (!(text instanceof Text)) continue;
+          // Find the words of the new sentence that sit on the same line as its first word.
+          const words: Range[] = [];
+          const re = /[^ ]+/g;
+          let w: RegExpExecArray | null;
+          while ((w = re.exec(text.data)) && words.length < 5) {
+            const r = document.createRange();
+            r.setStart(text, w.index);
+            r.setEnd(text, w.index + w[0].length);
+            words.push(r);
+          }
+          if (words.length < 2) continue;
+          const top = words[0].getClientRects()[0]?.top;
+          if (top === undefined) continue;
+          const onLine = words.filter((r) => Math.abs((r.getClientRects()[0]?.top ?? top) - top) < 4).length;
+          if (onLine <= 2 && onLine < words.length) br.hidden = false;
+        }
+      };
+      placeBreaks();
+      document.fonts?.ready.then(placeBreaks);
+      let lastWidth = window.innerWidth;
+      let breakTimer = 0;
+      window.addEventListener('resize', () => {
+        if (window.innerWidth === lastWidth) return;
+        lastWidth = window.innerWidth;
+        clearTimeout(breakTimer);
+        breakTimer = window.setTimeout(placeBreaks, 150);
+      });
+
       // ---------- Scroll reveals ----------
       const io = new IntersectionObserver(
         (entries) => {
