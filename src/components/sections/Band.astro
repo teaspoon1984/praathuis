@@ -1,24 +1,33 @@
 ---
 import { praatZinnen } from '../../data/content';
 
-// Used twice on the home page (below the hero and above Contact), so each copy gets its own label.
+// Two bands on the home page: the one below the hero rotates "Praten …" phrases; the one above
+// Contact shows a single sentence (passed in as `zin`). Each has its own editor screen.
 interface Props {
-  label?: string;
+  zin?: string;
 }
-const { label = 'Waarom praten' } = Astro.props;
+const { zin } = Astro.props;
 ---
 
-<section class="band" aria-label={label}>
-  <div class="container">
-    <p class="visually-hidden">{praatZinnen.map((z) => `Praten ${z}.`).join(' ')}</p>
-    <p class="rotator" aria-hidden="true">
-      <span class="r-fixed">Praten</span>
-      <span class="r-words">
-        {praatZinnen.map((z, i) => <span style={`--i:${i}`}>{z}</span>)}
-      </span>
-    </p>
-    <ul class="band-static">
-      {praatZinnen.map((z) => <li>Praten {z}</li>)}
-    </ul>
-  </div>
-</section>
+{zin ? (
+  <section class="band band-onderaan" aria-label="Tot slot">
+    <div class="container">
+      <p class="band-zin">{zin}</p>
+    </div>
+  </section>
+) : (
+  <section class="band" aria-label="Waarom praten">
+    <div class="container">
+      <p class="visually-hidden">{praatZinnen.map((z) => `Praten ${z}.`).join(' ')}</p>
+      <p class="rotator" aria-hidden="true">
+        <span class="r-fixed">Praten</span>
+        <span class="r-words">
+          {praatZinnen.map((z, i) => <span style={`--i:${i}`}>{z}</span>)}
+        </span>
+      </p>
+      <ul class="band-static">
+        {praatZinnen.map((z) => <li>Praten {z}</li>)}
+      </ul>
+    </div>
+  </section>
+)}

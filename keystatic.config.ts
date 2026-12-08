@@ -85,7 +85,7 @@ export default config({
         'aanbod',
         'eersteGesprek',
         'tarieven',
-        'citaat',
+        'bandOnderaan',
         'contact',
       ],
       'Aparte pagina’s': ['diensten'],
@@ -196,7 +196,7 @@ export default config({
     }),
 
     band: singleton({
-      label: 'Band "Praten …"',
+      label: 'Band bovenaan ("Praten …")',
       path: path('band'),
       format: { data: 'yaml' },
       schema: {
@@ -350,13 +350,12 @@ export default config({
       },
     }),
 
-    citaat: singleton({
-      label: 'Drie woorden op de strandfoto',
-      path: path('citaat'),
+    bandOnderaan: singleton({
+      label: 'Band onderaan',
+      path: path('band-onderaan'),
       format: { data: 'yaml' },
       schema: {
-        woorden: lijst('Woorden', 'Woord', 'Ze verschijnen één na één. Drie werkt het best.'),
-        foto: foto('citaat', 'Achtergrondfoto', 'Een rustige, liggende foto; de woorden staan erop.'),
+        zin: regel('Zin', 'Eén korte zin in de roze band boven Contact. Bv. "Omdat praten helpt."'),
       },
     }),
 
