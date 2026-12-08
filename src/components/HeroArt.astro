@@ -1,12 +1,12 @@
 ---
-// Three options for the drawing at the top of the page (preview only, chosen with ?optie=1|2|3).
-// Each one draws itself once when the page opens and then stays still. With motion turned
+// The drawing at the top of the page ("Thuiskomen", chosen by Barbara on 8 Dec 2026).
+// It draws itself once when the page opens and then stays still. With motion turned
 // off (the footer switch or the device setting), the finished drawing shows straight away.
 ---
 
 <div class="hero-art">
-  <!-- 1. Thuiskomen: the house from the logo draws itself, the windows light up -->
-  <svg class="art art-1" viewBox="0 0 400 440" role="img" aria-label="Een getekend huisje met licht achter de ramen">
+  <!-- Thuiskomen: the house from the logo draws itself, the windows light up -->
+  <svg class="art" viewBox="0 0 400 440" role="img" aria-label="Een getekend huisje met licht achter de ramen">
     <path class="art-blob" d="M62 150 C96 70 214 44 300 92 C376 134 392 246 356 330 C322 410 188 430 110 392 C34 354 30 226 62 150 Z"></path>
     <path class="art-fill" d="M90 380 V214 L190 120 L290 214 V380 Z"></path>
     <path class="art-glow" style="--t:3.3s" d="M112 288 V254 Q129 234 146 254 V288 Z M234 288 V254 Q251 234 268 254 V288 Z"></path>
@@ -26,54 +26,6 @@
     <circle class="art-dot" style="--t:2.6s" cx="206" cy="344" r="3.5"></circle>
   </svg>
 
-  <!-- 2. Samen praten: two cups, their steam rises and meets in one speech bubble -->
-  <svg class="art art-2" viewBox="0 0 400 440" role="img" aria-label="Twee getekende kopjes waarvan de stoom samenkomt in een tekstballon">
-    <path class="art-blob" d="M70 132 C112 60 236 50 310 100 C382 150 386 260 350 336 C314 412 176 424 104 384 C30 344 30 206 70 132 Z"></path>
-    <path class="art-fill" d="M86 300 H170 V326 Q170 370 128 370 Q86 370 86 326 Z M230 300 H314 V326 Q314 370 272 370 Q230 370 230 326 Z"></path>
-    <path class="art-bubble-fill" d="M146 70 H254 A24 24 0 0 1 278 94 V124 A24 24 0 0 1 254 148 H214 L200 166 L186 148 H146 A24 24 0 0 1 122 124 V94 A24 24 0 0 1 146 70 Z"></path>
-    <g class="art-lines">
-      <path style="--n:0" pathLength="1" d="M40 370 H360"></path>
-      <path style="--n:1" pathLength="1" d="M86 300 H170 V326 Q170 370 128 370 Q86 370 86 326 Z"></path>
-      <path style="--n:1" pathLength="1" d="M230 300 H314 V326 Q314 370 272 370 Q230 370 230 326 Z"></path>
-      <path style="--n:2" pathLength="1" d="M170 310 C194 308 196 344 168 346"></path>
-      <path style="--n:2" pathLength="1" d="M230 310 C206 308 204 344 232 346"></path>
-      <path class="art-steam" style="--n:3.4" pathLength="1" d="M128 286 C110 258 146 242 132 218 C120 198 160 178 196 168"></path>
-      <path class="art-steam" style="--n:3.4" pathLength="1" d="M272 286 C290 258 254 242 268 218 C280 198 240 178 204 168"></path>
-      <path style="--n:5.4" pathLength="1" d="M200 166 L186 148 H146 A24 24 0 0 1 122 124 V94 A24 24 0 0 1 146 70 H254 A24 24 0 0 1 278 94 V124 A24 24 0 0 1 254 148 H214 Z"></path>
-    </g>
-    <g class="art-dots">
-      <circle style="--t:3.9s" cx="176" cy="109" r="5"></circle>
-      <circle style="--t:4.15s" cx="200" cy="109" r="5"></circle>
-      <circle style="--t:4.4s" cx="224" cy="109" r="5"></circle>
-    </g>
-  </svg>
-
-  <!-- 3. Horizon: in a rounded window, a soft sun rises above calm water -->
-  <svg class="art art-3" viewBox="0 0 400 440" role="img" aria-label="Een getekend raam met een zachte zon die opkomt boven kalm water">
-    <defs>
-      <clipPath id="art3-window"><path d="M90 400 V210 A110 110 0 0 1 310 210 V400 Z"></path></clipPath>
-      <clipPath id="art3-sky"><rect x="80" y="80" width="240" height="222"></rect></clipPath>
-      <linearGradient id="art3-sky-grad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="var(--blob-3)"></stop>
-        <stop offset="1" stop-color="var(--blush-soft)"></stop>
-      </linearGradient>
-    </defs>
-    <path class="art-blob" d="M64 146 C100 66 226 46 306 96 C380 142 390 256 354 334 C318 412 182 428 108 388 C32 348 28 220 64 146 Z"></path>
-    <g clip-path="url(#art3-window)">
-      <rect class="art-sky" x="90" y="100" width="220" height="300" fill="url(#art3-sky-grad)"></rect>
-      <g clip-path="url(#art3-sky)">
-        <circle class="art-sun" cx="200" cy="262" r="44"></circle>
-      </g>
-    </g>
-    <g class="art-lines">
-      <path style="--n:0" pathLength="1" d="M66 400 H334"></path>
-      <path style="--n:1" pathLength="1" d="M90 400 V210 A110 110 0 0 1 310 210 V400"></path>
-      <path style="--n:2.4" pathLength="1" d="M90 302 H310"></path>
-      <path class="art-wave" style="--n:6" pathLength="1" d="M118 330 Q134 323 150 330 T182 330"></path>
-      <path class="art-wave" style="--n:6.6" pathLength="1" d="M206 352 Q222 345 238 352 T270 352 T302 352"></path>
-      <path class="art-wave" style="--n:7.2" pathLength="1" d="M128 376 Q144 369 160 376 T192 376 T224 376"></path>
-    </g>
-  </svg>
 </div>
 
 <script>

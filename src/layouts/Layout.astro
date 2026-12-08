@@ -53,13 +53,6 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
     <!-- Visitor counts (Vercel Web Analytics): no cookies, nothing stored on the visitor's device -->
     <Analytics />
     <script is:inline>
-      // Preview only: which of the three options to show (?optie=1|2|3)
-      (function () {
-        var o = new URLSearchParams(location.search).get('optie');
-        if (o === '1' || o === '2' || o === '3') document.documentElement.dataset.optie = o;
-      })();
-    </script>
-    <script is:inline>
       // Runs before the page paints: JS flag + animation preference.
       (function () {
         var root = document.documentElement;
@@ -83,18 +76,6 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
     </main>
     <Footer />
     <StickyCta />
-    <nav class="optie-picker" aria-label="Kies een optie (voorbeeld)">
-      Optie
-      {['1', '2', '3'].map((n) => <a href={`?optie=${n}`} data-o={n}>{n}</a>)}
-    </nav>
-    <script is:inline>
-      (function () {
-        var cur = document.documentElement.dataset.optie || '1';
-        document.querySelectorAll('.optie-picker a').forEach(function (a) {
-          if (a.dataset.o === cur) a.setAttribute('aria-current', 'true');
-        });
-      })();
-    </script>
 
     <script>
       // Tell screen reader users when a link opens in a new window (the booking agenda, Google Maps…).
