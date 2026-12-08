@@ -480,60 +480,6 @@ html:not(.js) .price-card::before {
   align-self: flex-start;
 }
 
-/* ---------- Quote ---------- */
-.quote {
-  position: relative;
-  overflow: hidden;
-  display: grid;
-  place-items: center;
-  min-height: clamp(240px, 32vw, 380px);
-}
-.quote-bg {
-  position: absolute;
-  inset: -18% 0;
-}
-.quote-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.quote::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgb(255 250 248 / 0.15);
-}
-.quote-opt {
-  display: none;
-}
-html:not([data-optie]) .quote-opt-1,
-html[data-optie='1'] .quote-opt-1,
-html[data-optie='2'] .quote-opt-2,
-html[data-optie='3'] .quote-opt-3 {
-  display: block;
-}
-.quote-opt-1 img {
-  object-position: 50% 45%;
-}
-.quote-opt-2 img {
-  object-position: 50% 40%;
-}
-.quote-words {
-  position: relative;
-  z-index: 1;
-  margin-block: 0;
-  max-width: none;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 2.5rem;
-  font-family: var(--serif);
-  font-size: clamp(1.6rem, 4.4vw, 2.7rem);
-  letter-spacing: 0.01em;
-  color: var(--text);
-  text-shadow: 0 1px 18px rgb(255 255 255 / 0.9);
-}
-
 /* ---------- Contact ---------- */
 .contact-grid {
   display: grid;
@@ -1177,11 +1123,6 @@ html.show-cta .sticky-cta {
 
 /* Inzicht · Overzicht · Uitzicht: stack on small screens instead of leaving one word alone */
 @media (max-width: 640px) {
-  .quote-words {
-    flex-direction: column;
-    align-items: center;
-    gap: 0.4rem;
-  }
 }
 .contact > p {
   max-width: none;

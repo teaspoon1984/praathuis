@@ -1,8 +1,14 @@
 ---
 import { praatZinnen } from '../../data/content';
+
+// Used twice on the home page (below the hero and above Contact), so each copy gets its own label.
+interface Props {
+  label?: string;
+}
+const { label = 'Waarom praten' } = Astro.props;
 ---
 
-<section class="band" aria-label="Waarom praten">
+<section class="band" aria-label={label}>
   <div class="container">
     <p class="visually-hidden">{praatZinnen.map((z) => `Praten ${z}.`).join(' ')}</p>
     <p class="rotator" aria-hidden="true">
