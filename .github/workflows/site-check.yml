@@ -1,15 +1,22 @@
-# Checks www.praathuis.be every 3 hours. If something is wrong, the run fails and GitHub
-# e-mails the repository owner. It never sends a real message through the contact form:
-# it posts an empty form, which the site rejects (422) only when the form is working.
-# Run it by hand under Actions → "Site check" → "Run workflow".
+# Checks www.praathuis.be every 3 hours. It never sends a real message through the contact
+# form: it posts an empty form, which the site rejects (422) only when the form is working.
+# When a check fails, it opens one issue assigned to the repository owner, so GitHub
+# e-mails them; when everything works again, it closes that issue with a comment.
+# Run it by hand under Actions → "Site check" → "Run workflow" (tick the box to test the alert).
 name: Site check
 
 on:
   schedule:
     - cron: '17 */3 * * *'
   workflow_dispatch:
+    inputs:
+      pretend_failure:
+        description: 'Test the alert: pretend something is wrong'
+        type: boolean
+        default: false
 
-permissions: {}
+permissions:
+  issues: write
 
 jobs:
   check:
@@ -23,7 +30,11 @@ jobs:
           SITE=https://www.praathuis.be
           fail=0
           ok()  { echo "✓ $1"; }
-          bad() { echo "::error::$1"; fail=1; }
+          bad() { echo "::error::$1"; echo "- $1" >> /tmp/problems; fail=1; }
+          : > /tmp/problems
+          if [ "${{ inputs.pretend_failure || false }}" = true ]; then
+            bad "TEST: this is a pretend problem, started by hand to check that the alert e-mail arrives. The site itself is fine."
+          fi
           get() { curl -sS -o /tmp/page -w '%{http_code}' --retry 2 --retry-delay 20 --max-time 30 "$1" || echo 000; }
 
           # 1. The pages open and show Praathuis
@@ -54,3 +65,35 @@ jobs:
           else bad "certificate expires soon or could not be read ($end)"; fi
 
           exit $fail
+
+      - name: Open an issue for the owner
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh label create site-check --color d73a4a --description "Raised by the Site check workflow" --force >/dev/null
+          open=$(gh issue list --label site-check --state open --json number --jq '.[0].number')
+          if [ -n "$open" ]; then echo "Issue #$open is already open; not sending another alert."; exit 0; fi
+          {
+            echo "The automatic check of https://www.praathuis.be found a problem:"
+            echo
+            cat /tmp/problems 2>/dev/null || echo "- The check itself could not run."
+            echo
+            echo "Details: $RUN_URL"
+            echo
+            echo "This issue closes by itself once the site passes the check again (every 3 hours)."
+          } > /tmp/body
+          gh issue create --title "⚠️ www.praathuis.be heeft een probleem" --body-file /tmp/body --label site-check --assignee "$OWNER"
+
+      - name: Close the issue when everything works again
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          for n in $(gh issue list --label site-check --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "✅ The site passed every check again: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          done
