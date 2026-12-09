@@ -239,6 +239,8 @@ html.no-motion .band-static {
     flex-direction: column;
     align-items: center;
     gap: 0;
+    /* the two stacked lines read as one phrase */
+    line-height: 1.15;
   }
   .r-words {
     justify-items: center;
