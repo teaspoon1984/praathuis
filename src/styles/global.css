@@ -115,6 +115,10 @@ img {
 
 .btn {
   display: inline-block;
+  /* Optical alignment: the rounded ends make a pill look indented, so nudge it
+     3px left. Relative positioning keeps the layout (and gaps) unchanged. */
+  position: relative;
+  left: -3px;
   padding: 0.75em 1.6em;
   border-radius: var(--btn-radius);
   background: var(--accent);
@@ -125,6 +129,10 @@ img {
     background-color 0.3s var(--ease),
     transform 0.3s var(--ease),
     box-shadow 0.3s var(--ease);
+}
+
+.menu-side .btn {
+  left: 0; /* the button in the header menu stays where it is */
 }
 
 .btn:hover {
