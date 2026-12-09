@@ -344,6 +344,11 @@ export default config({
             prijs: regel('Prijs', 'Bv. € 50'),
             per: regel('Per', 'Bv. per uur'),
             tekst: alineas('Uitleg'),
+            afspraaktype: fields.text({
+              label: 'Soort afspraak in Cal.com (niet verplicht)',
+              description:
+                'Het laatste stuk van de Cal.com-link van dit soort gesprek, bv. "opstartgesprek" uit cal.com/praathuisbrugge/opstartgesprek. De knop "Maak een afspraak" opent dan meteen de agenda voor dit gesprek. Leeg: de knop toont alle soorten gesprekken.',
+            }),
           }),
           { label: 'Prijzen', itemLabel: (p) => `${p.fields.titel.value} · ${p.fields.prijs.value}` }
         ),

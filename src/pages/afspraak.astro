@@ -2,6 +2,7 @@
 // Book an appointment through the embedded Cal.com calendar. Every "Maak een afspraak" button
 // leads here. The Cal.com address is set in the editor under Contactgegevens → "Online agenda (Cal.com)".
 // If the calendar can't load, the page links to the same agenda on cal.com itself.
+// /afspraak?type=opstartgesprek opens one event type directly (the buttons under Tarieven do this).
 import Layout from '../layouts/Layout.astro';
 import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
 ---
@@ -15,10 +16,11 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
       <p class="eyebrow">Afspraak</p>
       <h1>Kies een moment dat jou past</h1>
       <p class="intro">
-        Kies hieronder eerst het soort gesprek, daarna een dag en een uur. Je krijgt meteen een bevestiging per e&#8209;mail. Lukt het
+        <span id="cal-uitleg">Kies hieronder eerst het soort gesprek, daarna een dag en een uur.</span> Je krijgt meteen een bevestiging per e&#8209;mail. Lukt het
         niet of past geen enkel moment? Bel of stuur een bericht naar{' '}
         <a href={PHONE_LINK}>{PHONE}</a> of mail naar{' '}<a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
       </p>
+      <p id="cal-alle" class="cal-alle" hidden><a href="/afspraak">Ander soort gesprek kiezen</a></p>
 
       <div id="cal-agenda" class="cal-agenda" data-cal={CAL_LINK} aria-live="polite">
         <p class="cal-status">De agenda wordt geladen …</p>
@@ -35,7 +37,15 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
 <script is:inline define:vars={{ fallback: CAL_URL }}>
   (() => {
     const box = document.getElementById('cal-agenda');
-    const calLink = (box.dataset.cal || '').replace(/^\/+|\/+$/g, '');
+    const profile = (box.dataset.cal || '').replace(/^\/+|\/+$/g, '');
+    // One event type, e.g. ?type=opstartgesprek. Only plain slugs are used.
+    const type = (new URLSearchParams(location.search).get('type') || '').toLowerCase();
+    const oneType = profile && /^[a-z0-9-]+$/.test(type);
+    const calLink = oneType ? `${profile}/${type}` : profile;
+    if (oneType) {
+      document.getElementById('cal-uitleg').textContent = 'Kies hieronder een dag en een uur.';
+      document.getElementById('cal-alle').hidden = false;
+    }
     const status = (html) => (box.innerHTML = `<p class="cal-status">${html}</p>`);
     const fail = () =>
       status(`De agenda kon niet geladen worden. <a href="${fallback}">Maak hier je afspraak</a>.`);
@@ -108,13 +118,20 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
       styles: { body: { background: 'transparent' }, branding: { brandColor: '#9a5d4c' } },
       cssVarsPerTheme: { light: colours, dark: colours },
     });
-    Cal.ns.praathuis('on', { action: 'linkFailed', callback: fail });
+    // An unknown event type shows all types instead
+    Cal.ns.praathuis('on', {
+      action: 'linkFailed',
+      callback: oneType ? () => location.replace('/afspraak') : fail,
+    });
   })();
 </script>
 
 <style>
   .afspraak h1 {
     font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+  .cal-alle {
+    margin: 0.25rem 0 0;
   }
   /* No frame of our own: Cal.com draws its own white cards on the page background */
   .cal-agenda {

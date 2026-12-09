@@ -96,7 +96,12 @@ export const aanbodSectie = { ...aanbod, foto: photo(aanbod.foto) };
 export const eersteGesprekSectie = eersteGesprek;
 
 export const tarievenSectie = tarievenData;
-export const tarieven = tarievenData.prijzen.map((t) => ({ ...t, tekst: paragraphs(t.tekst) }));
+export const tarieven = tarievenData.prijzen.map((t) => {
+  // Cal.com event type, e.g. "opstartgesprek": the button then opens that type's agenda directly
+  const type = (t.afspraaktype ?? '').trim().replace(/^.*\//, '').toLowerCase();
+  const boeken = /^[a-z0-9-]+$/.test(type) ? `${BOOKING_URL}?type=${type}` : BOOKING_URL;
+  return { ...t, tekst: paragraphs(t.tekst), boeken };
+});
 
 export const quote = { ...citaat, foto: photo(citaat.foto) };
 

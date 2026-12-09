@@ -9,6 +9,7 @@ prijzen:
       Het opstartgesprek is het moment waarin je de gelegenheid wordt geboden om je voor te stellen en jouw verhaal te delen.
 
       Het stelt mij in staat om een inzicht te krijgen in jouw behoeften en hoe ik je het beste kan ondersteunen.
+    afspraaktype: opstartgesprek
   - titel: Individueel gesprek
     prijs: € 50
     per: per uur
@@ -16,6 +17,7 @@ prijzen:
       In de individuele gesprekken gaan we op zoek naar wie je bent en waar je naartoe wilt.
 
       Vanuit dit gegeven gaan we jouw zorgen aanpakken. Op een manier die aansluit bij je persoonlijkheid.
+    afspraaktype: individueel-gesprek
   - titel: Huisbezoek
     prijs: € 75
     per: per uur + km-vergoeding
@@ -23,3 +25,4 @@ prijzen:
       Voor veel mensen is de stap naar de praktijk groot. Een huisbezoek maakt die drempel een stuk lager.
 
       In je eigen omgeving lukt het soms beter om te praten. Ik kom graag bij je langs.
+    afspraaktype: huisbezoek

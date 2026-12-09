@@ -1,5 +1,5 @@
 ---
-import { BOOKING_URL, tarieven, tarievenSectie as t0 } from '../../data/content';
+import { tarieven, tarievenSectie as t0 } from '../../data/content';
 
 interface Props {
   id?: string;
@@ -30,7 +30,7 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
             {t.prijs} <span>{t.per}</span>
           </p>
           {t.tekst.map((p) => <p>{p}</p>)}
-          <a href={BOOKING_URL} class="btn btn-secondary">
+          <a href={t.boeken} class="btn btn-secondary">
             Maak een afspraak
           </a>
         </article>
