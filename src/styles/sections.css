@@ -528,7 +528,8 @@ html:not(.js) .price-card::before {
   font-family: var(--serif);
   font-size: clamp(1.6rem, 4.4vw, 2.7rem);
   letter-spacing: 0.01em;
-  color: var(--text);
+  /* 10% lighter than the body text */
+  color: color-mix(in srgb, var(--text) 90%, white);
   text-shadow: 0 1px 18px rgb(255 255 255 / 0.9);
 }
 
@@ -1133,16 +1134,16 @@ html.show-cta .sticky-cta {
   font-weight: 600;
 }
 
-/* Inzicht · Overzicht · Uitzicht: stack on small screens instead of leaving one word alone.
-   Smaller and closer together so the lower band keeps some room above and below. */
+/* Inzicht · Overzicht · Uitzicht: on small screens keep the three words on one row,
+   with the size following the screen width so they fit down to 320px. */
 @media (max-width: 640px) {
   .quote-words {
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
+    flex-wrap: nowrap;
+    gap: 0 clamp(0.75rem, 4vw, 1.5rem);
     padding-block: 1.25rem;
-    font-size: 1.45rem;
+    font-size: clamp(1.1rem, 5.6vw, 1.6rem);
     line-height: 1.25;
+    white-space: nowrap;
   }
 }
 .contact > p {
