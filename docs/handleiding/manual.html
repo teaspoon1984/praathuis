@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8" />
+<title>De website aanpassen · Praathuis</title>
+<style>
+@font-face { font-family: 'Inter'; src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Fraunces'; src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'Fraunces'; font-style: italic; src: url('../../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2') format('woff2'); font-weight: 100 900; }
+:root {
+  --bg: #fffaf8; --surface: #fff; --blush: #f7dcd4; --blush-soft: #fdf0ec; --terracotta: #d9a597;
+  --accent: #9a5d4c; --text: #3a3330; --muted: #6b605c; --border: #f1e2dc; --blob-2: #fbe3c9;
+}
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { font-family: 'Inter', sans-serif; color: var(--text); font-size: 9.6pt; line-height: 1.55; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.page {
+  position: relative; width: 210mm; height: 297mm; padding: 16mm 18mm 20mm; overflow: hidden; page-break-after: always;
+  background: radial-gradient(120% 60% at 0% 0%, #fbe1d8 0%, transparent 60%), radial-gradient(80% 50% at 100% 100%, #fde9de 0%, transparent 70%), var(--bg);
+}
+.page:last-child { page-break-after: auto; }
+h1, h2, h3, h4 { font-family: 'Fraunces', serif; font-weight: 500; margin: 0; line-height: 1.2; }
+h1 { font-size: 30pt; }
+h2 { font-size: 17pt; margin-bottom: 4mm; }
+h3 { font-size: 11.5pt; }
+h4 { font-size: 10pt; font-weight: 600; }
+p { margin: 0 0 2mm; }
+p, li, .lead { text-wrap: pretty; }
+h1, h2, h3, h4 { text-wrap: balance; }
+b { font-weight: 600; }
+.eyebrow { font-size: 7pt; letter-spacing: 0.2em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 2.5mm; }
+.muted { color: var(--muted); }
+.top { display: flex; justify-content: space-between; align-items: flex-start; }
+.logo { width: 38mm; height: auto; }
+.logo .logo-main { fill: var(--text); } .logo .logo-tag { fill: var(--accent); }
+.tag { font-size: 7pt; letter-spacing: 0.2em; color: var(--accent); margin-top: 2mm; }
+.cover { display: grid; grid-template-columns: 1fr 62mm; gap: 6mm; align-items: center; margin-top: 12mm; }
+.lead { font-family: 'Fraunces', serif; font-style: italic; color: var(--accent); font-size: 12pt; margin-top: 4mm; max-width: 95mm; }
+.art { width: 62mm; height: auto; }
+.art .art-blob { fill: var(--blush-soft); } .art .art-fill { fill: #fff; } .art .art-glow { fill: var(--blob-2); }
+.art .art-lines path { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.art .art-lines .art-smoke { stroke: var(--terracotta); stroke-width: 2.5; }
+.art .art-dot { fill: var(--accent); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 5mm; padding: 5mm 6mm; box-shadow: 0 6mm 10mm -8mm rgb(154 93 76 / 0.35); }
+.login { display: flex; gap: 6mm; align-items: center; margin-top: 9mm; padding: 6mm 8mm; }
+.badge { flex: none; display: grid; place-items: center; width: 12mm; height: 12mm; border-radius: 50%; background: var(--blush-soft); color: var(--accent); }
+.badge svg { width: 5mm; height: 5mm; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.big-link { font-family: 'Fraunces', serif; font-size: 15pt; color: var(--accent); }
+.steps { list-style: none; padding: 0; margin: 4mm 0 0; display: grid; gap: 4mm; }
+.steps li { display: grid; grid-template-columns: 9mm 1fr; gap: 4mm; align-items: start; }
+.num { display: grid; place-items: center; width: 8mm; height: 8mm; border-radius: 50%; background: var(--accent); color: #fff; font-family: 'Fraunces', serif; font-size: 10pt; }
+.btnchip { display: inline-block; padding: 0.3mm 2.6mm; border-radius: 99mm; background: var(--accent); color: #fff; font-size: 7.2pt; font-weight: 600; vertical-align: 0.3mm; }
+.chip { display: inline-block; padding: 0.3mm 2.2mm; border-radius: 1.5mm; border: 1px solid #ddd; background: #fafafa; font-size: 7.2pt; font-weight: 600; vertical-align: 0.3mm; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.tip h3 { display: flex; align-items: center; gap: 3mm; margin-bottom: 2.5mm; }
+.tip .badge { width: 9mm; height: 9mm; }
+.tip .badge svg { width: 4mm; height: 4mm; }
+.oops { display: flex; gap: 6mm; align-items: center; background: linear-gradient(135deg, var(--blush-soft), #fbe2d8); border: 0; margin-top: 5mm; }
+.oops .badge { background: #fff; }
+.where { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8mm; margin-top: 3mm; }
+.where .group { font-size: 7pt; letter-spacing: 0.15em; text-transform: uppercase; color: var(--muted); margin: 2.5mm 0 1mm; grid-column: span 1; }
+.where .row { display: grid; grid-template-columns: 7mm 1fr; padding: 1.6mm 0; border-bottom: 1px solid var(--border); font-size: 8.6pt; }
+.where .row span:first-child { color: var(--terracotta); font-family: 'Fraunces', serif; }
+.where .row em { font-style: normal; color: var(--muted); }
+.new { display: inline-block; margin-left: 1.5mm; padding: 0 1.8mm; border-radius: 99mm; background: var(--blush); color: var(--accent); font-size: 6.4pt; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; vertical-align: 0.4mm; }
+.section { margin-top: 7mm; }
+ul.dots { margin: 1mm 0 0; padding-left: 4.5mm; }
+ul.dots li { margin-bottom: 1.2mm; }
+ul.dots li::marker { color: var(--terracotta); }
+.note { border-left: 2px solid var(--terracotta); padding: 1mm 0 1mm 4mm; margin-top: 3mm; }
+.done-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4.5mm; }
+.done h3 { font-size: 10.5pt; margin-bottom: 1.5mm; display: flex; align-items: center; gap: 2.5mm; }
+.done h3 .badge { width: 7.5mm; height: 7.5mm; }
+.done h3 .badge svg { width: 3.6mm; height: 3.6mm; }
+.done ul { font-size: 8.5pt; }
+.foot { position: absolute; left: 18mm; right: 18mm; bottom: 10mm; display: flex; justify-content: space-between; font-size: 7.2pt; color: var(--muted); border-top: 1px solid var(--border); padding-top: 3mm; }
+.nowrap { white-space: nowrap; }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover and the basics -->
+<section class="page">
+  <div class="top">
+    <div><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 339.941 105.769" class="logo" role="img" aria-label="Praathuis — omdat praten helpt"> <g> <path class="logo-main" d="M1.619,2.177h17.083c12.622,0,18.498,4.461,18.498,21.979c0,16.213-5.658,21.762-18.28,21.762H9.236v26.985 H1.619V2.177z M9.236,8.923v30.249h9.575c7.726,0,10.772-3.591,10.772-15.016c0-12.187-3.373-15.233-10.881-15.233H9.236z"/> <path class="logo-main" d="M63.305,25.026c-5.005,0-8.161,1.523-11.208,5.224v42.653h-7.399V18.498h5.44l1.197,4.461 c3.155-3.373,6.855-5.549,11.969-5.549V25.026z"/> <path class="logo-main" d="M152.961,43.198l13.274-1.088v-7.073c0-8.16-1.85-11.099-8.596-11.099c-6.528,0-8.813,2.503-8.813,10.229 h-7.399c0-12.731,5.768-16.757,16.213-16.757c11.534,0,15.995,4.787,15.995,17.627v37.866h-5.332l-1.414-4.788 c-3.917,3.7-8.052,5.876-12.948,5.876c-8.705,0-14.146-5.005-14.146-15.451C139.795,49.727,143.82,43.96,152.961,43.198z M166.235,61.479V47.115l-12.187,1.632c-4.353,0.544-6.854,3.591-6.854,9.358c0,6.637,2.938,9.357,7.726,9.357 C158.837,67.463,163.08,64.525,166.235,61.479z"/> <path class="logo-main" d="M184.376,5.876l7.399-1.741v14.363h9.14v6.528h-9.14v36.017c0,5.005,1.523,6.42,4.243,6.42 c1.959,0,4.026-0.544,5.876-1.306v6.638c-1.85,0.652-4.135,1.196-7.182,1.196c-6.746,0-10.337-2.829-10.337-13.71V25.026h-5.005 v-5.223l5.005-1.306V5.876z"/> <path class="logo-main" d="M234.015,72.903V38.41c0-10.989-2.067-14.362-7.835-14.362c-3.264,0-7.181,2.72-10.337,5.767v43.089h-7.398 V0h7.398v22.742c3.809-3.374,7.726-5.332,11.97-5.332c9.357,0,13.601,4.135,13.601,18.933v36.561H234.015z"/> <path class="logo-main" d="M256.757,18.498v36.561c0,9.249,2.176,12.187,7.399,12.187c3.591,0,7.29-1.959,10.881-5.549V18.498h7.399 v54.405h-5.44l-1.197-4.679c-3.809,3.699-8.161,5.767-12.73,5.767c-9.141,0-13.711-4.025-13.711-18.824V18.498H256.757z"/> <path class="logo-main" d="M291.37,0h8.052v8.597h-8.052V0z M291.696,18.498h7.399v54.405h-7.399V18.498z"/> <path class="logo-main" d="M322.967,73.991c-13.274,0-16.539-6.202-16.647-16.539h7.399c0,7.073,2.394,10.011,9.14,10.011 c8.161,0,9.685-3.809,9.685-9.467c0-5.876-2.829-8.378-10.337-9.466c-10.664-1.523-15.125-6.094-15.125-15.451 c0-10.99,6.093-15.669,15.886-15.669c11.316,0,16.104,4.679,16.104,16.539h-7.29c0-6.312-1.959-10.011-8.705-10.011 c-5.767,0-8.596,2.721-8.596,9.249c0,6.42,3.046,8.378,9.248,9.249c12.188,1.632,16.213,5.876,16.213,15.451 C339.941,66.593,338.092,73.991,322.967,73.991z"/> </g> <g> <path class="logo-tag" d="M9.971,99.053c0,5.045-1.554,6.716-4.985,6.716c-3.402,0-4.986-1.671-4.986-6.716v-6.188 c0-5.045,1.583-6.746,4.986-6.746c3.431,0,4.985,1.701,4.985,6.746V99.053z M7.918,93.422c0-4.135-0.675-5.484-2.933-5.484 c-2.2,0-2.933,1.32-2.933,5.338v5.338c0,4.076,0.733,5.337,2.933,5.337c2.082,0,2.933-1.114,2.933-4.868V93.422z"/> <path class="logo-tag" d="M26.245,105.476l-2.874-12.64c-0.293-1.291-0.646-3.227-0.821-4.253c0,0.997,0.117,2.962,0.117,4.312 v12.581h-1.965V86.413h3.021l2.933,12.903c0.264,1.115,0.44,2.229,0.586,3.197c0.146-0.968,0.323-2.082,0.586-3.197l2.962-12.903 h2.992v19.062h-1.965V92.895c0-1.35,0.146-3.285,0.146-4.312c-0.205,1.026-0.528,2.991-0.821,4.253l-2.874,12.64H26.245z"/> <path class="logo-tag" d="M44.922,105.476V86.413h4.428c3.461,0,5.367,1.29,5.367,6.774v5.484c0,5.484-1.906,6.804-5.367,6.804 H44.922z M46.975,88.231v15.426h2.346c2.229,0,3.343-1.056,3.343-4.985v-5.514c0-3.9-1.114-4.927-3.343-4.927H46.975z"/> <path class="logo-tag" d="M70.993,86.413l4.105,19.062h-2.111l-0.938-4.722h-4.575l-0.938,4.722h-2.111l4.105-19.062H70.993z M67.825,98.936h3.871l-1.291-6.54c-0.264-1.407-0.528-2.786-0.645-3.871c-0.117,1.085-0.381,2.464-0.645,3.871L67.825,98.936z"/> <path class="logo-tag" d="M86.57,88.231h-3.548v-1.818h9.15v1.818h-3.548v17.244H86.57V88.231z"/> <path class="logo-tag" d="M118.648,86.413h4.604c3.402,0,4.986,1.202,4.986,5.924c0,4.37-1.525,5.865-4.928,5.865h-2.609v7.273 h-2.053V86.413z M120.702,88.231v8.152h2.58c2.083,0,2.904-0.968,2.904-4.047c0-3.285-0.909-4.105-2.934-4.105H120.702z"/> <path class="logo-tag" d="M138.969,86.413h4.604c3.432,0,4.985,1.202,4.985,5.924c0,3.079-0.851,4.78-2.581,5.514l2.757,7.625h-2.229 l-2.493-7.273h-2.991v7.273h-2.053V86.413z M141.021,88.231v8.152h2.581c2.082,0,2.903-0.968,2.903-4.047 c0-3.285-0.909-4.105-2.933-4.105H141.021z"/> <path class="logo-tag" d="M165.394,86.413l4.106,19.062h-2.111l-0.939-4.722h-4.574l-0.938,4.722h-2.112l4.106-19.062H165.394z M162.227,98.936h3.871l-1.29-6.54c-0.265-1.407-0.528-2.786-0.646-3.871c-0.117,1.085-0.381,2.464-0.646,3.871L162.227,98.936z"/> <path class="logo-tag" d="M179.175,88.231h-3.549v-1.818h9.15v1.818h-3.549v17.244h-2.053V88.231z"/> <path class="logo-tag" d="M197.305,94.918h5.484v1.76h-5.484v6.979h6.276v1.818h-8.329V86.413h8.329v1.818h-6.276V94.918z"/> <path class="logo-tag" d="M224.294,105.476h-2.434l-3.988-11.174c-0.294-0.821-1.086-3.284-1.496-4.663 c0.059,0.997,0.117,3.49,0.117,4.663v11.174h-1.994V86.413h2.435l4.018,11.467c0.381,1.114,1.231,3.607,1.466,4.399 c-0.059-1.262-0.117-3.168-0.117-4.546v-11.32h1.994V105.476z"/> <path class="logo-tag" d="M261.738,105.476h-2.053v-8.798h-5.396v8.798h-2.053V86.413h2.053v8.505h5.396v-8.505h2.053V105.476z"/> <path class="logo-tag" d="M274.903,94.918h5.484v1.76h-5.484v6.979h6.276v1.818h-8.329V86.413h8.329v1.818h-6.276V94.918z"/> <path class="logo-tag" d="M292.098,86.413h2.053v17.244h4.985v1.818h-7.038V86.413z"/> <path class="logo-tag" d="M309.796,86.413h4.604c3.402,0,4.985,1.202,4.985,5.924c0,4.37-1.524,5.865-4.927,5.865h-2.61v7.273h-2.053 V86.413z M311.849,88.231v8.152h2.581c2.082,0,2.903-0.968,2.903-4.047c0-3.285-0.909-4.105-2.933-4.105H311.849z"/> <path class="logo-tag" d="M332.665,88.231h-3.549v-1.818h9.15v1.818h-3.549v17.244h-2.053V88.231z"/> </g> <g> <rect x="73.995" y="38.665" class="logo-main" width="5.282" height="34.343"/> <rect x="121.219" y="38.665" class="logo-main" width="5.282" height="34.343"/> <rect x="85.222" y="49.091" class="logo-main" width="30.051" height="23.918"/> <polygon class="logo-main" points="100.554,5.126 66.21,43.151 100.554,43.151 134.899,43.151 "/> </g> </svg></div>
+    <div class="tag">HANDLEIDING</div>
+  </div>
+  <div class="cover">
+    <div>
+      <p class="eyebrow">Voor Barbara · bijgewerkt op 9 december 2026</p>
+      <h1>De website<br />aanpassen</h1>
+      <p class="lead">Je past de teksten en foto’s van de website zelf aan, in een eenvoudige editor. Je afspraken beheer je in Cal.com.</p>
+    </div>
+    <div><svg class="art" viewBox="0 0 400 440" role="img" aria-label="Een getekend huisje met licht achter de ramen">
+    <path class="art-blob" d="M62 150 C96 70 214 44 300 92 C376 134 392 246 356 330 C322 410 188 430 110 392 C34 354 30 226 62 150 Z"></path>
+    <path class="art-fill" d="M90 380 V214 L190 120 L290 214 V380 Z"></path>
+    <path class="art-glow" style="--t:3.3s" d="M112 288 V254 Q129 234 146 254 V288 Z M234 288 V254 Q251 234 268 254 V288 Z"></path>
+    <g class="art-lines">
+      <path style="--n:0" pathLength="1" d="M36 380 H364"></path>
+      <path style="--n:1" pathLength="1" d="M90 380 V214"></path>
+      <path style="--n:1" pathLength="1" d="M290 380 V214"></path>
+      <path style="--n:2" pathLength="1" d="M66 236 L190 118 L314 236"></path>
+      <path style="--n:3" pathLength="1" d="M242 170 V128 H266 V192"></path>
+      <path style="--n:4" pathLength="1" d="M166 380 V306 Q190 280 214 306 V380"></path>
+      <path style="--n:5" pathLength="1" d="M112 288 V254 Q129 234 146 254 V288 Z"></path>
+      <path style="--n:5" pathLength="1" d="M234 288 V254 Q251 234 268 254 V288 Z"></path>
+      <path style="--n:6" pathLength="1" d="M56 380 C56 354 58 338 64 322"></path>
+      <path style="--n:6" pathLength="1" d="M58 352 C44 348 39 336 41 330 C51 333 58 341 58 352 Z M62 336 C72 328 82 328 86 331 C82 340 72 342 62 336 Z"></path>
+      <path class="art-smoke" style="--n:8" pathLength="1" d="M254 122 C244 106 264 98 254 82 C246 70 262 60 258 46"></path>
+    </g>
+    <circle class="art-dot" style="--t:2.6s" cx="206" cy="344" r="3.5"></circle>
+  </svg></div>
+  </div>
+
+  <div class="card login">
+    <span class="badge"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></span>
+    <div>
+      <h3>Inloggen</h3>
+      <div class="big-link">www.praathuis.be/editor</div>
+      <p class="muted" style="margin:0">Log in met je e-mailadres en je wachtwoord.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Iets veranderen</h2>
+    <ol class="steps">
+      <li><span class="num">1</span><div><h4>Kies een deel van de pagina</h4><p class="muted">Links staan alle delen in dezelfde volgorde als op de website, van boven naar onder. Je telefoonnummer, adres, je online agenda en de tekst voor Google staan onder <b>Contactgegevens en Google</b>.</p></div></li>
+      <li><span class="num">2</span><div><h4>Pas de tekst aan</h4><p class="muted">Typ in de vakjes. Onder elk vakje staat kort wat het is.</p></div></li>
+      <li><span class="num">3</span><div><h4>Klik op <span class="btnchip">Save</span></h4><p class="muted">Rechtsboven. Dat betekent <b>opslaan</b>.</p></div></li>
+      <li><span class="num">4</span><div><h4>Even geduld</h4><p class="muted">Na een à twee minuten staat je wijziging op de website. Ververs de pagina om ze te zien.</p></div></li>
+    </ol>
+  </div>
+  <div class="foot"><span>Praathuis · De website aanpassen</span><span>1 / 5</span></div>
+</section>
+
+<!-- 2. Tips and where everything is -->
+<section class="page">
+  <p class="eyebrow">Goed om te weten</p>
+  <h2>Handig bij het aanpassen</h2>
+  <div class="grid2">
+    <div class="card tip">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg></span>Alinea’s</h3>
+      <p class="muted">Wil je een nieuwe alinea beginnen? Laat dan een lege regel tussen twee alinea’s.</p>
+    </div>
+    <div class="card tip">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/></svg></span>Lijstjes</h3>
+      <p class="muted">Onderwerpen, stappen, tips en prijzen staan in lijstjes. Met <span class="chip">Add</span> voeg je er één toe, met het vuilnisbakje haal je er één weg. Met de zes puntjes ⠿ links sleep je ze in een andere volgorde.</p>
+    </div>
+    <div class="card tip">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="m21 16-5-5-9 8"/></svg></span>Een foto vervangen</h3>
+      <p class="muted">Klik op <span class="chip">Choose file</span> en kies een foto op je computer. Foto’s mogen gewoon groot zijn: de website maakt ze zelf kleiner.</p>
+      <p class="muted">Vul ook <b>Omschrijving van de foto</b> in: één korte zin over wat erop staat.</p>
+    </div>
+    <div class="card tip">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 3-6.2"/><path d="M4 4v5h5"/></svg></span>Rustig uitproberen</h3>
+      <p class="muted">Zolang je niet op <span class="btnchip">Save</span> klikt, verandert er niets op de website. Je kunt dus gerust eerst iets proberen.</p>
+    </div>
+  </div>
+  <div class="card oops">
+    <span class="badge"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2"/><path d="M20 4v5h-5"/></svg></span>
+    <div>
+      <h3>Iets misgegaan?</h3>
+      <p class="muted" style="margin:1mm 0 0">Al opgeslagen en toch niet goed? Pas het gewoon opnieuw aan en klik weer op Save. Of vraag het aan Tias: elke vorige versie wordt bewaard en kan altijd worden teruggezet.</p>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 style="margin-bottom:1mm">Wat staat waar in de editor?</h2>
+    <div class="where">
+      <div>
+        <div class="group">De pagina, van boven naar onder</div>
+        <div class="row"><span>01</span><span><b>Bovenaan</b> <em>grote titel en zin eronder</em></span></div>
+        <div class="row"><span>02</span><span><b>Band "Praten …"</b> <em>de zinnen die wisselen</em></span></div>
+        <div class="row"><span>03</span><span><b>Over mij</b> <em>jouw voorstelling en portret</em></span></div>
+        <div class="row"><span>04</span><span><b>Herken je dit?</b> <em>uitspraken en antwoorden</em></span></div>
+        <div class="row"><span>05</span><span><b>Aanbod</b> <em>de twee kaarten en de bloemenfoto</em></span></div>
+        <div class="row"><span>06</span><span><b>Een eerste gesprek</b> <em>de stappen en Goed om te weten</em></span></div>
+        <div class="row"><span>07</span><span><b>Tarieven en afspraak</b> <em>prijzen, uitleg en soort afspraak</em></span></div>
+      </div>
+      <div>
+        <div class="group">&nbsp;</div>
+        <div class="row"><span>08</span><span><b>Drie woorden op de strandfoto</b> <em>Inzicht · Overzicht · Uitzicht</em></span></div>
+        <div class="row"><span>09</span><span><b>Contact</b> <em>titel en uitleg</em></span></div>
+        <div class="group">Aparte pagina’s</div>
+        <div class="row"><span>10</span><span><b>Pagina’s per aanbod</b> <em>gesprekken, ADHD- en autismecoaching</em></span></div>
+        <div class="group">Algemeen</div>
+        <div class="row"><span>11</span><span><b>Contactgegevens en Google</b> <em>ook je online agenda</em></span></div>
+        <div class="row"><span>12</span><span><b>Privacyverklaring</b> <em>pas ook de datum aan</em></span></div>
+      </div>
+    </div>
+    <p class="note muted">De tekening van het huisje bovenaan maakt deel uit van de website zelf. Je hoeft er niets voor in te stellen, en er staat dus ook geen foto meer bij <b>Bovenaan</b>.</p>
+  </div>
+  <div class="foot"><span>Praathuis · De website aanpassen</span><span>2 / 5</span></div>
+</section>
+
+<!-- 3. Appointments and messages -->
+<section class="page">
+  <p class="eyebrow">Afspraken en berichten</p>
+  <h2>Je online agenda: Cal.com</h2>
+  <p>Elke knop <b>Maak een afspraak</b> op de website brengt je bezoekers naar <b>www.praathuis.be/afspraak</b>. Daar staat je Cal.com-agenda, in de kleuren van de website. Bezoekers kiezen eerst het soort gesprek, daarna een dag en een uur, en krijgen meteen een bevestiging per e-mail.</p>
+
+  <div class="grid2" style="margin-top:4mm">
+    <div class="card tip">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Je agenda beheren</h3>
+      <p class="muted">Dat doe je niet in de editor, maar op <b>cal.com</b>, waar je inlogt met je eigen account.</p>
+      <ul class="dots muted">
+        <li><b>Beschikbaarheid</b> (Availability): je vaste uren, nu <b>di en do 18u00 en 19u10</b>, <b>wo en vr 14u30 en 15u40</b>, elk als blok van precies 60 minuten (bv. 19:10–20:10).</li>
+        <li><b>Soorten afspraken</b> (Event Types): je soorten afspraken, met titel, uitleg, duur en locatie.</li>
+        <li><b>Boekingen</b> (Bookings): je afspraken bekijken, verzetten of annuleren.</li>
+        <li>In de editor: de knoppen bij de prijzen openen meteen het juiste soort gesprek, via het vakje <b>Soort afspraak in Cal.com</b> (bv. <b>opstartgesprek</b>, het einde van de link). Verander je die link in Cal.com, pas dan ook dit vakje aan.</li>
+        <li><b>Instellingen › Agenda’s</b> (Settings › Calendars): koppel je eigen agenda, zodat drukke momenten vanzelf bezet zijn.</li>
+      </ul>
+    </div>
+    <div class="card tip">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/></svg></span>Goed om te weten</h3>
+      <ul class="dots muted">
+        <li>Een nieuw soort afspraak in Cal.com verschijnt <b>vanzelf</b> op de website.</li>
+        <li><b>Prijzen staan op twee plaatsen</b>: bij <b>Tarieven en afspraak</b> in de editor en in de uitleg van elk soort afspraak in Cal.com. Pas ze allebei aan.</li>
+        <li>In de editor staat bij <b>Contactgegevens en Google</b> het vakje <b>Online agenda (Cal.com)</b> met <b>praathuisbrugge</b>. Laat dat zo, tenzij je gebruikersnaam in Cal.com verandert.</li>
+        <li>Bij elke boeking is een <b>telefoonnummer</b> verplicht. Kiest iemand <b>Bij jou thuis</b>, dan moet die ook een adres invullen.</li>
+        <li>Zie je op de website je eigen naam al ingevuld? Dat komt doordat je in Cal.com ingelogd bent. Bezoekers zien een leeg formulier.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2>Berichten via het contactformulier</h2>
+    <p>Een bericht via het formulier komt als e-mail binnen in je mailbox <b>vraag@praathuis.be</b>. De website zelf bewaart niets.</p>
+    <ul class="dots">
+      <li>Onderaan elk bericht staat <b>Liefst antwoord via</b>: <b>E-mail</b>, <b>Telefoon</b>, <b>Sms</b> of <b>WhatsApp</b>.</li>
+      <li>Wie liever gebeld wordt of een sms of WhatsApp krijgt, moet een telefoonnummer invullen. Het e-mailadres is dan niet verplicht. Staat er geen e-mailadres bij, antwoord dan via telefoon, sms of WhatsApp.</li>
+    </ul>
+  </div>
+
+  <div class="card oops" style="margin-top:7mm">
+    <span class="badge"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+    <div>
+      <h3>De website wordt bewaakt</h3>
+      <p class="muted" style="margin:1mm 0 0">Om de drie uur controleert een computer of alle pagina’s, het formulier en de beveiliging werken. Gaat er iets mis, dan krijgt Tias meteen een bericht. Je hoeft daar zelf niets voor te doen.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Praathuis · De website aanpassen</span><span>3 / 5</span></div>
+</section>
+
+<!-- 4. Everything that was done -->
+<section class="page">
+  <p class="eyebrow">Overzicht · 3 tot 9 december 2026</p>
+  <h2>Wat er allemaal gedaan is</h2>
+  <div class="done-grid">
+    <div class="done">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg></span>Ontwerp</h3>
+      <ul class="dots muted">
+        <li>Een nieuwe, rustige website in de stijl “Roze huis”, met de kleuren van Praathuis en twee lettertypes: een sierlijke voor titels, een eenvoudige voor de tekst.</li>
+        <li>Bovenaan tekent een huisje zichzelf, met licht achter de ramen (jouw keuze).</li>
+        <li>Zachte animaties: wisselende zinnen in de band “Praten …”, woorden die één voor één verschijnen, golven. Met <b>Animaties uitzetten</b> onderaan zet een bezoeker ze stil.</li>
+        <li>De bloemenfoto en de strandfoto met <b>Inzicht · Overzicht · Uitzicht</b>, nu wat lager.</li>
+        <li>Geen losse woordjes op het einde van een regel.</li>
+      </ul>
+    </div>
+    <div class="done">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>Pagina’s</h3>
+      <ul class="dots muted">
+        <li>De startpagina, met alles van boven naar onder.</li>
+        <li>Een eigen pagina per aanbod: <b>Gesprekken</b>, <b>ADHD-coaching</b> en <b>Autismecoaching in Brugge</b>, elk met een kaartje over jou, de tarieven en het contactformulier.</li>
+        <li>De pagina <b>Afspraak</b> met je Cal.com-agenda.</li>
+        <li>De <b>Privacyverklaring</b> en een vriendelijke pagina voor wie een verkeerde link volgt.</li>
+      </ul>
+    </div>
+    <div class="done">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Afspraken</h3>
+      <ul class="dots muted">
+        <li>Cal.com in plaats van YouCanBook.me, ingebouwd in de website, in het Nederlands en in de kleuren van de site.</li>
+        <li>Alle knoppen <b>Maak een afspraak</b> gaan naar die pagina; de knoppen bij <b>Tarieven</b> openen meteen het juiste soort gesprek.</li>
+        <li>Vaste uren om te boeken, een verplicht telefoonnummer en een adresvak bij <b>Bij jou thuis</b>.</li>
+        <li>Een tip bij <b>Goed om te weten</b>: is de online agenda vol, bel dan gerust.</li>
+      </ul>
+    </div>
+    <div class="done">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Contactformulier</h3>
+      <ul class="dots muted">
+        <li>Berichten komen rechtstreeks in je eigen mailbox; geen andere dienst bewaart ze.</li>
+        <li>Bezoekers kiezen hoe je antwoordt: e-mail, telefoon, sms of WhatsApp. Bij telefoon, sms of WhatsApp is een telefoonnummer verplicht.</li>
+      </ul>
+    </div>
+    <div class="done">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></span>Zelf aanpassen</h3>
+      <ul class="dots muted">
+        <li>De editor op <b>www.praathuis.be/editor</b>, met het logo en de kleuren van Praathuis en je eigen login.</li>
+        <li>Je kunt er alle teksten, foto’s, prijzen, de pagina’s per aanbod en de privacyverklaring aanpassen.</li>
+      </ul>
+    </div>
+    <div class="done">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></span>Gevonden worden</h3>
+      <ul class="dots muted">
+        <li>Het adres <b>www.praathuis.be</b>, ook als iemand praathuis.be typt.</li>
+        <li>Je <b>Google-bedrijfsprofiel</b> (Google Maps) is geverifieerd.</li>
+        <li>De website is aangemeld bij Google, met een eigen titel en omschrijving per pagina en je praktijkgegevens voor Google.</li>
+        <li>Een mooie voorbeeldafbeelding als iemand een link deelt.</li>
+      </ul>
+    </div>
+    <div class="done">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/></svg></span>Privacy en veiligheid</h3>
+      <ul class="dots muted">
+        <li>Een privacyverklaring die je zelf kunt aanpassen.</li>
+        <li>Bezoekers tellen zonder cookies.</li>
+        <li>Om de drie uur een automatische controle van de website; elke maand een herinnering voor Tias om het formulier te testen.</li>
+      </ul>
+    </div>
+    <div class="done">
+      <h3><span class="badge"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2"/><path d="M5 9h14M12 9v12M8 21l4-6 4 6"/></svg></span>Voor iedereen leesbaar</h3>
+      <ul class="dots muted">
+        <li>Getest op toegankelijkheid: voldoende contrast, bruikbaar met alleen het toetsenbord en met een schermlezer, en goed leesbaar op een kleine telefoon of met grotere letters.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Praathuis · De website aanpassen</span><span>4 / 5</span></div>
+</section>
+
+<!-- 5. Latest changes and still to do -->
+<section class="page">
+  <p class="eyebrow">Je feedback · 8 en 9 december 2026</p>
+  <h2>De laatste aanpassingen</h2>
+  <ul class="dots">
+    <li><b>Sms</b> en <b>WhatsApp</b> staan apart in het contactformulier, netjes in twee kolommen: e-mail en telefoon bovenaan, sms en WhatsApp eronder.</li>
+    <li>Nieuwe tip bij <b>Goed om te weten</b>: “Geen plaats meer in de agenda? Bel me gerust. We bekijken dan samen de mogelijkheden om alsnog een passend moment te vinden.”</li>
+    <li>Stap 2 van <b>Zo verloopt een eerste gesprek</b>: “Ik antwoord je zo snel mogelijk en dan zoeken we samen een passend moment. Liever alles per mail of bericht in plaats van aan de telefoon? Dat is helemaal goed.”</li>
+    <li>Stap 3: “Stiltes mogen er zijn, net als even pauzeren of rondlopen.”</li>
+    <li>De stappen staan weer netjes op één lijn.</li>
+    <li>De tekening van het huisje bovenaan, in plaats van de foto van de zetel.</li>
+    <li>De bloemenfoto en de strandfoto zijn 40% lager.</li>
+    <li>De wisselende zinnen bovenaan en de drie woorden op de strandfoto bewegen nu even snel.</li>
+    <li><b>Huisbezoek</b>: € 75 per uur.</li>
+    <li>Afspraken via <b>Cal.com</b>, met je drie soorten gesprekken, en de privacyverklaring is daarvoor aangepast.</li>
+    <li><b>Vaste uren</b> om te boeken: dinsdag en donderdag om 18u00 en 19u10, woensdag en vrijdag om 14u30 en 15u40. Geen afspraken op maandag.</li>
+    <li>Bij het boeken is een <b>telefoonnummer</b> verplicht (zonder landcode), en bij <b>Bij jou thuis</b> ook het adres.</li>
+    <li>Op de gsm: <b>Inzicht · Overzicht · Uitzicht</b> naast elkaar en iets lichter, en de wisselende zin “Praten …” dichter op elkaar.</li>
+    <li>De knoppen staan een paar pixels naar links, zodat ze mooi op één lijn liggen met de tekst.</li>
+  </ul>
+
+  <div class="section">
+    <h2>Nog te doen</h2>
+    <div class="grid2">
+      <div class="card tip">
+        <h3><span class="badge"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/></svg></span>Voor jou</h3>
+        <ul class="dots muted">
+          <li>Maak één <b>test-afspraak</b> via de website en kijk of de bevestiging en je agenda kloppen.</li>
+          <li>Zeg <b>YouCanBook.me</b> op zodra de afspraken die daar nog gemaakt zijn voorbij zijn.</li>
+          <li>Lees de <b>pagina’s per aanbod</b> na, vooral “Met of zonder diagnose” en “Brugge” in de titels.</li>
+          <li>Stuur eens een bericht via het formulier met <b>WhatsApp</b> als keuze.</li>
+        </ul>
+      </div>
+      <div class="card tip">
+        <h3><span class="badge"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>Samen met Tias, half december</h3>
+        <ul class="dots muted">
+          <li>Kijken of Google alle pagina’s gevonden heeft.</li>
+          <li>Kiezen waar de website verder gehost wordt.</li>
+          <li>Het pakket bij one.com verkleinen tot alleen je domeinnaam en e-mail.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>Praathuis · De website aanpassen</span><span>5 / 5</span></div>
+</section>
+</body>
+</html>
