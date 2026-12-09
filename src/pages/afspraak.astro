@@ -45,8 +45,13 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
     if (oneType) {
       document.getElementById('cal-uitleg').textContent = 'Kies hieronder een dag en een uur.';
       document.getElementById('cal-alle').hidden = false;
+      box.classList.add('een-type');
     }
-    const status = (html) => (box.innerHTML = `<p class="cal-status">${html}</p>`);
+    // A message needs no reserved room for the calendar
+    const status = (html) => {
+      box.classList.add('melding');
+      box.innerHTML = `<p class="cal-status">${html}</p>`;
+    };
     const fail = () =>
       status(`De agenda kon niet geladen worden. <a href="${fallback}">Maak hier je afspraak</a>.`);
 
@@ -105,6 +110,17 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
 
     Cal('init', 'praathuis', { origin: 'https://cal.com' });
     box.innerHTML = '';
+    // Cal.com shows its loading spinner above the calendar and then removes it, so the calendar
+    // jumped up. Lay the spinner over the calendar instead. Its markup is open shadow DOM;
+    // if Cal.com changes it, this does nothing and only the jump comes back.
+    new MutationObserver((_, obs) => {
+      const root = box.querySelector('cal-inline')?.shadowRoot;
+      if (!root) return;
+      obs.disconnect();
+      const css = document.createElement('style');
+      css.textContent = '#skeleton-container{position:absolute;top:0;left:0;right:0;z-index:1}';
+      root.append(css);
+    }).observe(box, { childList: true, subtree: true });
     Cal.ns.praathuis('inline', {
       elementOrSelector: '#cal-agenda',
       calLink,
@@ -117,6 +133,16 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
       // Transparent page behind Cal.com's own white cards, so they sit on the site's background
       styles: { body: { background: 'transparent' }, branding: { brandColor: '#9a5d4c' } },
       cssVarsPerTheme: { light: colours, dark: colours },
+    });
+    // After choosing a type in the list, go back to the top of the page, so the text and the top
+    // of the calendar are in view (the click usually happens lower down, especially on phones).
+    Cal.ns.praathuis('on', {
+      action: 'eventTypeSelected',
+      callback: () => {
+        if (scrollY === 0) return;
+        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' });
+      },
     });
     // An unknown event type shows all types instead
     Cal.ns.praathuis('on', {
@@ -134,17 +160,35 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
     margin: 0.25rem 0 0;
   }
   /* No frame of our own: Cal.com draws its own white cards on the page background */
+  /* min-height reserves about the height Cal.com ends up at (measured 9 Dec), so the page
+     doesn't jump when the calendar arrives. Slightly under, so no gap shows if Cal.com shrinks. */
   .cal-agenda {
     margin-top: 1rem;
-    min-height: 420px;
+    min-height: 680px;
     /* Cal.com pads its own page; pull it back so its cards line up with the text above */
     margin-inline: -21px;
+  }
+  .cal-agenda.een-type {
+    min-height: 560px;
   }
   /* On phones Cal.com's calendar has no padding of its own, so keep the page's gutter */
   @media (max-width: 767px) {
     .cal-agenda {
       margin-inline: 0;
+      min-height: 740px;
     }
+    .cal-agenda.een-type {
+      min-height: 900px;
+    }
+  }
+  /* Between phone and desktop, a single type's calendar stacks and grows taller */
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .cal-agenda.een-type {
+      min-height: 1050px;
+    }
+  }
+  .cal-agenda.melding {
+    min-height: 0;
   }
   /* :global because the script writes these messages into the box */
   .afspraak :global(.cal-status) {
