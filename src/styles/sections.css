@@ -1131,6 +1131,9 @@ html.show-cta .sticky-cta {
   align-items: center;
   gap: 0.6rem 1.4rem;
 }
+.answer-actions .btn {
+  left: -5px; /* a little more than other buttons: the link below sits on the text edge */
+}
 .answer-link {
   color: var(--accent);
   font-weight: 600;
