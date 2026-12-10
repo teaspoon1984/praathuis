@@ -1,15 +1,29 @@
 bovenkop: Stap voor stap
 titel: Zo verloopt een eerste gesprek
-intro: Iets nieuws beginnen kan spannend zijn. Daarom hier precies wat je kunt verwachten — zonder verrassingen.
+intro: >-
+  Iets nieuws beginnen kan spannend zijn. Daarom hier precies wat je kunt
+  verwachten — zonder verrassingen.
 stappen:
   - titel: Je neemt contact op
-    tekst: Via e-mail, telefoon, het contactformulier of de online agenda — wat voor jou het makkelijkst voelt. Een paar zinnen is genoeg. Je hoeft nog niet alles uit te leggen.
+    tekst: >-
+      Via e-mail, telefoon, het contactformulier of de online agenda — wat voor
+      jou het makkelijkst voelt. Een paar zinnen is genoeg. Je hoeft nog niet
+      alles uit te leggen.
   - titel: Ik neem contact met je op
-    tekst: Ik antwoord je zo snel mogelijk en dan zoeken we samen een passend moment. Liever alles per mail of bericht in plaats van aan de telefoon? Dat is helemaal goed.
+    tekst: >-
+      Ik antwoord je zo snel mogelijk en dan zoeken we samen een passend moment.
+      Liever alles per mail of bericht in plaats van aan de telefoon? Dat is
+      helemaal goed.
   - titel: Het opstartgesprek
-    tekst: We maken rustig kennis, in de praktijk of bij jou thuis. Jij vertelt wat je wilt delen, in je eigen tempo. Stiltes mogen er zijn, net als even pauzeren of rondlopen.
+    tekst: >-
+      We maken rustig kennis, in de praktijk of bij jou thuis. Jij vertelt wat
+      je wilt delen, in je eigen tempo. Stiltes mogen er zijn, net als even
+      pauzeren of rondlopen.
   - titel: Samen kijken we verder
-    tekst: Na het gesprek beslis jij of je wilt verdergaan. Er is geen enkele verplichting. Gaan we verder, dan spreken we samen af hoe vaak we elkaar zien en waaraan we werken.
+    tekst: >-
+      Na het gesprek beslis jij of je wilt verdergaan. Er is geen enkele
+      verplichting. Gaan we verder, dan spreken we samen af hoe vaak we elkaar
+      zien en waaraan we werken.
 goedOmTeWetenTitel: Goed om te weten
 goedOmTeWeten:
   - icoon: kopje
@@ -20,7 +34,11 @@ goedOmTeWeten:
     tekst: Voelt dat prettiger? Dan mag je iemand meenemen naar het eerste gesprek.
   - icoon: vraag
     titel: Eerst een vraag? Prima
-    tekst: Twijfel je nog? Stel gerust eerst een vraag, zonder dat je meteen iets vastlegt.
+    tekst: >-
+      Twijfel je nog? Stel gerust eerst een vraag, zonder dat je meteen iets
+      vastlegt.
   - icoon: agenda
     titel: Geen plaats meer in de agenda?
-    tekst: Vind je online geen vrij moment meer? Bel me gerust. We bekijken dan samen de mogelijkheden om alsnog een passend moment te vinden.
+    tekst: >-
+      Bel me gerust. We bekijken dan samen de mogelijkheden om alsnog een
+      passend moment te vinden.
