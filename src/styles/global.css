@@ -120,6 +120,9 @@ img {
   position: relative;
   left: -3px;
   padding: 0.75em 1.6em;
+  /* Same 2px border as the outline buttons (transparent here), so filled and outline
+     buttons are the same size and their text sits on the same line side by side */
+  border: 2px solid transparent;
   border-radius: var(--btn-radius);
   background: var(--accent);
   color: #fff;
