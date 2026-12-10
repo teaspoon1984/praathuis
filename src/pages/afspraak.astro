@@ -44,7 +44,7 @@ const kaarten = tarieven.filter((t) => t.boeken.includes('?type='));
                   {t.prijs} <span>{t.per}</span>
                 </p>
                 {t.tekst.map((p) => <p>{p}</p>)}
-                <a href={t.boeken} class="btn" aria-label={`Kies een moment voor: ${t.titel}`}>
+                <a href={t.boeken} class="btn btn-secondary" aria-label={`Kies een moment voor: ${t.titel}`}>
                   Kies een moment
                 </a>
               </article>
