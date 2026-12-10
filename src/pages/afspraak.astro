@@ -3,8 +3,12 @@
 // leads here. The Cal.com address is set in the editor under Contactgegevens → "Online agenda (Cal.com)".
 // If the calendar can't load, the page links to the same agenda on cal.com itself.
 // /afspraak?type=opstartgesprek opens one event type directly (the buttons under Tarieven do this).
+// Plain /afspraak shows the site's own cards (from Tarieven, editor: "Tarieven en afspraak") instead
+// of Cal.com's list, so the descriptions and prices live on the site. Only prices with a
+// "Soort afspraak in Cal.com" get a card; with none, Cal.com's own list is shown as before.
 import Layout from '../layouts/Layout.astro';
-import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
+import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK, tarieven } from '../data/content';
+const kaarten = tarieven.filter((t) => t.boeken.includes('?type='));
 ---
 
 <Layout
@@ -22,7 +26,39 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
       </p>
       <p id="cal-alle" class="cal-alle" hidden><a href="/afspraak">Ander soort gesprek kiezen</a></p>
 
-      <div id="cal-agenda" class="cal-agenda" data-cal={CAL_LINK} aria-live="polite">
+      {/* Decide before the cards and calendar are drawn, so neither flashes up for nothing */}
+      <script is:inline>
+        document.documentElement.dataset.afspraak = /^[a-z0-9-]+$/.test(
+          (new URLSearchParams(location.search).get('type') || '').toLowerCase()
+        )
+          ? 'type'
+          : 'lijst';
+      </script>
+      {
+        kaarten.length > 0 && (
+          <div id="cal-kaarten" class="prices afspraak-kaarten">
+            {kaarten.map((t, i) => (
+              <article class="price-card" data-reveal style={`--delay:${i * 0.15}s`}>
+                <h2>{t.titel}</h2>
+                <p class="price">
+                  {t.prijs} <span>{t.per}</span>
+                </p>
+                {t.tekst.map((p) => <p>{p}</p>)}
+                <a href={t.boeken} class="btn" aria-label={`Kies een moment voor: ${t.titel}`}>
+                  Kies een moment
+                </a>
+              </article>
+            ))}
+          </div>
+        )
+      }
+
+      <div
+        id="cal-agenda"
+        class:list={['cal-agenda', { 'met-kaarten': kaarten.length > 0 }]}
+        data-cal={CAL_LINK}
+        aria-live="polite"
+      >
         <p class="cal-status">De agenda wordt geladen …</p>
       </div>
       <noscript>
@@ -42,6 +78,8 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
     const type = (new URLSearchParams(location.search).get('type') || '').toLowerCase();
     const oneType = profile && /^[a-z0-9-]+$/.test(type);
     const calLink = oneType ? `${profile}/${type}` : profile;
+    // The site's own cards replace Cal.com's list; Cal.com only loads once a type is chosen
+    if (!oneType && document.getElementById('cal-kaarten')) return;
     if (oneType) {
       document.getElementById('cal-uitleg').textContent = 'Kies hieronder een dag en een uur.';
       document.getElementById('cal-alle').hidden = false;
@@ -155,6 +193,16 @@ import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK } from '../data/content';
 <style>
   .afspraak h1 {
     font-size: clamp(2rem, 5vw, 2.8rem);
+  }
+  /* Cards for plain /afspraak, the calendar for /afspraak?type=… */
+  :global(html[data-afspraak='type']) #cal-kaarten,
+  :global(html[data-afspraak='lijst']) .cal-agenda.met-kaarten {
+    display: none;
+  }
+  /* Same size as the card titles under Tarieven on the home page */
+  .afspraak-kaarten h2 {
+    font-size: 1.2rem;
+    margin-top: 0;
   }
   .cal-alle {
     margin: 0.25rem 0 0;
