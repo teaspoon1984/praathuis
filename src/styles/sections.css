@@ -887,7 +887,6 @@ fieldset:has(> .choices) {
 .contact-form .btn {
   font: inherit;
   font-weight: 600;
-  border: 0;
   cursor: pointer;
   margin-top: 0.5rem;
 }
