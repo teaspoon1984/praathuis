@@ -5,7 +5,7 @@ import { EMAIL } from '../data/content';
 
 <form class="contact-form" data-endpoint={FORM_ENDPOINT} data-email={EMAIL}>
   <h3>Stuur een bericht</h3>
-  <p class="form-intro">Velden met een * zijn nodig om je te kunnen antwoorden.</p>
+  <p class="form-intro">Alle velden zijn nodig om je te kunnen antwoorden.</p>
 
   <div class="field-row">
     <div class="field">
@@ -19,19 +19,19 @@ import { EMAIL } from '../data/content';
   </div>
   <div class="field-row">
     <div class="field">
-      <label for="cf-email">E-mail<span class="email-req"> *</span></label>
+      <label for="cf-email">E-mail *</label>
       <input id="cf-email" name="email" type="email" autocomplete="email" required />
     </div>
     <div class="field">
-      <label for="cf-telefoon">Telefoon<span class="tel-req" hidden> *</span></label>
-      <input id="cf-telefoon" name="telefoon" type="tel" autocomplete="tel" />
+      <label for="cf-telefoon">Telefoon *</label>
+      <input id="cf-telefoon" name="telefoon" type="tel" autocomplete="tel" required />
     </div>
   </div>
 
   <fieldset class="field">
-    <legend>Hoe antwoord ik je het liefst?</legend>
+    <legend>Hoe antwoord ik je het liefst? *</legend>
     <div class="choices">
-      <label><input type="radio" name="voorkeur" value="E-mail" checked /> E-mail</label>
+      <label><input type="radio" name="voorkeur" value="E-mail" checked required /> E-mail</label>
       <label><input type="radio" name="voorkeur" value="Telefoon" /> Telefoon</label>
       <label><input type="radio" name="voorkeur" value="Sms" /> Sms</label>
       <label><input type="radio" name="voorkeur" value="WhatsApp" /> WhatsApp</label>
@@ -68,30 +68,6 @@ import { EMAIL } from '../data/content';
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const endpoint = form.dataset.endpoint || '';
     const email = form.dataset.email || '';
-    const tel = form.querySelector<HTMLInputElement>('input[name=telefoon]')!;
-    const telMark = form.querySelector<HTMLElement>('.tel-req')!;
-    const mail = form.querySelector<HTMLInputElement>('input[name=email]')!;
-    const mailMark = form.querySelector<HTMLElement>('.email-req')!;
-
-    // Phone, SMS or WhatsApp chosen: the phone number is required and e-mail becomes optional.
-    const syncPhone = () => {
-      const choice = form.querySelector<HTMLInputElement>('input[name=voorkeur]:checked');
-      const needed = !!choice && choice.value !== 'E-mail';
-      tel.required = needed;
-      telMark.hidden = !needed;
-      mail.required = !needed;
-      mailMark.hidden = needed;
-      tel.setCustomValidity('');
-    };
-    form.querySelectorAll('input[name=voorkeur]').forEach((r) => r.addEventListener('change', syncPhone));
-    form.addEventListener('reset', () => setTimeout(syncPhone));
-    tel.addEventListener('input', () => tel.setCustomValidity(''));
-    tel.addEventListener('invalid', () => {
-      if (tel.validity.valueMissing) {
-        tel.setCustomValidity('Vul je telefoonnummer in, zodat ik je kan bellen of een bericht kan sturen.');
-      }
-    });
-    syncPhone();
 
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
