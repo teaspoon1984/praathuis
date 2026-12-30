@@ -345,6 +345,11 @@ export default config({
             prijs: regel('Prijs', 'Bv. € 50'),
             per: regel('Per', 'Bv. per uur'),
             tekst: alineas('Uitleg'),
+            zonesKnop: fields.checkbox({
+              label: 'Toon de verplaatsing per gemeente',
+              description:
+                'Zet aan bij het huisbezoek. Achter de prijs komt dan "+ verplaatsing volgens je gemeente"; wie erop klikt, ziet de zones hieronder.',
+            }),
             afspraaktype: fields.text({
               label: 'Soort afspraak in Cal.com (niet verplicht)',
               description:
@@ -354,12 +359,12 @@ export default config({
           { label: 'Prijzen', itemLabel: (p) => `${p.fields.titel.value} · ${p.fields.prijs.value}` }
         ),
         // Home visits cost more the further away, so the price goes by gemeente (zones).
-        zonesTitel: regel('Titel boven de prijzen per gemeente', 'Bv. "Huisbezoek: prijs per gemeente"'),
-        zonesUitleg: alinea('Uitleg boven de prijzen per gemeente'),
+        zonesTitel: regel('Titel van de zones', 'Bv. "Huisbezoek: verplaatsing per gemeente"'),
+        zonesUitleg: alinea('Uitleg boven de zones'),
         zones: fields.array(
           fields.object({
             naam: regel('Naam', 'Bv. "Zone 1 · tot 15 km"'),
-            prijs: regel('Prijs', 'Bv. € 90'),
+            prijs: regel('Verplaatsingskost', 'Bv. "+ € 20 per bezoek" of "Geen verplaatsingskost"'),
             gemeentes: fields.text({
               label: 'Gemeentes',
               description: 'Eén gemeente per regel.',

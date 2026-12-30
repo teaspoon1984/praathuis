@@ -7,6 +7,8 @@
 // of Cal.com's list, so the descriptions and prices live on the site. Only prices with a
 // "Soort afspraak in Cal.com" get a card; with none, Cal.com's own list is shown as before.
 import Layout from '../layouts/Layout.astro';
+import PrijsPer from '../components/PrijsPer.astro';
+import ZonesPopup from '../components/ZonesPopup.astro';
 import { CAL_LINK, CAL_URL, EMAIL, PHONE, PHONE_LINK, tarieven } from '../data/content';
 const kaarten = tarieven.filter((t) => t.boeken.includes('?type='));
 ---
@@ -41,7 +43,7 @@ const kaarten = tarieven.filter((t) => t.boeken.includes('?type='));
               <article class="price-card" data-reveal style={`--delay:${i * 0.15}s`}>
                 <h2>{t.titel}</h2>
                 <p class="price">
-                  {t.prijs} <span>{t.per}</span>
+                  {t.prijs} <PrijsPer per={t.per} zonesKnop={t.zonesKnop} />
                 </p>
                 {t.tekst.map((p) => <p>{p}</p>)}
                 <a href={t.boeken} class="btn btn-secondary" aria-label={`Kies een moment voor: ${t.titel}`}>
@@ -52,6 +54,7 @@ const kaarten = tarieven.filter((t) => t.boeken.includes('?type='));
           </div>
         )
       }
+      {kaarten.some((t) => t.zonesKnop) && <ZonesPopup />}
 
       <div
         id="cal-agenda"
