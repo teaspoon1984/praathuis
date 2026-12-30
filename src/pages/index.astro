@@ -7,9 +7,10 @@ import Herkenbaar from '../components/sections/Herkenbaar.astro';
 import Aanbod from '../components/sections/Aanbod.astro';
 import EersteGesprek from '../components/sections/EersteGesprek.astro';
 import Tarieven from '../components/sections/Tarieven.astro';
+import Vragen from '../components/sections/Vragen.astro';
 import Quote from '../components/sections/Quote.astro';
 import Contact from '../components/sections/Contact.astro';
-import { ADDRESS, EMAIL, PHONE_LINK, SEO, tarieven } from '../data/content';
+import { ADDRESS, EMAIL, PHONE_LINK, SEO, tarieven, vragen, zones } from '../data/content';
 
 // What Google shows about the practice (name, address, phone …) in search results and on Maps.
 // Everything comes from the editor, so it stays up to date when Barbara changes her details.
@@ -35,14 +36,29 @@ const business = {
     addressRegion: 'West-Vlaanderen',
     addressCountry: 'BE',
   },
-  areaServed: 'Brugge',
+  // Brugge plus every gemeente where Barbara makes home visits
+  areaServed: [...new Set(['Brugge', ...zones.lijst.flatMap((z) => z.gemeentes)])].map((name) => ({
+    '@type': 'City',
+    name,
+  })),
   founder: { '@type': 'Person', name: 'Barbara Somers' },
   ...(prices.length && { priceRange: `€${Math.min(...prices)}–€${Math.max(...prices)}` }),
+};
+// The questions and answers, so Google can show them in search results
+const faq = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: vragen.vragen.map((q) => ({
+    '@type': 'Question',
+    name: q.vraag,
+    acceptedAnswer: { '@type': 'Answer', text: q.antwoord.join(' ') },
+  })),
 };
 ---
 
 <Layout>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(business)} />
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />
   <Hero />
   <Band />
   <Gesprekspartner />
@@ -50,6 +66,7 @@ const business = {
   <Aanbod />
   <EersteGesprek id="eerste-gesprek" />
   <Tarieven />
+  <Vragen />
   <Quote />
   <Contact />
 </Layout>

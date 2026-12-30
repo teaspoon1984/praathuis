@@ -1,0 +1,27 @@
+---
+import { vragen as v } from '../../data/content';
+
+interface Props {
+  id?: string;
+}
+const { id = 'vragen' } = Astro.props;
+---
+
+<section id={id} class="container section">
+  {v.bovenkop && <p class="eyebrow" data-reveal>{v.bovenkop}</p>}
+  <h2 data-reveal>{v.titel}</h2>
+  <div class="faq" data-reveal>
+    {
+      v.vragen.map((q) => (
+        <details>
+          <summary>{q.vraag}</summary>
+          <div class="faq-antwoord">
+            {q.antwoord.map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        </details>
+      ))
+    }
+  </div>
+</section>

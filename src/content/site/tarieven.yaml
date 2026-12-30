@@ -19,10 +19,56 @@ prijzen:
       Vanuit dit gegeven gaan we jouw zorgen aanpakken. Op een manier die aansluit bij je persoonlijkheid.
     afspraaktype: individueel-gesprek
   - titel: Huisbezoek
-    prijs: € 75
-    per: per uur + km-vergoeding
+    prijs: vanaf € 90
+    per: per uur, volgens je gemeente
     tekst: |-
       Voor veel mensen is de stap naar de praktijk groot. Een huisbezoek maakt die drempel een stuk lager.
 
       In je eigen omgeving lukt het soms beter om te praten. Ik kom graag bij je langs.
     afspraaktype: huisbezoek
+zonesTitel: "Huisbezoek: prijs per gemeente"
+zonesUitleg: Voor een huisbezoek hangt de prijs af van waar je woont. Zo weet je vooraf precies wat het kost, zonder aparte km-vergoeding.
+zones:
+  - naam: Zone 1 · tot 15 km
+    prijs: € 90
+    gemeentes: |-
+      Beernem
+      Brugge
+      Damme
+      Jabbeke
+      Knesselare
+      Maldegem
+      Oostkamp
+      Zedelgem
+      Zuienkerke
+  - naam: Zone 2 · 15 tot 25 km
+    prijs: € 110
+    gemeentes: |-
+      Aalter
+      Blankenberge
+      De Haan
+      Knokke-Heist
+      Oudenburg
+      Sint-Laureins
+      Torhout
+      Wingene
+  - naam: Zone 3 · 25 tot 35 km
+    prijs: € 125
+    gemeentes: |-
+      Ardooie
+      Bredene
+      Eeklo
+      Gistel
+      Ichtegem
+      Kaprijke
+      Koekelare
+      Kortemark
+      Lichtervelde
+      Nevele
+      Oostende
+      Pittem
+      Ruiselede
+      Tielt
+      Waarschoot
+      Zomergem
+zonesVerder: Woon je verder weg of staat je gemeente er niet bij? Neem gerust contact op, dan bekijken we samen wat mogelijk is.

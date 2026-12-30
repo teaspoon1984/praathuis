@@ -1,5 +1,5 @@
 ---
-import { tarieven, tarievenSectie as t0 } from '../../data/content';
+import { tarieven, tarievenSectie as t0, zones } from '../../data/content';
 
 interface Props {
   id?: string;
@@ -37,4 +37,26 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
       ))
     }
   </div>
+  {
+    zones.lijst.length > 0 && (
+      <div class="zones" id="huisbezoek-prijzen">
+        <h3 data-reveal>{zones.titel}</h3>
+        {zones.uitleg.map((p) => <p data-reveal>{p}</p>)}
+        <div class="zone-grid">
+          {zones.lijst.map((z, i) => (
+            <div class="zone" data-reveal style={`--delay:${i * 0.12}s`}>
+              <p class="zone-naam">{z.naam}</p>
+              <p class="price">
+                {z.prijs} <span>per uur</span>
+              </p>
+              <ul role="list">
+                {z.gemeentes.map((g) => <li>{g}</li>)}
+              </ul>
+            </div>
+          ))}
+        </div>
+        {zones.verder.map((p) => <p class="zones-verder" data-reveal>{p}</p>)}
+      </div>
+    )
+  }
 </section>
