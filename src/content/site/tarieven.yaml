@@ -27,11 +27,11 @@ prijzen:
       In je eigen omgeving lukt het soms beter om te praten. Ik kom graag bij je langs.
     zonesKnop: true
     afspraaktype: huisbezoek
-zonesTitel: "Huisbezoek: verplaatsing per gemeente"
-zonesUitleg: Een huisbezoek kost € 90 per uur. Woon je verder dan 15 km, dan komt er één vaste verplaatsingskost per bezoek bij. Zo weet je vooraf precies wat het kost.
+zonesTitel: Verplaatsing per gemeente
+zonesUitleg: € 90 per uur, plus een vaste verplaatsingskost per bezoek als je verder dan 15 km woont.
 zones:
   - naam: Zone 1 · tot 15 km
-    prijs: Geen verplaatsingskost
+    prijs: geen
     gemeentes: |-
       Beernem
       Brugge
@@ -43,7 +43,7 @@ zones:
       Zedelgem
       Zuienkerke
   - naam: Zone 2 · 15 tot 25 km
-    prijs: + € 20 per bezoek
+    prijs: + € 20
     gemeentes: |-
       Aalter
       Blankenberge
@@ -54,7 +54,7 @@ zones:
       Torhout
       Wingene
   - naam: Zone 3 · 25 tot 35 km
-    prijs: + € 35 per bezoek
+    prijs: + € 35
     gemeentes: |-
       Ardooie
       Bredene
@@ -72,4 +72,4 @@ zones:
       Tielt
       Waarschoot
       Zomergem
-zonesVerder: Woon je verder weg of staat je gemeente er niet bij? Neem gerust contact op, dan bekijken we samen wat mogelijk is.
+zonesVerder: Staat je gemeente er niet bij? Neem gerust contact op.

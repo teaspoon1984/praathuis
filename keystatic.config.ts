@@ -359,12 +359,12 @@ export default config({
           { label: 'Prijzen', itemLabel: (p) => `${p.fields.titel.value} · ${p.fields.prijs.value}` }
         ),
         // Home visits cost more the further away, so the price goes by gemeente (zones).
-        zonesTitel: regel('Titel van de zones', 'Bv. "Huisbezoek: verplaatsing per gemeente"'),
+        zonesTitel: regel('Titel van de zones', 'Bv. "Verplaatsing per gemeente"'),
         zonesUitleg: alinea('Uitleg boven de zones'),
         zones: fields.array(
           fields.object({
             naam: regel('Naam', 'Bv. "Zone 1 · tot 15 km"'),
-            prijs: regel('Verplaatsingskost', 'Bv. "+ € 20 per bezoek" of "Geen verplaatsingskost"'),
+            prijs: regel('Verplaatsingskost', 'Bv. "+ € 20" of "geen"'),
             gemeentes: fields.text({
               label: 'Gemeentes',
               description: 'Eén gemeente per regel.',

@@ -18,11 +18,17 @@ import { zones } from '../data/content';
       <ul class="zp-zones" role="list">
         {zones.lijst.map((z) => (
           <li class="zp-zone">
-            <p class="zp-naam">{z.naam}</p>
-            <p class="zp-prijs">{z.prijs}</p>
-            <ul class="zp-gemeentes" role="list">
-              {z.gemeentes.map((g) => <li>{g}</li>)}
-            </ul>
+            <p class="zp-naam">
+              {z.naam} <span class="zp-prijs">{z.prijs}</span>
+            </p>
+            <p class="zp-gemeentes">
+              {z.gemeentes.map((g, i) => (
+                <>
+                  <span>{g}</span>
+                  {i < z.gemeentes.length - 1 && ', '}
+                </>
+              ))}
+            </p>
           </li>
         ))}
       </ul>
