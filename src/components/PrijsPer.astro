@@ -1,0 +1,19 @@
+---
+// "per uur", plus for the home visit the link that opens the travel costs per gemeente.
+import { zones } from '../data/content';
+
+interface Props {
+  per: string;
+  zonesKnop?: boolean | null;
+}
+const { per, zonesKnop } = Astro.props;
+---
+
+<span>{per}</span>
+{
+  zonesKnop && zones.lijst.length > 0 && (
+    <button type="button" class="zones-link" popovertarget="zones-popup">
+      + verplaatsing volgens je gemeente
+    </button>
+  )
+}

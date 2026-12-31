@@ -13,7 +13,7 @@ const read = <T>(p: Promise<T | null>, name: string) =>
     return v;
   });
 const s = reader.singletons;
-const [gegevens, bovenaan, band, overMij, herkenbaarData, aanbod, eersteGesprek, tarievenData, citaat, contact] =
+const [gegevens, bovenaan, band, overMij, herkenbaarData, aanbod, eersteGesprek, tarievenData, citaat, contact, vragenData] =
   await Promise.all([
     read(s.gegevens.read(), 'gegevens'),
     read(s.bovenaan.read(), 'bovenaan'),
@@ -25,6 +25,7 @@ const [gegevens, bovenaan, band, overMij, herkenbaarData, aanbod, eersteGesprek,
     read(s.tarieven.read(), 'tarieven'),
     read(s.citaat.read(), 'citaat'),
     read(s.contact.read(), 'contact'),
+    read(s.vragen.read(), 'vragen'),
   ]);
 
 // ---------- Helpers ----------
@@ -102,6 +103,20 @@ export const tarieven = tarievenData.prijzen.map((t) => {
   const boeken = /^[a-z0-9-]+$/.test(type) ? `${BOOKING_URL}?type=${type}` : BOOKING_URL;
   return { ...t, tekst: paragraphs(t.tekst), boeken };
 });
+
+// Home visits: price per gemeente
+const lines = (text: string) => text.split('\n').map((l) => l.trim()).filter(Boolean);
+export const zones = {
+  titel: tarievenData.zonesTitel,
+  uitleg: paragraphs(tarievenData.zonesUitleg),
+  verder: lines(tarievenData.zonesVerder ?? ''),
+  lijst: tarievenData.zones.map((z) => ({ ...z, gemeentes: lines(z.gemeentes) })),
+};
+
+export const vragen = {
+  ...vragenData,
+  vragen: vragenData.vragen.map((v) => ({ vraag: v.vraag, antwoord: paragraphs(v.antwoord) })),
+};
 
 export const quote = { ...citaat, foto: photo(citaat.foto) };
 

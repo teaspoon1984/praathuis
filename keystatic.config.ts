@@ -85,6 +85,7 @@ export default config({
         'aanbod',
         'eersteGesprek',
         'tarieven',
+        'vragen',
         'citaat',
         'contact',
       ],
@@ -344,6 +345,11 @@ export default config({
             prijs: regel('Prijs', 'Bv. € 50'),
             per: regel('Per', 'Bv. per uur'),
             tekst: alineas('Uitleg'),
+            zonesKnop: fields.checkbox({
+              label: 'Toon de verplaatsing per gemeente',
+              description:
+                'Zet aan bij het huisbezoek. Achter de prijs komt dan "+ verplaatsing volgens je gemeente"; wie erop klikt, ziet de zones hieronder.',
+            }),
             afspraaktype: fields.text({
               label: 'Soort afspraak in Cal.com (niet verplicht)',
               description:
@@ -351,6 +357,40 @@ export default config({
             }),
           }),
           { label: 'Prijzen', itemLabel: (p) => `${p.fields.titel.value} · ${p.fields.prijs.value}` }
+        ),
+        // Home visits cost more the further away, so the price goes by gemeente (zones).
+        zonesTitel: regel('Titel van de zones', 'Bv. "Verplaatsing per gemeente"'),
+        zonesUitleg: alinea('Uitleg boven de zones'),
+        zones: fields.array(
+          fields.object({
+            naam: regel('Naam', 'Bv. "Zone 1 · tot 15 km"'),
+            prijs: regel('Verplaatsingskost', 'Bv. "+ € 20" of "geen"'),
+            gemeentes: fields.text({
+              label: 'Gemeentes',
+              description: 'Eén gemeente per regel.',
+              multiline: true,
+              validation: { length: { min: 1 } },
+            }),
+          }),
+          { label: 'Zones', itemLabel: (p) => `${p.fields.naam.value} · ${p.fields.prijs.value}` }
+        ),
+        zonesVerder: fields.text({
+          label: 'Zin onder de zones (niet verplicht)',
+          description: 'Bv. voor wie verder woont. Elke regel komt ook op de website op een nieuwe regel.',
+          multiline: true,
+        }),
+      },
+    }),
+
+    vragen: singleton({
+      label: 'Veelgestelde vragen',
+      path: path('vragen'),
+      format: { data: 'yaml' },
+      schema: {
+        ...kop(),
+        vragen: fields.array(
+          fields.object({ vraag: regel('Vraag'), antwoord: alineas('Antwoord') }),
+          { label: 'Vragen', itemLabel: (p) => p.fields.vraag.value || '(leeg)' }
         ),
       },
     }),

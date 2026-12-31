@@ -1,5 +1,7 @@
 ---
 import { tarieven, tarievenSectie as t0 } from '../../data/content';
+import PrijsPer from '../PrijsPer.astro';
+import ZonesPopup from '../ZonesPopup.astro';
 
 interface Props {
   id?: string;
@@ -27,7 +29,7 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
         <article class="price-card" data-reveal style={`--delay:${i * 0.15}s`}>
           <h3>{t.titel}</h3>
           <p class="price">
-            {t.prijs} <span>{t.per}</span>
+            {t.prijs} <PrijsPer per={t.per} zonesKnop={t.zonesKnop} />
           </p>
           {t.tekst.map((p) => <p>{p}</p>)}
           <a href={t.boeken} class="btn btn-secondary">
@@ -37,4 +39,5 @@ const { id = 'tarieven', showHeading = true } = Astro.props;
       ))
     }
   </div>
+  {tarieven.some((t) => t.zonesKnop) && <ZonesPopup />}
 </section>

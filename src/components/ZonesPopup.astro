@@ -1,0 +1,47 @@
+---
+// The home-visit travel costs per gemeente, in a small window that opens from the
+// "+ verplaatsing volgens je gemeente" link on the huisbezoek price. Uses the browser's own
+// popover (no script needed): Esc, the close button or a click outside closes it.
+import { zones } from '../data/content';
+---
+
+{
+  zones.lijst.length > 0 && (
+    <div id="zones-popup" class="zones-popup" popover role="dialog" aria-labelledby="zones-popup-titel">
+      <div class="zp-kop">
+        <h2 id="zones-popup-titel">{zones.titel}</h2>
+        <button type="button" class="zp-sluit" popovertarget="zones-popup" popovertargetaction="hide" aria-label="Sluiten">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+        </button>
+      </div>
+      {zones.uitleg.map((p) => <p class="zp-uitleg">{p}</p>)}
+      <ul class="zp-zones" role="list">
+        {zones.lijst.map((z) => (
+          <li class="zp-zone">
+            <p class="zp-naam">
+              {z.naam} <span class="zp-prijs">{z.prijs}</span>
+            </p>
+            <p class="zp-gemeentes">
+              {z.gemeentes.map((g, i) => (
+                <>
+                  <span>{g}</span>
+                  {i < z.gemeentes.length - 1 && ', '}
+                </>
+              ))}
+            </p>
+          </li>
+        ))}
+      </ul>
+      {zones.verder.length > 0 && (
+        <p class="zp-verder">
+          {zones.verder.map((l, i) => (
+            <>
+              {i > 0 && <br />}
+              {l}
+            </>
+          ))}
+        </p>
+      )}
+    </div>
+  )
+}
