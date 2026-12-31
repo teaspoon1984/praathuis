@@ -32,7 +32,16 @@ import { zones } from '../data/content';
           </li>
         ))}
       </ul>
-      {zones.verder.map((p) => <p class="zp-verder">{p}</p>)}
+      {zones.verder.length > 0 && (
+        <p class="zp-verder">
+          {zones.verder.map((l, i) => (
+            <>
+              {i > 0 && <br />}
+              {l}
+            </>
+          ))}
+        </p>
+      )}
     </div>
   )
 }

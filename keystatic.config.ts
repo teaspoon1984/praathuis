@@ -376,7 +376,7 @@ export default config({
         ),
         zonesVerder: fields.text({
           label: 'Zin onder de zones (niet verplicht)',
-          description: 'Bv. voor wie verder woont.',
+          description: 'Bv. voor wie verder woont. Elke regel komt ook op de website op een nieuwe regel.',
           multiline: true,
         }),
       },

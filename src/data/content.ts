@@ -109,7 +109,7 @@ const lines = (text: string) => text.split('\n').map((l) => l.trim()).filter(Boo
 export const zones = {
   titel: tarievenData.zonesTitel,
   uitleg: paragraphs(tarievenData.zonesUitleg),
-  verder: paragraphs(tarievenData.zonesVerder ?? ''),
+  verder: lines(tarievenData.zonesVerder ?? ''),
   lijst: tarievenData.zones.map((z) => ({ ...z, gemeentes: lines(z.gemeentes) })),
 };
 
