@@ -1135,7 +1135,7 @@ html.show-cta .sticky-cta {
 }
 .answer-link {
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 400;
 }
 
 /* Inzicht · Overzicht · Uitzicht: on small screens keep the three words on one row,
@@ -1264,7 +1264,7 @@ html.show-cta .sticky-cta {
 }
 .card-links a {
   color: var(--accent);
-  font-weight: 600;
+  font-weight: 400;
 }
 .card-links a::after {
   content: ' →';
@@ -1342,6 +1342,7 @@ html.show-cta .sticky-cta {
   border: 0;
   background: none;
   font: inherit;
+  font-weight: 400;
   letter-spacing: 0;
   word-spacing: 0;
   font-size: 0.9rem;
