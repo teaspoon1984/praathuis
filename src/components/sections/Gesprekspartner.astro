@@ -11,8 +11,8 @@ const { id = 'gesprekspartner', showHeading = true } = Astro.props;
 
 <section id={id} class="container section split">
   <div class="split-media">
-    <span class="halo" aria-hidden="true"></span>
-    <div class="split-img">
+    <span class="halo" aria-hidden="true" data-parallax="-0.06"></span>
+    <div class="split-img" data-parallax="0.06">
       <Image
         src={g.foto}
         alt={g.fotoOmschrijving}

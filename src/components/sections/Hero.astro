@@ -1,30 +1,53 @@
 ---
-import Blobs from '../Blobs.astro';
-import Waves from '../Waves.astro';
-import HeroArt from '../HeroArt.astro';
+// The top of the home page (redesign "Smaragd"): three big lines, like thoughts in a full
+// head, that drift apart sideways as you scroll. Behind them gold rings, like the ripples of
+// a voice, rise faster than the text, and a giant outlined "praten" slides across.
+// All movement follows the scroll; nothing moves by itself after the opening.
 import { BOOKING_URL, hero } from '../../data/content';
+
+// Alternate directions: first line left, second right, third left
+const drift = ['-0.35', '0.28', '-0.2'];
 ---
 
 <section class="hero">
-  <Blobs />
-
-  <div class="container hero-grid">
-    <div class="hero-text">
-      {hero.bovenkop && <p class="eyebrow hero-eyebrow">{hero.bovenkop}</p>}
-      <h1>
-        {hero.regels.map((r, i) => <span class="line" style={`--i:${i}`}>{r}</span>)}
-      </h1>
-      <p class="lead">{hero.ondertitel}</p>
-      <div class="actions">
-        <a href={BOOKING_URL} class="btn">Maak een afspraak</a>
-        <a href="/#contact" class="btn btn-secondary">Neem contact op</a>
-      </div>
-    </div>
-
-    <div class="hero-img">
-      <HeroArt />
-    </div>
+  <div class="hero-layers" aria-hidden="true">
+    <svg class="rings rings-a" viewBox="0 0 600 600" data-parallax="-0.35" data-pfrom="scroll">
+      <circle cx="300" cy="300" r="120"></circle>
+      <circle cx="300" cy="300" r="190"></circle>
+      <circle cx="300" cy="300" r="260"></circle>
+      <circle cx="300" cy="300" r="296"></circle>
+    </svg>
+    <svg class="rings rings-b" viewBox="0 0 600 600" data-parallax="0.18" data-parallax-x="-0.12" data-pfrom="scroll">
+      <circle cx="300" cy="300" r="80"></circle>
+      <circle cx="300" cy="300" r="150"></circle>
+      <circle cx="300" cy="300" r="220"></circle>
+    </svg>
+    <span class="disc" data-parallax="-0.42" data-pfrom="scroll"></span>
+    <p class="ghost" data-parallax-x="-0.55" data-parallax="0.15" data-pfrom="scroll">praten praten</p>
   </div>
 
-  <Waves />
+  <div class="container hero-inner">
+    {hero.bovenkop && <p class="hero-kicker">{hero.bovenkop}</p>}
+    <h1>
+      {
+        hero.regels.map((r, i) => (
+          <span class="line-wrap" data-parallax-x={drift[i % drift.length]} data-pfrom="scroll">
+            <span class="line" style={`--i:${i}`}>
+              {r}
+            </span>
+          </span>
+        ))
+      }
+    </h1>
+    <div class="hero-foot" data-parallax="-0.12" data-pfrom="scroll">
+      <p class="lead">{hero.ondertitel}</p>
+      <div class="actions">
+        <a href={BOOKING_URL} class="btn btn-gold">Maak een afspraak</a>
+        <a href="/#contact" class="btn btn-secondary btn-on-dark">Neem contact op</a>
+      </div>
+    </div>
+  </div>
+  <a class="hero-scroll" href="#gesprekspartner" aria-label="Lees verder">
+    <span aria-hidden="true"></span>
+  </a>
 </section>

@@ -1,13 +1,23 @@
 ---
+// Inzicht · Overzicht · Uitzicht over the photo. The photo rises slowly behind a green
+// wash, and each word drifts sideways at its own pace while you scroll.
 import { Image } from 'astro:assets';
 import { quote } from '../../data/content';
+
+const drift = ['0.3', '-0.22', '0.16'];
 ---
 
 <section class="quote" aria-label={quote.woorden.join(', ')}>
-  <div class="quote-bg" data-parallax="0.12">
+  <div class="quote-bg" data-parallax="0.18">
     <Image src={quote.foto} alt="" widths={[800, 1200, 1600]} sizes="100vw" />
   </div>
   <p class="container quote-words">
-    {quote.woorden.map((w, i) => <span data-reveal style={`--delay:calc(var(--word-step) * ${i})`}>{w}</span>)}
+    {
+      quote.woorden.map((w, i) => (
+        <span class="quote-word" data-parallax-x={drift[i % drift.length]}>
+          {w}
+        </span>
+      ))
+    }
   </p>
 </section>

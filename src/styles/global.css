@@ -1,39 +1,46 @@
-@import '@fontsource-variable/inter';
-@import '@fontsource-variable/fraunces';
-@import '@fontsource-variable/fraunces/wght-italic.css';
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/newsreader/opsz-italic.css';
+@import '@fontsource-variable/manrope';
 
-/* Design: "Roze huis", with Fraunces for headings.
-   The site is always light: positive and serene, regardless of device dark mode. */
+/* Design: "Smaragd" (Jan 2027). Deep greens with champagne gold, ivory for reading.
+   Newsreader for headings, Manrope for text. Dark sections swap these tokens in smaragd.css. */
 :root {
-  --bg: #fffaf8;
-  --surface: #ffffff;
-  --blush: #f7dcd4;
-  --blush-soft: #fdf0ec;
-  --terracotta: #d9a597;
-  --accent: #9a5d4c;
-  --accent-hover: #7f4a3b;
-  --text: #3a3330;
-  --muted: #6b605c;
-  --border: #f1e2dc;
-  --logo-main: #3a3330;
-  --logo-tag: #9a5d4c;
-  --footer-bg: #fbe9e3;
-  --footer-text: #5c4a44;
-  --band-bg: #fbe9e3;
-  --band-text: #5c3d34;
-  --blob-1: #f9d3c7;
-  --blob-2: #fbe3c9;
-  --blob-3: #f4d6e4;
-  --radius: 18px;
+  /* The palette */
+  --emerald: #0a5e4e;
+  --forest: #093b33;
+  --gold: #d8c08a;
+  --ivory: #f2ede1;
+  --teal: #103f46;
+  --dynasty: #071b1e;
+
+  --bg: var(--ivory);
+  --surface: #f8f5ed;
+  --blush: color-mix(in srgb, var(--gold) 38%, var(--ivory));
+  --blush-soft: color-mix(in srgb, var(--gold) 16%, var(--ivory));
+  --terracotta: var(--gold);
+  --accent: var(--emerald);
+  --accent-hover: var(--forest);
+  --text: var(--dynasty);
+  --muted: color-mix(in srgb, var(--teal) 82%, var(--ivory));
+  --border: color-mix(in srgb, var(--gold) 45%, var(--ivory));
+  --logo-main: var(--ivory);
+  --logo-tag: var(--gold);
+  --footer-bg: var(--dynasty);
+  --footer-text: color-mix(in srgb, var(--ivory) 80%, var(--dynasty));
+  --band-bg: var(--forest);
+  --band-text: var(--ivory);
+  --blob-1: var(--gold);
+  --blob-2: var(--emerald);
+  --blob-3: var(--teal);
+  --radius: 4px;
   --btn-radius: 999px;
-  --hero-bg: linear-gradient(180deg, #fdf0ec 0%, #fffaf8 100%);
-  --hero-img-radius: 220px 220px var(--radius) var(--radius);
+  --hero-bg: var(--dynasty);
+  --hero-img-radius: var(--radius);
   --heading-weight: 500;
-  --max: 1080px;
-  --serif: 'Fraunces Variable', Georgia, serif;
-  --sans: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --max: 1180px;
+  --serif: 'Newsreader Variable', Georgia, serif;
+  --sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
-  /* One pace for the word animations: the "Praten …" band and Inzicht · Overzicht · Uitzicht */
   --word-step: 2s;
   color-scheme: light;
 }

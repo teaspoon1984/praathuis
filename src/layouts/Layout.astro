@@ -6,6 +6,7 @@ import { SEO } from '../data/content';
 import Analytics from '@vercel/analytics/astro';
 import '../styles/global.css';
 import '../styles/sections.css';
+import '../styles/smaragd.css';
 
 interface Props {
   title?: string;
@@ -30,6 +31,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#071B1E" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -232,7 +234,14 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
       });
 
       // ---------- Parallax, progress bar, header shadow ----------
-      const parallax = [...document.querySelectorAll<HTMLElement>('[data-parallax]')];
+      // data-parallax="0.2"     moves up/down at that speed while scrolling
+      // data-parallax-x="0.2"   moves left/right at that speed
+      // data-pfrom="scroll"     measures from the top of the page (for the opening screen),
+      //                         instead of from the middle of the screen
+      // Every section also gets --sp: how far (in px) its middle is from the middle of the
+      // screen, so decorations in CSS can drift with it.
+      const parallax = [...document.querySelectorAll<HTMLElement>('[data-parallax], [data-parallax-x]')];
+      const scopes = [...document.querySelectorAll<HTMLElement>('main > section, main > article, footer')];
       const progress = document.querySelector<HTMLElement>('.progress');
       const header = document.querySelector<HTMLElement>('.site-header');
       let ticking = false;
@@ -240,6 +249,11 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
       // Floating "Maak een afspraak" button: appears after scrolling 520px, hides near the end.
       function wantCta(y: number, max: number) {
         return y > 520 && y < max - 260;
+      }
+
+      function clearParallax() {
+        parallax.forEach((el) => (el.style.transform = ''));
+        scopes.forEach((el) => el.style.removeProperty('--sp'));
       }
 
       function onScroll() {
@@ -250,12 +264,22 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
         root.classList.toggle('show-cta', wantCta(y, max));
         if (motionOn()) {
           const vh = window.innerHeight;
+          // Narrow screens get gentler sideways movement
+          const xScale = Math.min(1, window.innerWidth / 1100) * 0.6 + 0.4;
           for (const el of parallax) {
             const r = el.getBoundingClientRect();
-            if (r.bottom < -200 || r.top > vh + 200) continue;
-            const speed = parseFloat(el.dataset.parallax || '0.1');
-            const offset = (r.top + r.height / 2 - vh / 2) * speed;
-            el.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+            const fromTop = el.dataset.pfrom === 'scroll';
+            if (!fromTop && (r.bottom < -300 || r.top > vh + 300)) continue;
+            if (fromTop && y > vh * 1.6) continue;
+            const base = fromTop ? -y : r.top + r.height / 2 - vh / 2;
+            const sy = parseFloat(el.dataset.parallax || '0');
+            const sx = parseFloat(el.dataset.parallaxX || '0');
+            el.style.transform = `translate3d(${(base * sx * xScale).toFixed(1)}px, ${(base * sy).toFixed(1)}px, 0)`;
+          }
+          for (const el of scopes) {
+            const r = el.getBoundingClientRect();
+            if (r.bottom < -300 || r.top > vh + 300) continue;
+            el.style.setProperty('--sp', (r.top + r.height / 2 - vh / 2).toFixed(1));
           }
         }
         ticking = false;
@@ -289,7 +313,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
           try {
             localStorage.setItem('praathuis-beweging', turnOff ? 'uit' : 'aan');
           } catch (e) {}
-          if (turnOff) parallax.forEach((el) => (el.style.transform = ''));
+          if (turnOff) clearParallax();
           else onScroll();
           syncToggles();
         })
@@ -303,7 +327,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
         inset: 0 0 auto 0;
         height: 3px;
         z-index: 50;
-        background: linear-gradient(90deg, var(--terracotta), var(--accent));
+        background: var(--gold);
         transform: scaleX(0);
         transform-origin: left;
         pointer-events: none;
