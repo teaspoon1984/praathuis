@@ -355,8 +355,9 @@ a {
 .c-board {
   position: relative;
   overflow: hidden;
-  min-height: 150vh;
-  padding: clamp(5rem, 10vw, 8rem) var(--edge) 4rem;
+  min-height: 175vh;
+  /* Extra room at the bottom: the ticker covers this empty space first, not the bubbles */
+  padding: clamp(5rem, 10vw, 8rem) var(--edge) 40vh;
   background: var(--bruin);
 }
 .c-board-title {
@@ -370,7 +371,7 @@ a {
 }
 .c-bubbles {
   position: absolute;
-  inset: clamp(13rem, 22vw, 17rem) var(--edge) 3rem;
+  inset: clamp(13rem, 22vw, 17rem) var(--edge) 40vh;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -420,8 +421,8 @@ a {
 .c-bubble::after {
   content: '+';
   position: absolute;
-  right: 16%;
-  top: 12%;
+  right: 24%;
+  top: 19%;
   display: grid;
   place-items: center;
   width: 1.7em;
@@ -485,7 +486,7 @@ a {
 @media (max-width: 760px) {
   .c-board {
     min-height: 0;
-    padding-bottom: 5rem;
+    padding-bottom: 35vh;
   }
   .c-bubbles {
     position: static;
@@ -551,7 +552,7 @@ a {
    Slot and footer: one coral ending
    ===================================================================== */
 .c-slot {
-  padding: clamp(6rem, 12vw, 10rem) var(--edge) clamp(3rem, 6vw, 5rem);
+  padding: clamp(1.2rem, 2.4vw, 2rem) var(--edge) clamp(3rem, 6vw, 5rem);
   background: var(--wit);
   color: var(--bruin);
 }
@@ -632,7 +633,7 @@ main:not(:has(.c-slot)) + footer {
   color: var(--bruin);
   box-shadow:
     0 0 0 2px var(--bruin),
-    0 18px 40px -16px rgb(127 74 59 / 0.6);
+    0 9px 20px -8px rgb(127 74 59 / 0.6);
 }
 .sticky-cta:hover {
   background: #fbe9e3;
@@ -1216,10 +1217,10 @@ html.js:not(.no-motion) main > .c-band {
 main > .c-board,
 main > .c-slot {
   border-radius: clamp(28px, 4vw, 60px) clamp(28px, 4vw, 60px) 0 0;
-  box-shadow: 0 -30px 60px -30px rgb(127 74 59 / 0.5);
+  box-shadow: 0 -15px 30px -15px rgb(127 74 59 / 0.5);
 }
 main > .c-band {
-  box-shadow: 0 -20px 40px -24px rgb(127 74 59 / 0.6);
+  box-shadow: 0 -10px 20px -12px rgb(127 74 59 / 0.6);
 }
 
 /* =====================================================================
@@ -1326,7 +1327,7 @@ a {
 .sticky-cta {
   box-shadow:
     0 0 0 2px var(--bruin),
-    0 18px 40px -16px rgb(127 74 59 / 0.6);
+    0 9px 20px -8px rgb(127 74 59 / 0.6);
 }
 .sticky-cta svg {
   stroke: var(--bruin);
@@ -1470,4 +1471,36 @@ dialog.frame {
 }
 .f-portrait {
   background: var(--terra);
+}
+
+/* The + on the "Soms zit je hoofd vol." circle, like on the bubbles */
+.c-hero-disc {
+  position: relative;
+}
+.c-hero-disc::after {
+  content: '+';
+  position: absolute;
+  right: 20%;
+  top: 14%;
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 2.6vw, 36px);
+  height: clamp(26px, 2.6vw, 36px);
+  border-radius: 50%;
+  background: var(--bruin);
+  color: var(--wit);
+  font-family: var(--sans);
+  font-size: clamp(0.9rem, 1.2vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.4s var(--ease);
+}
+.c-hero-disc:hover::after {
+  transform: rotate(90deg);
+}
+@media (max-width: 760px) {
+  .c-hero-disc::after {
+    right: calc(50% - 13px);
+    top: 6%;
+  }
 }
