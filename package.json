@@ -13,6 +13,8 @@
     "@astrojs/react": "^7.1.9",
     "@astrojs/sitemap": "^3.7.7",
     "@astrojs/vercel": "^12.0.0",
+    "@fontsource-variable/big-shoulders-display": "^6.0.2",
+    "@fontsource-variable/figtree": "^6.0.1",
     "@fontsource-variable/manrope": "^6.0.1",
     "@fontsource-variable/newsreader": "^6.0.3",
     "@keystatic/astro": "^6.0.0",
