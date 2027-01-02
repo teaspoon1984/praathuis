@@ -1,9 +1,13 @@
 ---
+import Logo from './Logo.astro';
 import { ADDRESS, BTW, diensten } from '../data/content';
 const year = new Date().getFullYear();
 ---
 
 <footer>
+  <div class="container footer-mark" aria-hidden="true">
+    <Logo class="footer-logo" />
+  </div>
   <div class="container inner">
     <div>
       <p>© {year} Praathuis · Barbara Somers · {ADDRESS.straat}, {ADDRESS.postcodeGemeente}</p>

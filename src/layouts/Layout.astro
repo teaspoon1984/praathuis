@@ -242,9 +242,12 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
       // screen, so decorations in CSS can drift with it.
       const parallax = [...document.querySelectorAll<HTMLElement>('[data-parallax], [data-parallax-x]')];
       const scopes = [...document.querySelectorAll<HTMLElement>('main > section, main > article, footer')];
+      const pins = [...document.querySelectorAll<HTMLElement>('[data-pin]')];
       const progress = document.querySelector<HTMLElement>('.progress');
       const header = document.querySelector<HTMLElement>('.site-header');
       let ticking = false;
+      let lastY = window.scrollY;
+      const menuOpen = () => !!document.querySelector<HTMLDialogElement>('#menu')?.open;
 
       // Floating "Maak een afspraak" button: appears after scrolling 520px, hides near the end.
       function wantCta(y: number, max: number) {
@@ -254,6 +257,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
       function clearParallax() {
         parallax.forEach((el) => (el.style.transform = ''));
         scopes.forEach((el) => el.style.removeProperty('--sp'));
+        pins.forEach((el) => el.style.removeProperty('--p'));
       }
 
       function onScroll() {
@@ -261,6 +265,23 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
         const max = document.documentElement.scrollHeight - window.innerHeight;
         if (progress) progress.style.transform = `scaleX(${max > 0 ? y / max : 0})`;
         header?.classList.toggle('scrolled', y > 10);
+        // Hide the header while scrolling down (past the first screen), show it on the way up
+        if (Math.abs(y - lastY) > 6) {
+          root.classList.toggle('header-away', y > lastY && y > window.innerHeight * 0.6 && !menuOpen());
+          lastY = y;
+        }
+        // The header has no background: look at what sits under it and pick dark or light text
+        if (header) {
+          const under = document
+            .elementsFromPoint(24, 38)
+            .find((el) => !header.contains(el) && !el.closest('.sticky-cta'));
+          const area = under?.closest<HTMLElement>('section, footer, article, figure, main > *') ?? under;
+          if (area) {
+            const [r, g, b] = (getComputedStyle(area).color.match(/\d+/g) ?? ['0', '0', '0']).map(Number);
+            // Light text in that area means a dark background, so the header stays ivory
+            root.classList.toggle('header-light', 0.2126 * r + 0.7152 * g + 0.0722 * b < 128);
+          }
+        }
         root.classList.toggle('show-cta', wantCta(y, max));
         if (motionOn()) {
           const vh = window.innerHeight;
@@ -275,6 +296,24 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
             const sy = parseFloat(el.dataset.parallax || '0');
             const sx = parseFloat(el.dataset.parallaxX || '0');
             el.style.transform = `translate3d(${(base * sx * xScale).toFixed(1)}px, ${(base * sy).toFixed(1)}px, 0)`;
+          }
+          // Pinned chapters: --p runs from 0 (chapter reaches the top) to 1 (chapter ends)
+          for (const el of pins) {
+            const r = el.getBoundingClientRect();
+            const run = r.height - vh;
+            if (run <= 0) continue;
+            const p = Math.min(1, Math.max(0, -r.top / run));
+            el.style.setProperty('--p', p.toFixed(4));
+            // data-steps="0.2,0.4": which step the chapter is on, for changes that should play
+            // out in time (a line swapping for the next) rather than follow the scroll exactly
+            if (el.dataset.steps) {
+              const marks = el.dataset.steps.split(',').map(Number);
+              const step = String(marks.filter((m) => p >= m).length);
+              if (el.dataset.step !== step) {
+                el.dataset.step = step;
+                el.classList.toggle('at-end', Number(step) === marks.length);
+              }
+            }
           }
           for (const el of scopes) {
             const r = el.getBoundingClientRect();

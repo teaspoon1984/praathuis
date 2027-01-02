@@ -1,0 +1,19 @@
+---
+// Inzicht · Overzicht · Uitzicht: the screen holds still, the photo slowly widens behind a
+// green wash, and each word takes the whole screen in turn.
+import { Image } from 'astro:assets';
+import { quote } from '../../data/content';
+const n = quote.woorden.length;
+const steps = quote.woorden.slice(1).map((_, i) => ((i + 1) / n).toFixed(3)).join(',');
+---
+
+<section class="woorden" data-pin data-steps={steps} aria-label={quote.woorden.join(', ')} style={`--count:${quote.woorden.length}`}>
+  <div class="woorden-stage">
+    <div class="woorden-bg">
+      <Image src={quote.foto} alt="" widths={[800, 1200, 1800]} sizes="100vw" />
+    </div>
+    <p class="woorden-list">
+      {quote.woorden.map((w, i) => <span class="woord" style={`--n:${i}`}>{w}</span>)}
+    </p>
+  </div>
+</section>

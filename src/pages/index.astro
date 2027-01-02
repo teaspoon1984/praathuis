@@ -1,14 +1,14 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/sections/Hero.astro';
-import Band from '../components/sections/Band.astro';
-import Gesprekspartner from '../components/sections/Gesprekspartner.astro';
+import Intro from '../components/home/Intro.astro';
+import Praten from '../components/home/Praten.astro';
+import Barbara from '../components/home/Barbara.astro';
 import Herkenbaar from '../components/sections/Herkenbaar.astro';
-import Aanbod from '../components/sections/Aanbod.astro';
-import EersteGesprek from '../components/sections/EersteGesprek.astro';
-import Tarieven from '../components/sections/Tarieven.astro';
+import Stapel from '../components/home/Stapel.astro';
+import Stappen from '../components/home/Stappen.astro';
+import Prijzen from '../components/home/Prijzen.astro';
+import Woorden from '../components/home/Woorden.astro';
 import Vragen from '../components/sections/Vragen.astro';
-import Quote from '../components/sections/Quote.astro';
 import Contact from '../components/sections/Contact.astro';
 import { ADDRESS, EMAIL, PHONE_LINK, SEO, tarieven, vragen, zones } from '../data/content';
 
@@ -59,14 +59,14 @@ const faq = {
 <Layout>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(business)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />
-  <Hero />
-  <Band />
-  <Gesprekspartner />
+  <Intro />
+  <Praten />
+  <Barbara />
   <Herkenbaar />
-  <Aanbod />
-  <EersteGesprek id="eerste-gesprek" />
-  <Tarieven />
+  <Stapel />
+  <Stappen />
+  <Prijzen />
+  <Woorden />
   <Vragen />
-  <Quote />
   <Contact />
 </Layout>

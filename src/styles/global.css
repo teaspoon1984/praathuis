@@ -25,15 +25,15 @@
   --border: color-mix(in srgb, var(--gold) 45%, var(--ivory));
   --logo-main: var(--ivory);
   --logo-tag: var(--gold);
-  --footer-bg: var(--dynasty);
-  --footer-text: color-mix(in srgb, var(--ivory) 80%, var(--dynasty));
+  --footer-bg: var(--ivory);
+  --footer-text: var(--teal);
   --band-bg: var(--forest);
   --band-text: var(--ivory);
   --blob-1: var(--gold);
   --blob-2: var(--emerald);
   --blob-3: var(--teal);
   --radius: 4px;
-  --btn-radius: 999px;
+  --btn-radius: 0;
   --hero-bg: var(--dynasty);
   --hero-img-radius: var(--radius);
   --heading-weight: 500;

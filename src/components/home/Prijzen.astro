@@ -1,0 +1,35 @@
+---
+// Tarieven as a price list: one wide row per kind of appointment, the price set large.
+import { tarieven, tarievenSectie as t0 } from '../../data/content';
+import PrijsPer from '../PrijsPer.astro';
+import ZonesPopup from '../ZonesPopup.astro';
+---
+
+<section id="tarieven" class="prijzen">
+  <div class="container">
+    <div class="prijzen-head">
+      <div>
+        {t0.bovenkop && <p class="eyebrow">{t0.bovenkop}</p>}
+        <h2>{t0.titel}</h2>
+      </div>
+      <p>{t0.intro} Liever eerst iets vragen? <a href="/#contact">Neem gerust contact op</a>.</p>
+    </div>
+    <ul class="prijzen-list" role="list">
+      {
+        tarieven.map((t) => (
+          <li class="prijs-row">
+            <h3>{t.titel}</h3>
+            <div class="prijs-text">{t.tekst.map((p) => <p>{p}</p>)}</div>
+            <div class="prijs-side">
+              <p class="prijs-bedrag">
+                {t.prijs} <PrijsPer per={t.per} zonesKnop={t.zonesKnop} />
+              </p>
+              <a href={t.boeken} class="btn">Maak een afspraak</a>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+  {tarieven.some((t) => t.zonesKnop) && <ZonesPopup />}
+</section>
