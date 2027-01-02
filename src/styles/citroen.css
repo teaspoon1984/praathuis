@@ -1,5 +1,5 @@
 /* =====================================================================
-   Citroen: the sand and teal redesign (Jan 2027).
+   Citroen: the navy, gold and cream redesign (Jan 2027).
    Loaded after global.css and sections.css and overrides them.
    Very little text on the page: the content sits in frames that pop open
    from a bubble, or slide in as a drawer. Headings keep about 110% leading.
@@ -12,16 +12,15 @@
 
 /* ---------- Dark areas swap the tokens ---------- */
 .c-board,
-.c-band,
 .menu,
 .frame .herkenbaar-answer {
-  --bg: var(--teal);
-  --surface: color-mix(in srgb, var(--sand) 8%, var(--teal));
-  --text: #ffffff;
-  --muted: color-mix(in srgb, #ffffff 88%, var(--teal));
-  --accent: var(--sand);
-  --accent-hover: #faeedb;
-  --border: color-mix(in srgb, var(--sand) 30%, transparent);
+  --bg: var(--navy);
+  --surface: color-mix(in srgb, var(--gold) 8%, var(--navy));
+  --text: var(--cream);
+  --muted: color-mix(in srgb, var(--cream) 88%, var(--navy));
+  --accent: var(--gold);
+  --accent-hover: #d6b77c;
+  --border: color-mix(in srgb, var(--gold) 30%, transparent);
   color: var(--text);
 }
 
@@ -29,7 +28,7 @@
 body {
   font-size: 1rem;
   line-height: 1.6;
-  background: var(--paper);
+  background: var(--cream);
 }
 h1,
 h2,
@@ -57,17 +56,17 @@ h3 {
   color: var(--muted);
 }
 a {
-  color: var(--ink);
+  color: var(--navy);
   text-decoration-thickness: 1.5px;
 }
 :focus-visible {
-  outline: 3px solid var(--teal);
+  outline: 3px solid var(--navy);
   outline-offset: 3px;
 }
 .c-board :focus-visible,
 .c-band :focus-visible,
 .menu :focus-visible {
-  outline-color: var(--sand);
+  outline-color: var(--gold);
 }
 
 /* ---------- Buttons ----------
@@ -84,11 +83,11 @@ a {
   padding: 0 1.9rem;
   border: 0;
   border-radius: 0;
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
   font-family: var(--sans);
   font-weight: 700;
-  /* 1.2rem bold counts as large text, so sand on teal is readable enough */
+  
   font-size: 1.2rem;
   line-height: 1.25;
   cursor: pointer;
@@ -98,37 +97,37 @@ a {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--ink);
+  background: var(--navy);
   transform: translateY(101%);
   transition: transform 0.5s var(--ease);
 }
 .btn:hover {
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
   transform: none;
   box-shadow: none;
 }
 .btn:hover::before {
   transform: none;
 }
-/* On a teal background the main button turns sand */
+/* On a navy background the main button turns gold */
 .c-board .btn:not(.btn-secondary),
 .menu .btn,
 .frame .herkenbaar-answer .btn:not(.btn-secondary) {
-  background: var(--sand);
-  color: var(--teal);
+  background: var(--gold);
+  color: var(--navy);
 }
 .c-board .btn:not(.btn-secondary)::before,
 .menu .btn::before,
 .frame .herkenbaar-answer .btn:not(.btn-secondary)::before {
-  background: var(--paper);
+  background: var(--cream);
 }
 .btn.btn-secondary {
   overflow: visible;
   min-height: 44px;
   padding: 0;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 2px no-repeat;
-  color: var(--ink);
+  color: var(--navy);
   transition: background-size 0.45s var(--ease);
 }
 .btn.btn-secondary::before {
@@ -137,7 +136,7 @@ a {
 .btn.btn-secondary:hover {
   background-size: 0% 2px;
   background-position: 100% calc(100% - 8px);
-  color: var(--ink);
+  color: var(--navy);
   animation: underline-back 0.9s var(--ease) 0.45s forwards;
 }
 @keyframes underline-back {
@@ -157,7 +156,7 @@ a {
 }
 
 /* ---------- Header: no bar ----------
-   White over a teal section, deep teal over a light one (html.header-light, set by the
+   Cream over a navy section, navy over a light one (html.header-light, set by the
    layout script). It slides away while you scroll down and comes back on the way up. */
 :root .site-header.site-header {
   position: fixed;
@@ -166,13 +165,13 @@ a {
   backdrop-filter: none;
   border: 0;
   box-shadow: none;
-  color: #ffffff;
+  color: var(--cream);
   transition:
     color 0.4s var(--ease),
     transform 0.5s var(--ease);
 }
 :root.header-light .site-header.site-header {
-  color: var(--ink);
+  color: var(--navy);
 }
 :root.header-away .site-header.site-header {
   transform: translateY(-100%);
@@ -213,7 +212,7 @@ a {
   opacity: 0.7;
 }
 :root .menu.menu.menu {
-  background: var(--teal);
+  background: var(--navy);
   border: 0;
   border-radius: 0;
   clip-path: none;
@@ -231,26 +230,26 @@ a {
   }
 }
 :root .menu.menu::backdrop {
-  background: rgb(0 56 56 / 0.5);
+  background: rgb(16 24 40 / 0.5);
 }
 :root .menu .menu-close.menu-close {
   background: transparent;
   border: 0;
   border-radius: 0;
-  color: var(--sand);
+  color: var(--gold);
   font-weight: 700;
 }
 :root .menu .menu-links a {
   font-family: var(--serif);
   font-weight: 800;
   text-transform: uppercase;
-  color: var(--paper);
+  color: var(--cream);
 }
 :root .menu .menu-links a:hover {
-  color: var(--sand);
+  color: var(--gold);
 }
 :root .menu .menu-num {
-  color: var(--sand);
+  color: var(--gold);
 }
 
 /* =====================================================================
@@ -263,8 +262,8 @@ a {
   display: grid;
   align-content: center;
   padding: 6.5rem var(--edge) 2.5rem;
-  background: var(--sand);
-  color: var(--teal);
+  background: var(--gold);
+  color: var(--navy);
 }
 .c-hero-title {
   margin: 0;
@@ -300,8 +299,8 @@ a {
   padding: 12%;
   border: 0;
   border-radius: 50%;
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
   font: inherit;
   text-align: center;
   cursor: pointer;
@@ -319,7 +318,7 @@ a {
   justify-self: center;
   font-size: clamp(0.8rem, 1vw, 0.95rem);
   font-weight: 700;
-  color: #ffffff;
+  color: var(--cream);
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
 }
 .c-hero-disc:hover {
@@ -358,7 +357,7 @@ a {
   overflow: hidden;
   min-height: 150vh;
   padding: clamp(5rem, 10vw, 8rem) var(--edge) 4rem;
-  background: var(--teal);
+  background: var(--navy);
 }
 .c-board-title {
   position: relative;
@@ -367,7 +366,7 @@ a {
   max-width: 20ch;
   text-align: center;
   font-size: clamp(2rem, 4.6vw, 3.6rem);
-  color: var(--sand);
+  color: var(--gold);
 }
 .c-bubbles {
   position: absolute;
@@ -437,26 +436,26 @@ a {
 .c-bubble:hover::after {
   transform: rotate(90deg);
 }
-.look-sand {
-  background: var(--sand);
-  color: var(--teal);
+.look-gold {
+  background: var(--gold);
+  color: var(--navy);
 }
-.look-sand::after {
-  background: var(--teal);
-  color: var(--sand);
+.look-gold::after {
+  background: var(--navy);
+  color: var(--gold);
 }
 .look-ring {
   background: transparent;
-  color: var(--sand);
-  box-shadow: inset 0 0 0 2px var(--sand);
+  color: var(--gold);
+  box-shadow: inset 0 0 0 2px var(--gold);
 }
 .look-ring::after {
-  background: var(--sand);
-  color: var(--teal);
+  background: var(--gold);
+  color: var(--navy);
 }
 .look-photo {
   padding: 0;
-  background: var(--sand);
+  background: var(--gold);
 }
 .c-bubble-img {
   position: absolute;
@@ -475,13 +474,13 @@ a {
   translate: -50% 0;
   white-space: nowrap;
   padding: 0.25em 0.6em;
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
   font-size: 0.8em;
 }
 .look-photo::after {
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
 }
 @media (max-width: 760px) {
   .c-board {
@@ -518,8 +517,8 @@ a {
 .c-band {
   overflow: hidden;
   padding: clamp(0.5rem, 1.2vw, 1rem) 0;
-  background: var(--teal);
-  border-top: 1px solid color-mix(in srgb, var(--sand) 20%, transparent);
+  /* A cream strip, so it stands out against the navy board it slides over */
+  background: var(--cream);
 }
 .c-band-row {
   display: flex;
@@ -531,7 +530,7 @@ a {
   text-transform: uppercase;
   font-size: clamp(3rem, 10vw, 9rem);
   line-height: 1;
-  color: var(--sand);
+  color: var(--navy);
   will-change: transform;
 }
 .c-band-item {
@@ -545,16 +544,16 @@ a {
   height: 0.28em;
   margin: 0 0.45em;
   border-radius: 50%;
-  background: var(--sand);
+  background: var(--gold);
 }
 
 /* =====================================================================
-   Slot and footer: one sand ending
+   Slot and footer: one gold ending
    ===================================================================== */
 .c-slot {
   padding: clamp(6rem, 12vw, 10rem) var(--edge) clamp(3rem, 6vw, 5rem);
-  background: var(--sand);
-  color: var(--teal);
+  background: var(--gold);
+  color: var(--navy);
 }
 .c-slot-title {
   margin: 0 0 2rem;
@@ -593,33 +592,33 @@ a {
   background-size: 100% 3px;
 }
 :root footer {
-  background: var(--sand);
-  color: var(--ink);
+  background: var(--gold);
+  color: var(--navy);
   border: 0;
   padding: 0 0 2.5rem;
 }
 :root footer a {
-  color: var(--ink);
+  color: var(--navy);
 }
 .footer-mark {
-  border-top: 2px solid var(--teal);
+  border-top: 2px solid var(--navy);
   padding-top: clamp(2rem, 5vw, 4rem);
   margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 .footer-logo {
   width: 100%;
-  --logo-main: var(--teal);
-  --logo-tag: var(--teal);
+  --logo-main: var(--navy);
+  --logo-tag: var(--navy);
 }
 :root footer .motion-toggle {
-  color: var(--teal);
+  color: var(--navy);
   border-radius: 0;
-  border: 2px solid var(--teal);
+  border: 2px solid var(--navy);
   font-weight: 600;
 }
 :root footer .motion-toggle:hover {
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
 }
 /* Other pages: the footer still gets a little room above */
 main:not(:has(.c-slot)) + footer {
@@ -629,39 +628,39 @@ main:not(:has(.c-slot)) + footer {
 /* ---------- Floating booking button ---------- */
 .sticky-cta {
   border-radius: 0;
-  background: var(--sand);
-  color: var(--ink);
+  background: var(--gold);
+  color: var(--navy);
   box-shadow:
-    0 0 0 2px var(--teal),
-    0 18px 40px -16px rgb(0 56 56 / 0.6);
+    0 0 0 2px var(--navy),
+    0 18px 40px -16px rgb(16 24 40 / 0.6);
 }
 .sticky-cta:hover {
-  background: #faeedb;
-  color: var(--teal);
+  background: #d6b77c;
+  color: var(--navy);
 }
 .sticky-cta svg {
-  stroke: var(--teal);
+  stroke: var(--navy);
 }
 
 /* =====================================================================
    Frames: pop (grows out of its bubble) and drawer (slides in from the right)
    ===================================================================== */
 dialog.frame {
-  --close-bg: var(--teal);
-  --close-fg: var(--sand);
+  --close-bg: var(--navy);
+  --close-fg: var(--gold);
   padding: 0;
   border: 0;
   max-width: none;
   max-height: none;
   overflow: hidden;
-  color: var(--ink);
+  color: var(--navy);
 }
 dialog.frame[open] {
   display: flex;
   flex-direction: column;
 }
 dialog.frame::backdrop {
-  background: rgb(0 56 56 / 0.62);
+  background: rgb(16 24 40 / 0.62);
   backdrop-filter: blur(4px);
 }
 .frame.pop {
@@ -669,16 +668,16 @@ dialog.frame::backdrop {
   max-height: min(88vh, 860px);
   margin: auto;
   border-radius: 40px;
-  background: var(--sand);
+  background: var(--gold);
 }
 .frame.drawer {
-  --close-bg: var(--sand);
-  --close-fg: var(--teal);
+  --close-bg: var(--gold);
+  --close-fg: var(--navy);
   width: min(720px, 100vw);
   height: 100dvh;
   max-height: 100dvh;
   margin: 0 0 0 auto;
-  background: var(--paper);
+  background: var(--cream);
 }
 .frame-top {
   display: flex;
@@ -688,8 +687,8 @@ dialog.frame::backdrop {
   padding: 1.6rem clamp(1.25rem, 4vw, 2.2rem) 1.1rem;
 }
 .frame.drawer .frame-top {
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
   padding-block: 1.4rem;
 }
 .frame-top h2 {
@@ -824,7 +823,7 @@ dialog.frame.closing::backdrop {
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--sand);
+  background: var(--gold);
 }
 .f-portrait img {
   width: 100%;
@@ -844,7 +843,7 @@ details > summary::-webkit-details-marker {
 .f-more {
   clear: both;
   margin-top: 1.2rem;
-  border-top: 2px solid var(--teal);
+  border-top: 2px solid var(--navy);
 }
 .f-more > summary,
 .f-steps summary {
@@ -869,8 +868,8 @@ details > summary::-webkit-details-marker {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
   font-family: var(--sans);
   font-size: 1.1rem;
   font-weight: 700;
@@ -902,7 +901,7 @@ details[open] > :not(summary) {
 }
 .f-tags li {
   padding: 0.4em 0.8em;
-  background: var(--sand);
+  background: var(--gold);
   font-weight: 600;
   font-size: 0.98rem;
   line-height: 1.3;
@@ -919,13 +918,13 @@ details[open] > :not(summary) {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--teal);
+  border-top: 2px solid var(--navy);
 }
 .f-steps li {
   display: grid;
   grid-template-columns: 3rem 1fr;
   align-items: start;
-  border-bottom: 2px solid var(--teal);
+  border-bottom: 2px solid var(--navy);
 }
 .f-step-num {
   padding-top: 0.55rem;
@@ -956,14 +955,14 @@ details[open] > :not(summary) {
   width: 2.8rem;
   height: 2.8rem;
   border-radius: 50%;
-  background: var(--teal);
+  background: var(--navy);
 }
 .f-weten-icon .icon {
   width: 1.5rem;
   height: 1.5rem;
 }
 .f-weten-icon .icon path {
-  stroke: var(--sand);
+  stroke: var(--gold);
 }
 .f-weten p {
   margin: 0.2rem 0 0;
@@ -972,10 +971,10 @@ details[open] > :not(summary) {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--teal);
+  border-top: 2px solid var(--navy);
 }
 .f-prices li {
-  border-bottom: 2px solid var(--teal);
+  border-bottom: 2px solid var(--navy);
 }
 .f-prices summary {
   display: grid;
@@ -1005,7 +1004,7 @@ details[open] > :not(summary) {
   margin: 0.4rem 0 1.4rem;
 }
 .frame .zones-link {
-  color: var(--teal);
+  color: var(--navy);
   font-weight: 700;
 }
 /* Herken je dit? inside its pop */
@@ -1020,33 +1019,33 @@ details[open] > :not(summary) {
   gap: 1.2rem;
 }
 .frame .chip {
-  border: 2px solid var(--teal);
+  border: 2px solid var(--navy);
   border-radius: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--navy);
   font-weight: 600;
 }
 .frame .chip:hover {
-  border-color: var(--teal);
-  background: color-mix(in srgb, var(--teal) 8%, transparent);
+  border-color: var(--navy);
+  background: color-mix(in srgb, var(--navy) 8%, transparent);
 }
 .frame .chip[aria-pressed='true'] {
-  background: var(--teal);
-  border-color: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  border-color: var(--navy);
+  color: var(--gold);
 }
 .frame .chip-mark {
-  border-color: var(--teal);
+  border-color: var(--navy);
 }
 .frame .chip[aria-pressed='true'] .chip-mark {
-  background: var(--sand);
-  border-color: var(--sand);
+  background: var(--gold);
+  border-color: var(--gold);
 }
 .frame .chip-mark::after {
-  border-color: var(--teal);
+  border-color: var(--navy);
 }
 .frame .herkenbaar-answer {
-  background: var(--teal);
+  background: var(--navy);
   border: 0;
   border-radius: 26px;
   box-shadow: none;
@@ -1057,13 +1056,13 @@ details[open] > :not(summary) {
   text-transform: uppercase;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   line-height: 1.1;
-  color: var(--sand);
+  color: var(--gold);
 }
 .frame .answer-list li::before {
-  background: var(--sand);
+  background: var(--gold);
 }
 .frame .answer-link {
-  color: #ffffff;
+  color: var(--cream);
 }
 /* Vragen and Contact inside their drawers */
 .frame .section {
@@ -1071,10 +1070,10 @@ details[open] > :not(summary) {
 }
 .frame .faq {
   margin-top: 0;
-  border-top: 2px solid var(--teal);
+  border-top: 2px solid var(--navy);
 }
 .frame .faq details {
-  border-bottom: 2px solid var(--teal);
+  border-bottom: 2px solid var(--navy);
 }
 .frame .faq summary {
   font-family: var(--serif);
@@ -1082,7 +1081,7 @@ details[open] > :not(summary) {
   text-transform: uppercase;
   font-size: clamp(1.3rem, 2.6vw, 1.7rem);
   line-height: 1.1;
-  color: var(--teal);
+  color: var(--navy);
 }
 .frame .faq summary::after {
   content: '+';
@@ -1091,8 +1090,8 @@ details[open] > :not(summary) {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--teal);
-  color: var(--sand);
+  background: var(--navy);
+  color: var(--gold);
   font-size: 1.1rem;
 }
 .frame .faq-antwoord {
@@ -1110,7 +1109,7 @@ details[open] > :not(summary) {
 }
 .contact-card {
   background: var(--surface);
-  border: 2px solid var(--teal);
+  border: 2px solid var(--navy);
 }
 .label {
   text-transform: none;
@@ -1128,7 +1127,7 @@ details[open] > :not(summary) {
 .contact-form input,
 .contact-form textarea {
   border-radius: 0;
-  border: 2px solid var(--teal);
+  border: 2px solid var(--navy);
   background: #fff;
 }
 
@@ -1142,11 +1141,11 @@ details[open] > :not(summary) {
 }
 .price-card {
   background: var(--surface);
-  border: 2px solid var(--teal);
+  border: 2px solid var(--navy);
   border-radius: 0;
 }
 .price-card::before {
-  background: var(--sand);
+  background: var(--gold);
   height: 8px;
 }
 .price {
@@ -1154,7 +1153,7 @@ details[open] > :not(summary) {
   font-weight: 900;
   font-size: clamp(2.6rem, 4vw, 3.4rem);
   letter-spacing: 0;
-  color: var(--teal);
+  color: var(--navy);
 }
 
 /* ---------- Animations off ---------- */
@@ -1186,4 +1185,39 @@ html.no-motion [data-parallax-x] {
     width: 140px;
     margin: 0 0 1.2rem;
   }
+}
+
+/* =====================================================================
+   Stacked colour blocks: each block pins once it is fully in view, and the
+   next one slides over it with rounded top corners. A block taller than the
+   screen first scrolls to its bottom edge, then pins (--stick, set by the
+   layout script). With motion off they are ordinary blocks.
+   ===================================================================== */
+main > .c-hero {
+  z-index: 1;
+}
+main > .c-board {
+  z-index: 2;
+}
+main > .c-band {
+  z-index: 3;
+}
+main > .c-slot,
+main:has(.c-slot) + footer {
+  position: relative;
+  z-index: 4;
+}
+html.js:not(.no-motion) main > .c-hero,
+html.js:not(.no-motion) main > .c-board,
+html.js:not(.no-motion) main > .c-band {
+  position: sticky;
+  top: var(--stick, 0px);
+}
+main > .c-board,
+main > .c-slot {
+  border-radius: clamp(28px, 4vw, 60px) clamp(28px, 4vw, 60px) 0 0;
+  box-shadow: 0 -30px 60px -30px rgb(16 24 40 / 0.5);
+}
+main > .c-band {
+  box-shadow: 0 -20px 40px -24px rgb(16 24 40 / 0.6);
 }

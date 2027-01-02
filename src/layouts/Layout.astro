@@ -31,7 +31,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light" />
-    <meta name="theme-color" content="#008080" />
+    <meta name="theme-color" content="#101828" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -336,6 +336,16 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
       window.addEventListener('resize', onScroll);
       onScroll();
 
+      // ---------- Stacked colour blocks ----------
+      // How far up a block may go before it pins: 0 for a block that fits the screen,
+      // negative for a taller one, so it first scrolls to its bottom edge.
+      const stacked = [...document.querySelectorAll<HTMLElement>('main > .c-hero, main > .c-board, main > .c-band')];
+      const setStick = () =>
+        stacked.forEach((el) => el.style.setProperty('--stick', `${Math.min(0, window.innerHeight - el.offsetHeight)}px`));
+      setStick();
+      window.addEventListener('resize', setStick);
+      document.fonts?.ready.then(setStick);
+
       // ---------- "Animaties aan/uit" switches ----------
       function syncToggles() {
         const on = motionOn();
@@ -366,7 +376,7 @@ const ogImage = new URL('/og-image.png', Astro.site).href;
         inset: 0 0 auto 0;
         height: 3px;
         z-index: 50;
-        background: var(--sand);
+        background: var(--gold);
         transform: scaleX(0);
         transform-origin: left;
         pointer-events: none;

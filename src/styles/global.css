@@ -1,38 +1,36 @@
 @import '@fontsource-variable/big-shoulders-display';
 @import '@fontsource-variable/figtree';
 
-/* Design: "Citroen" (Jan 2027). Warm Sand and Teal, with a pale sand paper for reading.
-   Teal on sand is only about 3.7:1, fine for big type; small text uses --ink on light
-   backgrounds and white on teal, so it stays readable. */
+/* Design: "Citroen" (Jan 2027). Navy, Gold and Cream.
+   Navy on gold is about 7:1 and navy on cream about 15:1, so all text reads well. */
 :root {
   /* The palette */
-  --sand: #f4e1c1;
-  --teal: #008080;
-  --paper: #fbf5ea;
-  --ink: #004f4f;
+  --navy: #101828;
+  --gold: #c6a15b;
+  --cream: #f4efe6;
 
-  --bg: var(--paper);
+  --bg: var(--cream);
   --surface: #ffffff;
-  --blush: color-mix(in srgb, var(--sand) 45%, var(--paper));
-  --blush-soft: color-mix(in srgb, var(--sand) 18%, var(--paper));
-  --terracotta: var(--sand);
-  --accent: var(--ink);
-  --accent-hover: var(--teal);
-  --text: var(--ink);
-  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
-  --border: color-mix(in srgb, var(--teal) 30%, var(--paper));
-  --logo-main: var(--teal);
-  --logo-tag: var(--teal);
-  --footer-bg: var(--sand);
-  --footer-text: var(--teal);
-  --band-bg: var(--teal);
-  --band-text: var(--sand);
-  --blob-1: var(--sand);
-  --blob-2: var(--sand);
-  --blob-3: var(--sand);
+  --blush: color-mix(in srgb, var(--gold) 45%, var(--cream));
+  --blush-soft: color-mix(in srgb, var(--gold) 18%, var(--cream));
+  --terracotta: var(--gold);
+  --accent: var(--navy);
+  --accent-hover: var(--navy);
+  --text: var(--navy);
+  --muted: color-mix(in srgb, var(--navy) 80%, var(--cream));
+  --border: color-mix(in srgb, var(--navy) 30%, var(--cream));
+  --logo-main: var(--navy);
+  --logo-tag: var(--navy);
+  --footer-bg: var(--gold);
+  --footer-text: var(--navy);
+  --band-bg: var(--navy);
+  --band-text: var(--gold);
+  --blob-1: var(--gold);
+  --blob-2: var(--gold);
+  --blob-3: var(--gold);
   --radius: 22px;
   --btn-radius: 0;
-  --hero-bg: var(--sand);
+  --hero-bg: var(--gold);
   --hero-img-radius: var(--radius);
   --heading-weight: 800;
   --max: 1200px;
