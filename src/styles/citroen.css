@@ -421,8 +421,8 @@ a {
 .c-bubble::after {
   content: '+';
   position: absolute;
-  right: 24%;
-  top: 19%;
+  right: 20%;
+  top: 15.5%;
   display: grid;
   place-items: center;
   width: 1.7em;
