@@ -1,39 +1,39 @@
 @import '@fontsource-variable/big-shoulders-display';
 @import '@fontsource-variable/figtree';
 
-/* Design: "Citroen" (Jan 2027). Cream, Peach, Coral and Plum.
-   Coral is a mid-tone: nothing reads well on it except a deep plum, so small text on
-   peach and coral uses --deep (about 6:1 or better). Plum on cream is about 5.4:1. */
+/* Design: "Zondag" (Jan 2027). Soft, sunny pastels with one grounded green.
+   Oat, Butter, Sage and Rose (blush) for surfaces; Pine for all text and the big type
+   (at least about 6:1 on every surface). */
 :root {
   /* The palette */
-  --cream: #fff1d8;
-  --peach: #ffbe91;
-  --coral: #ff817e;
-  --plum: #a54069;
-  --deep: #4a1830;
+  --oat: #f7f2e8;
+  --butter: #f4de94;
+  --sage: #b9d3b0;
+  --rose: #f4c3b0;
+  --pine: #24453d;
 
-  --bg: var(--cream);
+  --bg: var(--oat);
   --surface: #ffffff;
-  --blush: color-mix(in srgb, var(--peach) 45%, var(--cream));
-  --blush-soft: color-mix(in srgb, var(--peach) 18%, var(--cream));
-  --terracotta: var(--peach);
-  --accent: var(--deep);
-  --accent-hover: var(--plum);
-  --text: var(--deep);
-  --muted: color-mix(in srgb, var(--deep) 80%, var(--cream));
-  --border: color-mix(in srgb, var(--plum) 30%, var(--cream));
-  --logo-main: var(--plum);
-  --logo-tag: var(--plum);
-  --footer-bg: var(--peach);
-  --footer-text: var(--plum);
-  --band-bg: var(--plum);
-  --band-text: var(--peach);
-  --blob-1: var(--peach);
-  --blob-2: var(--peach);
-  --blob-3: var(--peach);
+  --blush: color-mix(in srgb, var(--butter) 45%, var(--oat));
+  --blush-soft: color-mix(in srgb, var(--butter) 18%, var(--oat));
+  --terracotta: var(--butter);
+  --accent: var(--pine);
+  --accent-hover: var(--pine);
+  --text: var(--pine);
+  --muted: color-mix(in srgb, var(--pine) 80%, var(--oat));
+  --border: color-mix(in srgb, var(--pine) 30%, var(--oat));
+  --logo-main: var(--pine);
+  --logo-tag: var(--pine);
+  --footer-bg: var(--butter);
+  --footer-text: var(--pine);
+  --band-bg: var(--pine);
+  --band-text: var(--butter);
+  --blob-1: var(--butter);
+  --blob-2: var(--butter);
+  --blob-3: var(--butter);
   --radius: 22px;
   --btn-radius: 0;
-  --hero-bg: var(--peach);
+  --hero-bg: var(--butter);
   --hero-img-radius: var(--radius);
   --heading-weight: 800;
   --max: 1200px;
