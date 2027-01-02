@@ -1,39 +1,37 @@
 @import '@fontsource-variable/big-shoulders-display';
 @import '@fontsource-variable/figtree';
 
-/* Design: "Zondag" (Jan 2027). Soft, sunny pastels with one grounded green.
-   Oat, Butter, Sage and Rose (blush) for surfaces; Pine for all text and the big type
-   (at least about 6:1 on every surface). */
+/* Design: "Zondag" (Jan 2027). Three soft colours, low contrast but still readable:
+   Oat and Sage for surfaces, Moss for text and the big type (about 6.6:1 on oat,
+   5:1 on sage). */
 :root {
   /* The palette */
-  --oat: #f7f2e8;
-  --butter: #f4de94;
-  --sage: #b9d3b0;
-  --rose: #f4c3b0;
-  --pine: #24453d;
+  --oat: #f5f0e6;
+  --sage: #c9d8c0;
+  --moss: #3e5a4f;
 
   --bg: var(--oat);
   --surface: #ffffff;
-  --blush: color-mix(in srgb, var(--butter) 45%, var(--oat));
-  --blush-soft: color-mix(in srgb, var(--butter) 18%, var(--oat));
-  --terracotta: var(--butter);
-  --accent: var(--pine);
-  --accent-hover: var(--pine);
-  --text: var(--pine);
-  --muted: color-mix(in srgb, var(--pine) 80%, var(--oat));
-  --border: color-mix(in srgb, var(--pine) 30%, var(--oat));
-  --logo-main: var(--pine);
-  --logo-tag: var(--pine);
-  --footer-bg: var(--butter);
-  --footer-text: var(--pine);
-  --band-bg: var(--pine);
-  --band-text: var(--butter);
-  --blob-1: var(--butter);
-  --blob-2: var(--butter);
-  --blob-3: var(--butter);
+  --blush: color-mix(in srgb, var(--oat) 45%, var(--oat));
+  --blush-soft: color-mix(in srgb, var(--oat) 18%, var(--oat));
+  --terracotta: var(--oat);
+  --accent: var(--moss);
+  --accent-hover: var(--moss);
+  --text: var(--moss);
+  --muted: color-mix(in srgb, var(--moss) 80%, var(--oat));
+  --border: color-mix(in srgb, var(--moss) 30%, var(--oat));
+  --logo-main: var(--moss);
+  --logo-tag: var(--moss);
+  --footer-bg: var(--oat);
+  --footer-text: var(--moss);
+  --band-bg: var(--moss);
+  --band-text: var(--oat);
+  --blob-1: var(--oat);
+  --blob-2: var(--oat);
+  --blob-3: var(--oat);
   --radius: 22px;
   --btn-radius: 0;
-  --hero-bg: var(--butter);
+  --hero-bg: var(--oat);
   --hero-img-radius: var(--radius);
   --heading-weight: 800;
   --max: 1200px;

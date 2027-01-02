@@ -14,13 +14,13 @@
 .c-board,
 .menu,
 .frame .herkenbaar-answer {
-  --bg: var(--pine);
-  --surface: color-mix(in srgb, var(--butter) 8%, var(--pine));
+  --bg: var(--moss);
+  --surface: color-mix(in srgb, var(--oat) 8%, var(--moss));
   --text: var(--oat);
-  --muted: color-mix(in srgb, var(--oat) 88%, var(--pine));
-  --accent: var(--butter);
-  --accent-hover: #f8e7b0;
-  --border: color-mix(in srgb, var(--butter) 30%, transparent);
+  --muted: color-mix(in srgb, var(--oat) 88%, var(--moss));
+  --accent: var(--oat);
+  --accent-hover: #dfe8d9;
+  --border: color-mix(in srgb, var(--oat) 30%, transparent);
   color: var(--text);
 }
 
@@ -56,17 +56,17 @@ h3 {
   color: var(--muted);
 }
 a {
-  color: var(--pine);
+  color: var(--moss);
   text-decoration-thickness: 1.5px;
 }
 :focus-visible {
-  outline: 3px solid var(--pine);
+  outline: 3px solid var(--moss);
   outline-offset: 3px;
 }
 .c-board :focus-visible,
 .c-band :focus-visible,
 .menu :focus-visible {
-  outline-color: var(--butter);
+  outline-color: var(--oat);
 }
 
 /* ---------- Buttons ----------
@@ -83,8 +83,8 @@ a {
   padding: 0 1.9rem;
   border: 0;
   border-radius: 0;
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
   font-family: var(--sans);
   font-weight: 700;
   
@@ -97,13 +97,13 @@ a {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--pine);
+  background: var(--moss);
   transform: translateY(101%);
   transition: transform 0.5s var(--ease);
 }
 .btn:hover {
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
   transform: none;
   box-shadow: none;
 }
@@ -114,8 +114,8 @@ a {
 .c-board .btn:not(.btn-secondary),
 .menu .btn,
 .frame .herkenbaar-answer .btn:not(.btn-secondary) {
-  background: var(--butter);
-  color: var(--pine);
+  background: var(--oat);
+  color: var(--moss);
 }
 .c-board .btn:not(.btn-secondary)::before,
 .menu .btn::before,
@@ -127,7 +127,7 @@ a {
   min-height: 44px;
   padding: 0;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 2px no-repeat;
-  color: var(--pine);
+  color: var(--moss);
   transition: background-size 0.45s var(--ease);
 }
 .btn.btn-secondary::before {
@@ -136,7 +136,7 @@ a {
 .btn.btn-secondary:hover {
   background-size: 0% 2px;
   background-position: 100% calc(100% - 8px);
-  color: var(--pine);
+  color: var(--moss);
   animation: underline-back 0.9s var(--ease) 0.45s forwards;
 }
 @keyframes underline-back {
@@ -171,7 +171,7 @@ a {
     transform 0.5s var(--ease);
 }
 :root.header-light .site-header.site-header {
-  color: var(--pine);
+  color: var(--moss);
 }
 :root.header-away .site-header.site-header {
   transform: translateY(-100%);
@@ -212,7 +212,7 @@ a {
   opacity: 0.7;
 }
 :root .menu.menu.menu {
-  background: var(--pine);
+  background: var(--moss);
   border: 0;
   border-radius: 0;
   clip-path: none;
@@ -230,13 +230,13 @@ a {
   }
 }
 :root .menu.menu::backdrop {
-  background: rgb(36 69 61 / 0.5);
+  background: rgb(62 90 79 / 0.5);
 }
 :root .menu .menu-close.menu-close {
   background: transparent;
   border: 0;
   border-radius: 0;
-  color: var(--butter);
+  color: var(--oat);
   font-weight: 700;
 }
 :root .menu .menu-links a {
@@ -246,10 +246,10 @@ a {
   color: var(--oat);
 }
 :root .menu .menu-links a:hover {
-  color: var(--butter);
+  color: var(--oat);
 }
 :root .menu .menu-num {
-  color: var(--butter);
+  color: var(--oat);
 }
 
 /* =====================================================================
@@ -262,8 +262,8 @@ a {
   display: grid;
   align-content: center;
   padding: 6.5rem var(--edge) 2.5rem;
-  background: var(--butter);
-  color: var(--pine);
+  background: var(--oat);
+  color: var(--moss);
 }
 .c-hero-title {
   margin: 0;
@@ -299,8 +299,8 @@ a {
   padding: 12%;
   border: 0;
   border-radius: 50%;
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
   font: inherit;
   text-align: center;
   cursor: pointer;
@@ -357,7 +357,7 @@ a {
   overflow: hidden;
   min-height: 150vh;
   padding: clamp(5rem, 10vw, 8rem) var(--edge) 4rem;
-  background: var(--pine);
+  background: var(--moss);
 }
 .c-board-title {
   position: relative;
@@ -366,7 +366,7 @@ a {
   max-width: 20ch;
   text-align: center;
   font-size: clamp(2rem, 4.6vw, 3.6rem);
-  color: var(--butter);
+  color: var(--oat);
 }
 .c-bubbles {
   position: absolute;
@@ -436,26 +436,26 @@ a {
 .c-bubble:hover::after {
   transform: rotate(90deg);
 }
-.look-butter {
-  background: var(--butter);
-  color: var(--pine);
+.look-oat {
+  background: var(--oat);
+  color: var(--moss);
 }
-.look-butter::after {
-  background: var(--pine);
-  color: var(--butter);
+.look-oat::after {
+  background: var(--moss);
+  color: var(--oat);
 }
 .look-ring {
   background: transparent;
-  color: var(--butter);
-  box-shadow: inset 0 0 0 2px var(--butter);
+  color: var(--oat);
+  box-shadow: inset 0 0 0 2px var(--oat);
 }
 .look-ring::after {
-  background: var(--butter);
-  color: var(--pine);
+  background: var(--oat);
+  color: var(--moss);
 }
 .look-photo {
   padding: 0;
-  background: var(--butter);
+  background: var(--oat);
 }
 .c-bubble-img {
   position: absolute;
@@ -474,13 +474,13 @@ a {
   translate: -50% 0;
   white-space: nowrap;
   padding: 0.25em 0.6em;
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
   font-size: 0.8em;
 }
 .look-photo::after {
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
 }
 @media (max-width: 760px) {
   .c-board {
@@ -530,7 +530,7 @@ a {
   text-transform: uppercase;
   font-size: clamp(3rem, 10vw, 9rem);
   line-height: 1;
-  color: var(--pine);
+  color: var(--moss);
   will-change: transform;
 }
 .c-band-item {
@@ -544,7 +544,7 @@ a {
   height: 0.28em;
   margin: 0 0.45em;
   border-radius: 50%;
-  background: var(--butter);
+  background: var(--oat);
 }
 
 /* =====================================================================
@@ -552,8 +552,8 @@ a {
    ===================================================================== */
 .c-slot {
   padding: clamp(6rem, 12vw, 10rem) var(--edge) clamp(3rem, 6vw, 5rem);
-  background: var(--butter);
-  color: var(--pine);
+  background: var(--oat);
+  color: var(--moss);
 }
 .c-slot-title {
   margin: 0 0 2rem;
@@ -592,33 +592,33 @@ a {
   background-size: 100% 3px;
 }
 :root footer {
-  background: var(--butter);
-  color: var(--pine);
+  background: var(--oat);
+  color: var(--moss);
   border: 0;
   padding: 0 0 2.5rem;
 }
 :root footer a {
-  color: var(--pine);
+  color: var(--moss);
 }
 .footer-mark {
-  border-top: 2px solid var(--pine);
+  border-top: 2px solid var(--moss);
   padding-top: clamp(2rem, 5vw, 4rem);
   margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 .footer-logo {
   width: 100%;
-  --logo-main: var(--pine);
-  --logo-tag: var(--pine);
+  --logo-main: var(--moss);
+  --logo-tag: var(--moss);
 }
 :root footer .motion-toggle {
-  color: var(--pine);
+  color: var(--moss);
   border-radius: 0;
-  border: 2px solid var(--pine);
+  border: 2px solid var(--moss);
   font-weight: 600;
 }
 :root footer .motion-toggle:hover {
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
 }
 /* Other pages: the footer still gets a little room above */
 main:not(:has(.c-slot)) + footer {
@@ -628,39 +628,39 @@ main:not(:has(.c-slot)) + footer {
 /* ---------- Floating booking button ---------- */
 .sticky-cta {
   border-radius: 0;
-  background: var(--butter);
-  color: var(--pine);
+  background: var(--oat);
+  color: var(--moss);
   box-shadow:
-    0 0 0 2px var(--pine),
-    0 18px 40px -16px rgb(36 69 61 / 0.6);
+    0 0 0 2px var(--moss),
+    0 18px 40px -16px rgb(62 90 79 / 0.6);
 }
 .sticky-cta:hover {
-  background: #f8e7b0;
-  color: var(--pine);
+  background: #dfe8d9;
+  color: var(--moss);
 }
 .sticky-cta svg {
-  stroke: var(--pine);
+  stroke: var(--moss);
 }
 
 /* =====================================================================
    Frames: pop (grows out of its bubble) and drawer (slides in from the right)
    ===================================================================== */
 dialog.frame {
-  --close-bg: var(--pine);
-  --close-fg: var(--butter);
+  --close-bg: var(--moss);
+  --close-fg: var(--oat);
   padding: 0;
   border: 0;
   max-width: none;
   max-height: none;
   overflow: hidden;
-  color: var(--pine);
+  color: var(--moss);
 }
 dialog.frame[open] {
   display: flex;
   flex-direction: column;
 }
 dialog.frame::backdrop {
-  background: rgb(36 69 61 / 0.62);
+  background: rgb(62 90 79 / 0.62);
   backdrop-filter: blur(4px);
 }
 .frame.pop {
@@ -668,11 +668,11 @@ dialog.frame::backdrop {
   max-height: min(88vh, 860px);
   margin: auto;
   border-radius: 40px;
-  background: var(--butter);
+  background: var(--oat);
 }
 .frame.drawer {
-  --close-bg: var(--butter);
-  --close-fg: var(--pine);
+  --close-bg: var(--oat);
+  --close-fg: var(--moss);
   width: min(720px, 100vw);
   height: 100dvh;
   max-height: 100dvh;
@@ -687,8 +687,8 @@ dialog.frame::backdrop {
   padding: 1.6rem clamp(1.25rem, 4vw, 2.2rem) 1.1rem;
 }
 .frame.drawer .frame-top {
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
   padding-block: 1.4rem;
 }
 .frame-top h2 {
@@ -823,7 +823,7 @@ dialog.frame.closing::backdrop {
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--butter);
+  background: var(--oat);
 }
 .f-portrait img {
   width: 100%;
@@ -843,7 +843,7 @@ details > summary::-webkit-details-marker {
 .f-more {
   clear: both;
   margin-top: 1.2rem;
-  border-top: 2px solid var(--pine);
+  border-top: 2px solid var(--moss);
 }
 .f-more > summary,
 .f-steps summary {
@@ -868,8 +868,8 @@ details > summary::-webkit-details-marker {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
   font-family: var(--sans);
   font-size: 1.1rem;
   font-weight: 700;
@@ -901,7 +901,7 @@ details[open] > :not(summary) {
 }
 .f-tags li {
   padding: 0.4em 0.8em;
-  background: var(--butter);
+  background: var(--oat);
   font-weight: 600;
   font-size: 0.98rem;
   line-height: 1.3;
@@ -918,13 +918,13 @@ details[open] > :not(summary) {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--pine);
+  border-top: 2px solid var(--moss);
 }
 .f-steps li {
   display: grid;
   grid-template-columns: 3rem 1fr;
   align-items: start;
-  border-bottom: 2px solid var(--pine);
+  border-bottom: 2px solid var(--moss);
 }
 .f-step-num {
   padding-top: 0.55rem;
@@ -955,14 +955,14 @@ details[open] > :not(summary) {
   width: 2.8rem;
   height: 2.8rem;
   border-radius: 50%;
-  background: var(--pine);
+  background: var(--moss);
 }
 .f-weten-icon .icon {
   width: 1.5rem;
   height: 1.5rem;
 }
 .f-weten-icon .icon path {
-  stroke: var(--butter);
+  stroke: var(--oat);
 }
 .f-weten p {
   margin: 0.2rem 0 0;
@@ -971,10 +971,10 @@ details[open] > :not(summary) {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--pine);
+  border-top: 2px solid var(--moss);
 }
 .f-prices li {
-  border-bottom: 2px solid var(--pine);
+  border-bottom: 2px solid var(--moss);
 }
 .f-prices summary {
   display: grid;
@@ -1004,7 +1004,7 @@ details[open] > :not(summary) {
   margin: 0.4rem 0 1.4rem;
 }
 .frame .zones-link {
-  color: var(--pine);
+  color: var(--moss);
   font-weight: 700;
 }
 /* Herken je dit? inside its pop */
@@ -1019,33 +1019,33 @@ details[open] > :not(summary) {
   gap: 1.2rem;
 }
 .frame .chip {
-  border: 2px solid var(--pine);
+  border: 2px solid var(--moss);
   border-radius: 0;
   background: transparent;
-  color: var(--pine);
+  color: var(--moss);
   font-weight: 600;
 }
 .frame .chip:hover {
-  border-color: var(--pine);
-  background: color-mix(in srgb, var(--pine) 8%, transparent);
+  border-color: var(--moss);
+  background: color-mix(in srgb, var(--moss) 8%, transparent);
 }
 .frame .chip[aria-pressed='true'] {
-  background: var(--pine);
-  border-color: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  border-color: var(--moss);
+  color: var(--oat);
 }
 .frame .chip-mark {
-  border-color: var(--pine);
+  border-color: var(--moss);
 }
 .frame .chip[aria-pressed='true'] .chip-mark {
-  background: var(--butter);
-  border-color: var(--butter);
+  background: var(--oat);
+  border-color: var(--oat);
 }
 .frame .chip-mark::after {
-  border-color: var(--pine);
+  border-color: var(--moss);
 }
 .frame .herkenbaar-answer {
-  background: var(--pine);
+  background: var(--moss);
   border: 0;
   border-radius: 26px;
   box-shadow: none;
@@ -1056,10 +1056,10 @@ details[open] > :not(summary) {
   text-transform: uppercase;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   line-height: 1.1;
-  color: var(--butter);
+  color: var(--oat);
 }
 .frame .answer-list li::before {
-  background: var(--butter);
+  background: var(--oat);
 }
 .frame .answer-link {
   color: var(--oat);
@@ -1070,10 +1070,10 @@ details[open] > :not(summary) {
 }
 .frame .faq {
   margin-top: 0;
-  border-top: 2px solid var(--pine);
+  border-top: 2px solid var(--moss);
 }
 .frame .faq details {
-  border-bottom: 2px solid var(--pine);
+  border-bottom: 2px solid var(--moss);
 }
 .frame .faq summary {
   font-family: var(--serif);
@@ -1081,7 +1081,7 @@ details[open] > :not(summary) {
   text-transform: uppercase;
   font-size: clamp(1.3rem, 2.6vw, 1.7rem);
   line-height: 1.1;
-  color: var(--pine);
+  color: var(--moss);
 }
 .frame .faq summary::after {
   content: '+';
@@ -1090,8 +1090,8 @@ details[open] > :not(summary) {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
   font-size: 1.1rem;
 }
 .frame .faq-antwoord {
@@ -1109,7 +1109,7 @@ details[open] > :not(summary) {
 }
 .contact-card {
   background: var(--surface);
-  border: 2px solid var(--pine);
+  border: 2px solid var(--moss);
 }
 .label {
   text-transform: none;
@@ -1127,7 +1127,7 @@ details[open] > :not(summary) {
 .contact-form input,
 .contact-form textarea {
   border-radius: 0;
-  border: 2px solid var(--pine);
+  border: 2px solid var(--moss);
   background: #fff;
 }
 
@@ -1141,11 +1141,11 @@ details[open] > :not(summary) {
 }
 .price-card {
   background: var(--surface);
-  border: 2px solid var(--pine);
+  border: 2px solid var(--moss);
   border-radius: 0;
 }
 .price-card::before {
-  background: var(--butter);
+  background: var(--oat);
   height: 8px;
 }
 .price {
@@ -1153,7 +1153,7 @@ details[open] > :not(summary) {
   font-weight: 900;
   font-size: clamp(2.6rem, 4vw, 3.4rem);
   letter-spacing: 0;
-  color: var(--pine);
+  color: var(--moss);
 }
 
 /* ---------- Animations off ---------- */
@@ -1216,14 +1216,14 @@ html.js:not(.no-motion) main > .c-band {
 main > .c-board,
 main > .c-slot {
   border-radius: clamp(28px, 4vw, 60px) clamp(28px, 4vw, 60px) 0 0;
-  box-shadow: 0 -30px 60px -30px rgb(36 69 61 / 0.5);
+  box-shadow: 0 -30px 60px -30px rgb(62 90 79 / 0.5);
 }
 main > .c-band {
-  box-shadow: 0 -20px 40px -24px rgb(36 69 61 / 0.6);
+  box-shadow: 0 -20px 40px -24px rgb(62 90 79 / 0.6);
 }
 
 /* =====================================================================
-   Palette roles (cream, peach, coral, plum, plus --pine for small text)
+   Palette roles (earlier palette; the Zondag block at the end overrides)
    Peach: the hero. Plum: the bubble board, giant type, buttons. Cream: frames
    and text pages. Coral: the ending and the bubble rings, always with deep plum text.
    ===================================================================== */
@@ -1237,7 +1237,7 @@ main > .c-slot {
   color: var(--oat);
 }
 .btn::before {
-  background: var(--pine);
+  background: var(--moss);
 }
 .btn:hover {
   color: var(--oat);
@@ -1246,137 +1246,212 @@ main > .c-slot {
 .menu .btn,
 .frame .herkenbaar-answer .btn:not(.btn-secondary) {
   background: var(--oat);
-  color: var(--pine);
+  color: var(--moss);
 }
 .c-board .btn:not(.btn-secondary)::before,
 .menu .btn::before,
 .frame .herkenbaar-answer .btn:not(.btn-secondary)::before {
-  background: var(--butter);
+  background: var(--oat);
 }
 .btn.btn-secondary,
 .btn.btn-secondary:hover {
-  color: var(--pine);
+  color: var(--moss);
 }
 a {
-  color: var(--pine);
+  color: var(--moss);
 }
 :focus-visible {
-  outline-color: var(--pine);
+  outline-color: var(--moss);
 }
 :root.header-light .site-header.site-header {
-  color: var(--pine);
+  color: var(--moss);
 }
 /* Hero on peach */
 .c-hero-foot p {
-  color: var(--pine);
+  color: var(--moss);
 }
 /* Bubbles: a coral ring with cream words, a coral photo */
 .look-ring {
   color: var(--oat);
-  box-shadow: inset 0 0 0 2px var(--rose);
+  box-shadow: inset 0 0 0 2px var(--sage);
 }
 .look-ring::after {
-  background: var(--rose);
-  color: var(--pine);
+  background: var(--sage);
+  color: var(--moss);
 }
 .look-photo {
-  background: var(--rose);
+  background: var(--sage);
 }
 /* Ticker: a cream strip between the plum board and the coral ending */
 .c-band {
   background: var(--oat);
 }
 .c-band-row {
-  color: var(--pine);
+  color: var(--moss);
 }
 .c-band-item::after {
-  background: var(--rose);
+  background: var(--sage);
 }
 /* Ending and footer: coral with deep plum */
 .c-slot,
 :root footer {
-  background: var(--rose);
-  color: var(--pine);
+  background: var(--sage);
+  color: var(--moss);
 }
 .c-slot-title,
 .c-slot-reach a,
 :root footer a {
-  color: var(--pine);
+  color: var(--moss);
 }
 .footer-mark {
-  border-top-color: var(--pine);
+  border-top-color: var(--moss);
 }
 .footer-logo {
-  --logo-main: var(--pine);
-  --logo-tag: var(--pine);
+  --logo-main: var(--moss);
+  --logo-tag: var(--moss);
 }
 :root footer .motion-toggle {
-  color: var(--pine);
-  border-color: var(--pine);
+  color: var(--moss);
+  border-color: var(--moss);
 }
 :root footer .motion-toggle:hover {
-  background: var(--pine);
-  color: var(--rose);
+  background: var(--moss);
+  color: var(--sage);
 }
 /* Floating booking button */
 .sticky-cta,
 .sticky-cta:hover {
-  color: var(--pine);
+  color: var(--moss);
 }
 .sticky-cta {
   box-shadow:
-    0 0 0 2px var(--pine),
-    0 18px 40px -16px rgb(36 69 61 / 0.6);
+    0 0 0 2px var(--moss),
+    0 18px 40px -16px rgb(62 90 79 / 0.6);
 }
 .sticky-cta svg {
-  stroke: var(--pine);
+  stroke: var(--moss);
 }
 /* Frames: cream, with deep plum text */
 dialog.frame {
-  color: var(--pine);
+  color: var(--moss);
 }
 .frame.pop {
   background: var(--oat);
 }
 
 /* =====================================================================
-   Zondag: the board is light sage with pine text, like every other block
+   Zondag: the board is light sage with moss text, like every other block
    ===================================================================== */
 .c-board {
-  --text: var(--pine);
-  --muted: color-mix(in srgb, var(--pine) 80%, var(--sage));
-  --accent: var(--pine);
-  --border: color-mix(in srgb, var(--pine) 30%, transparent);
+  --text: var(--moss);
+  --muted: color-mix(in srgb, var(--moss) 80%, var(--sage));
+  --accent: var(--moss);
+  --border: color-mix(in srgb, var(--moss) 30%, transparent);
   background: var(--sage);
-  color: var(--pine);
+  color: var(--moss);
 }
 .c-board-title {
-  color: var(--pine);
+  color: var(--moss);
 }
 .c-board :focus-visible {
-  outline-color: var(--pine);
+  outline-color: var(--moss);
 }
 .look-ring {
-  color: var(--pine);
-  box-shadow: inset 0 0 0 2px var(--pine);
+  color: var(--moss);
+  box-shadow: inset 0 0 0 2px var(--moss);
 }
 .look-ring::after,
-.look-butter::after,
-.look-rose::after {
-  background: var(--pine);
+.look-oat::after,
+.look-oat-b::after {
+  background: var(--moss);
   color: var(--oat);
 }
-.look-rose {
-  background: var(--rose);
-  color: var(--pine);
+.look-oat-b {
+  background: var(--sage);
+  color: var(--moss);
 }
 .look-photo {
-  background: var(--butter);
+  background: var(--oat);
 }
 .look-photo .c-bubble-label {
-  background: var(--pine);
-  color: var(--butter);
+  background: var(--moss);
+  color: var(--oat);
 }
 .c-hero-disc span {
-  color: var(--butter);
+  color: var(--oat);
+}
+
+/* =====================================================================
+   Three colours only: oat and sage alternate down the page (oat hero, sage
+   board, oat ticker, sage ending), moss for all text. The darker pieces
+   (circle, drawer header, answer box, menu) are sage with moss text.
+   ===================================================================== */
+.c-hero-disc,
+.c-hero-disc span,
+.c-hero-disc small {
+  color: var(--moss);
+}
+.c-hero-disc {
+  background: var(--sage);
+}
+.frame.drawer {
+  --close-bg: var(--moss);
+  --close-fg: var(--oat);
+}
+.frame.drawer .frame-top {
+  background: var(--sage);
+  color: var(--moss);
+}
+.frame .herkenbaar-answer {
+  --text: var(--moss);
+  --muted: var(--moss);
+  background: var(--sage);
+  color: var(--moss);
+}
+.frame .answer-text,
+.frame .answer-link {
+  color: var(--moss);
+}
+.frame .answer-list li::before {
+  background: var(--moss);
+}
+.frame .herkenbaar-answer .btn:not(.btn-secondary) {
+  background: var(--moss);
+  color: var(--oat);
+}
+/* Buttons: moss, and on hover sage wipes up with moss words */
+.btn::before,
+.c-board .btn:not(.btn-secondary)::before,
+.menu .btn::before,
+.frame .herkenbaar-answer .btn:not(.btn-secondary)::before {
+  background: var(--sage);
+}
+.btn:hover,
+.frame .herkenbaar-answer .btn:not(.btn-secondary):hover {
+  color: var(--moss);
+}
+/* The menu: sage with moss */
+:root .menu.menu.menu {
+  --text: var(--moss);
+  --muted: var(--moss);
+  --border: color-mix(in srgb, var(--moss) 30%, transparent);
+  background: var(--sage);
+  color: var(--moss);
+}
+:root .menu .menu-links a,
+:root .menu .menu-links a:hover,
+:root .menu .menu-num,
+:root .menu .menu-close.menu-close,
+:root .menu .menu-contact a {
+  color: var(--moss);
+}
+:root .menu .btn {
+  background: var(--moss);
+  color: var(--oat);
+}
+:root .menu :focus-visible {
+  outline-color: var(--moss);
+}
+.progress {
+  background: var(--moss) !important;
 }
