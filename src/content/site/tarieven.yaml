@@ -26,7 +26,7 @@ prijzen:
 
       In je eigen omgeving lukt het soms beter om te praten. Ik kom graag bij je langs.
     zonesKnop: true
-    afspraaktype: huisbezoek
+    afspraaktype: huisbezoek-voorbeeld
 zonesTitel: Verplaatsing per gemeente
 zonesUitleg: € 90 per uur, plus een vaste verplaatsingskost per bezoek als je verder dan 15 km woont.
 zones:
