@@ -1,36 +1,38 @@
 @import '@fontsource-variable/big-shoulders-display';
 @import '@fontsource-variable/figtree';
 
-/* Design: "Citroen" (Jan 2027). Lemon and Midnight, with a pale lemon paper for reading.
-   Big Shoulders Display for headings, Figtree for text. */
+/* Design: "Citroen" (Jan 2027). Warm Sand and Teal, with a pale sand paper for reading.
+   Teal on sand is only about 3.7:1, fine for big type; small text uses --ink on light
+   backgrounds and white on teal, so it stays readable. */
 :root {
   /* The palette */
-  --lemon: #fee715;
-  --midnight: #101820;
-  --paper: #fffdf0;
+  --sand: #f4e1c1;
+  --teal: #008080;
+  --paper: #fbf5ea;
+  --ink: #004f4f;
 
   --bg: var(--paper);
   --surface: #ffffff;
-  --blush: color-mix(in srgb, var(--lemon) 45%, var(--paper));
-  --blush-soft: color-mix(in srgb, var(--lemon) 18%, var(--paper));
-  --terracotta: var(--lemon);
-  --accent: var(--midnight);
-  --accent-hover: #26323d;
-  --text: var(--midnight);
-  --muted: color-mix(in srgb, var(--midnight) 72%, var(--paper));
-  --border: color-mix(in srgb, var(--midnight) 18%, var(--paper));
-  --logo-main: var(--midnight);
-  --logo-tag: var(--midnight);
-  --footer-bg: var(--lemon);
-  --footer-text: var(--midnight);
-  --band-bg: var(--midnight);
-  --band-text: var(--lemon);
-  --blob-1: var(--lemon);
-  --blob-2: var(--lemon);
-  --blob-3: var(--lemon);
+  --blush: color-mix(in srgb, var(--sand) 45%, var(--paper));
+  --blush-soft: color-mix(in srgb, var(--sand) 18%, var(--paper));
+  --terracotta: var(--sand);
+  --accent: var(--ink);
+  --accent-hover: var(--teal);
+  --text: var(--ink);
+  --muted: color-mix(in srgb, var(--ink) 80%, var(--paper));
+  --border: color-mix(in srgb, var(--teal) 30%, var(--paper));
+  --logo-main: var(--teal);
+  --logo-tag: var(--teal);
+  --footer-bg: var(--sand);
+  --footer-text: var(--teal);
+  --band-bg: var(--teal);
+  --band-text: var(--sand);
+  --blob-1: var(--sand);
+  --blob-2: var(--sand);
+  --blob-3: var(--sand);
   --radius: 22px;
   --btn-radius: 0;
-  --hero-bg: var(--lemon);
+  --hero-bg: var(--sand);
   --hero-img-radius: var(--radius);
   --heading-weight: 800;
   --max: 1200px;

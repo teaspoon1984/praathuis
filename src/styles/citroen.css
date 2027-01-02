@@ -1,5 +1,5 @@
 /* =====================================================================
-   Citroen: the lemon and midnight redesign (Jan 2027).
+   Citroen: the sand and teal redesign (Jan 2027).
    Loaded after global.css and sections.css and overrides them.
    Very little text on the page: the content sits in frames that pop open
    from a bubble, or slide in as a drawer. Headings keep about 110% leading.
@@ -15,13 +15,13 @@
 .c-band,
 .menu,
 .frame .herkenbaar-answer {
-  --bg: var(--midnight);
-  --surface: color-mix(in srgb, var(--lemon) 8%, var(--midnight));
-  --text: var(--paper);
-  --muted: color-mix(in srgb, var(--paper) 72%, var(--midnight));
-  --accent: var(--lemon);
-  --accent-hover: #fff27a;
-  --border: color-mix(in srgb, var(--lemon) 30%, transparent);
+  --bg: var(--teal);
+  --surface: color-mix(in srgb, var(--sand) 8%, var(--teal));
+  --text: #ffffff;
+  --muted: color-mix(in srgb, #ffffff 88%, var(--teal));
+  --accent: var(--sand);
+  --accent-hover: #faeedb;
+  --border: color-mix(in srgb, var(--sand) 30%, transparent);
   color: var(--text);
 }
 
@@ -57,17 +57,17 @@ h3 {
   color: var(--muted);
 }
 a {
-  color: var(--midnight);
+  color: var(--ink);
   text-decoration-thickness: 1.5px;
 }
 :focus-visible {
-  outline: 3px solid var(--midnight);
+  outline: 3px solid var(--teal);
   outline-offset: 3px;
 }
 .c-board :focus-visible,
 .c-band :focus-visible,
 .menu :focus-visible {
-  outline-color: var(--lemon);
+  outline-color: var(--sand);
 }
 
 /* ---------- Buttons ----------
@@ -84,11 +84,12 @@ a {
   padding: 0 1.9rem;
   border: 0;
   border-radius: 0;
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
   font-family: var(--sans);
   font-weight: 700;
-  font-size: 1rem;
+  /* 1.2rem bold counts as large text, so sand on teal is readable enough */
+  font-size: 1.2rem;
   line-height: 1.25;
   cursor: pointer;
 }
@@ -97,25 +98,25 @@ a {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: #2a3540;
+  background: var(--ink);
   transform: translateY(101%);
   transition: transform 0.5s var(--ease);
 }
 .btn:hover {
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
   transform: none;
   box-shadow: none;
 }
 .btn:hover::before {
   transform: none;
 }
-/* On a dark background the main button turns lemon */
+/* On a teal background the main button turns sand */
 .c-board .btn:not(.btn-secondary),
 .menu .btn,
 .frame .herkenbaar-answer .btn:not(.btn-secondary) {
-  background: var(--lemon);
-  color: var(--midnight);
+  background: var(--sand);
+  color: var(--teal);
 }
 .c-board .btn:not(.btn-secondary)::before,
 .menu .btn::before,
@@ -127,7 +128,7 @@ a {
   min-height: 44px;
   padding: 0;
   background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 2px no-repeat;
-  color: var(--midnight);
+  color: var(--ink);
   transition: background-size 0.45s var(--ease);
 }
 .btn.btn-secondary::before {
@@ -136,7 +137,7 @@ a {
 .btn.btn-secondary:hover {
   background-size: 0% 2px;
   background-position: 100% calc(100% - 8px);
-  color: var(--midnight);
+  color: var(--ink);
   animation: underline-back 0.9s var(--ease) 0.45s forwards;
 }
 @keyframes underline-back {
@@ -156,7 +157,7 @@ a {
 }
 
 /* ---------- Header: no bar ----------
-   Lemon over a dark section, midnight over a light one (html.header-light, set by the
+   White over a teal section, deep teal over a light one (html.header-light, set by the
    layout script). It slides away while you scroll down and comes back on the way up. */
 :root .site-header.site-header {
   position: fixed;
@@ -165,13 +166,13 @@ a {
   backdrop-filter: none;
   border: 0;
   box-shadow: none;
-  color: var(--lemon);
+  color: #ffffff;
   transition:
     color 0.4s var(--ease),
     transform 0.5s var(--ease);
 }
 :root.header-light .site-header.site-header {
-  color: var(--midnight);
+  color: var(--ink);
 }
 :root.header-away .site-header.site-header {
   transform: translateY(-100%);
@@ -212,7 +213,7 @@ a {
   opacity: 0.7;
 }
 :root .menu.menu.menu {
-  background: var(--midnight);
+  background: var(--teal);
   border: 0;
   border-radius: 0;
   clip-path: none;
@@ -230,13 +231,13 @@ a {
   }
 }
 :root .menu.menu::backdrop {
-  background: rgb(16 24 32 / 0.5);
+  background: rgb(0 56 56 / 0.5);
 }
 :root .menu .menu-close.menu-close {
   background: transparent;
   border: 0;
   border-radius: 0;
-  color: var(--lemon);
+  color: var(--sand);
   font-weight: 700;
 }
 :root .menu .menu-links a {
@@ -246,10 +247,10 @@ a {
   color: var(--paper);
 }
 :root .menu .menu-links a:hover {
-  color: var(--lemon);
+  color: var(--sand);
 }
 :root .menu .menu-num {
-  color: var(--lemon);
+  color: var(--sand);
 }
 
 /* =====================================================================
@@ -262,8 +263,8 @@ a {
   display: grid;
   align-content: center;
   padding: 6.5rem var(--edge) 2.5rem;
-  background: var(--lemon);
-  color: var(--midnight);
+  background: var(--sand);
+  color: var(--teal);
 }
 .c-hero-title {
   margin: 0;
@@ -272,7 +273,8 @@ a {
   /* Fits the screen height too, so HELPT. is never cut off */
   font-size: clamp(4.5rem, min(27vw, 33svh), 27rem);
   font-weight: 900;
-  line-height: 1.1;
+  /* Very tight: the capitals nearly meet but never touch */
+  line-height: 0.84;
   letter-spacing: -0.01em;
 }
 .c-hero-word {
@@ -298,8 +300,8 @@ a {
   padding: 12%;
   border: 0;
   border-radius: 50%;
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
   font: inherit;
   text-align: center;
   cursor: pointer;
@@ -317,7 +319,7 @@ a {
   justify-self: center;
   font-size: clamp(0.8rem, 1vw, 0.95rem);
   font-weight: 700;
-  color: var(--paper);
+  color: #ffffff;
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
 }
 .c-hero-disc:hover {
@@ -356,7 +358,7 @@ a {
   overflow: hidden;
   min-height: 150vh;
   padding: clamp(5rem, 10vw, 8rem) var(--edge) 4rem;
-  background: var(--midnight);
+  background: var(--teal);
 }
 .c-board-title {
   position: relative;
@@ -365,7 +367,7 @@ a {
   max-width: 20ch;
   text-align: center;
   font-size: clamp(2rem, 4.6vw, 3.6rem);
-  color: var(--lemon);
+  color: var(--sand);
 }
 .c-bubbles {
   position: absolute;
@@ -435,26 +437,26 @@ a {
 .c-bubble:hover::after {
   transform: rotate(90deg);
 }
-.look-lemon {
-  background: var(--lemon);
-  color: var(--midnight);
+.look-sand {
+  background: var(--sand);
+  color: var(--teal);
 }
-.look-lemon::after {
-  background: var(--midnight);
-  color: var(--lemon);
+.look-sand::after {
+  background: var(--teal);
+  color: var(--sand);
 }
 .look-ring {
   background: transparent;
-  color: var(--lemon);
-  box-shadow: inset 0 0 0 2px var(--lemon);
+  color: var(--sand);
+  box-shadow: inset 0 0 0 2px var(--sand);
 }
 .look-ring::after {
-  background: var(--lemon);
-  color: var(--midnight);
+  background: var(--sand);
+  color: var(--teal);
 }
 .look-photo {
   padding: 0;
-  background: var(--lemon);
+  background: var(--sand);
 }
 .c-bubble-img {
   position: absolute;
@@ -473,13 +475,13 @@ a {
   translate: -50% 0;
   white-space: nowrap;
   padding: 0.25em 0.6em;
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
   font-size: 0.8em;
 }
 .look-photo::after {
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
 }
 @media (max-width: 760px) {
   .c-board {
@@ -515,9 +517,9 @@ a {
    ===================================================================== */
 .c-band {
   overflow: hidden;
-  padding: clamp(2rem, 5vw, 4rem) 0;
-  background: var(--midnight);
-  border-top: 1px solid color-mix(in srgb, var(--lemon) 20%, transparent);
+  padding: clamp(0.5rem, 1.2vw, 1rem) 0;
+  background: var(--teal);
+  border-top: 1px solid color-mix(in srgb, var(--sand) 20%, transparent);
 }
 .c-band-row {
   display: flex;
@@ -528,8 +530,8 @@ a {
   font-weight: 900;
   text-transform: uppercase;
   font-size: clamp(3rem, 10vw, 9rem);
-  line-height: 1.1;
-  color: var(--lemon);
+  line-height: 1;
+  color: var(--sand);
   will-change: transform;
 }
 .c-band-item {
@@ -543,23 +545,27 @@ a {
   height: 0.28em;
   margin: 0 0.45em;
   border-radius: 50%;
-  background: var(--lemon);
+  background: var(--sand);
 }
 
 /* =====================================================================
-   Slot and footer: one lemon ending
+   Slot and footer: one sand ending
    ===================================================================== */
 .c-slot {
   padding: clamp(6rem, 12vw, 10rem) var(--edge) clamp(3rem, 6vw, 5rem);
-  background: var(--lemon);
-  color: var(--midnight);
+  background: var(--sand);
+  color: var(--teal);
 }
 .c-slot-title {
   margin: 0 0 2rem;
-  max-width: 9ch;
-  font-size: clamp(4rem, 15vw, 14rem);
+  max-width: none;
+  /* Two fixed lines; the longer one ("te praten?") always fits the screen width */
+  font-size: min(17vw, calc((100vw - 40px) / 5.6), 14rem);
   font-weight: 900;
-  line-height: 1.1;
+  line-height: 0.84;
+}
+.c-slot-title span {
+  display: block;
 }
 .c-slot-actions {
   display: flex;
@@ -587,33 +593,33 @@ a {
   background-size: 100% 3px;
 }
 :root footer {
-  background: var(--lemon);
-  color: var(--midnight);
+  background: var(--sand);
+  color: var(--ink);
   border: 0;
   padding: 0 0 2.5rem;
 }
 :root footer a {
-  color: var(--midnight);
+  color: var(--ink);
 }
 .footer-mark {
-  border-top: 2px solid var(--midnight);
+  border-top: 2px solid var(--teal);
   padding-top: clamp(2rem, 5vw, 4rem);
   margin-bottom: clamp(1.5rem, 4vw, 3rem);
 }
 .footer-logo {
   width: 100%;
-  --logo-main: var(--midnight);
-  --logo-tag: var(--midnight);
+  --logo-main: var(--teal);
+  --logo-tag: var(--teal);
 }
 :root footer .motion-toggle {
-  color: var(--midnight);
+  color: var(--teal);
   border-radius: 0;
-  border: 2px solid var(--midnight);
+  border: 2px solid var(--teal);
   font-weight: 600;
 }
 :root footer .motion-toggle:hover {
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
 }
 /* Other pages: the footer still gets a little room above */
 main:not(:has(.c-slot)) + footer {
@@ -623,39 +629,39 @@ main:not(:has(.c-slot)) + footer {
 /* ---------- Floating booking button ---------- */
 .sticky-cta {
   border-radius: 0;
-  background: var(--lemon);
-  color: var(--midnight);
+  background: var(--sand);
+  color: var(--ink);
   box-shadow:
-    0 0 0 2px var(--midnight),
-    0 18px 40px -16px rgb(16 24 32 / 0.6);
+    0 0 0 2px var(--teal),
+    0 18px 40px -16px rgb(0 56 56 / 0.6);
 }
 .sticky-cta:hover {
-  background: #fff27a;
-  color: var(--midnight);
+  background: #faeedb;
+  color: var(--teal);
 }
 .sticky-cta svg {
-  stroke: var(--midnight);
+  stroke: var(--teal);
 }
 
 /* =====================================================================
    Frames: pop (grows out of its bubble) and drawer (slides in from the right)
    ===================================================================== */
 dialog.frame {
-  --close-bg: var(--midnight);
-  --close-fg: var(--lemon);
+  --close-bg: var(--teal);
+  --close-fg: var(--sand);
   padding: 0;
   border: 0;
   max-width: none;
   max-height: none;
   overflow: hidden;
-  color: var(--midnight);
+  color: var(--ink);
 }
 dialog.frame[open] {
   display: flex;
   flex-direction: column;
 }
 dialog.frame::backdrop {
-  background: rgb(16 24 32 / 0.62);
+  background: rgb(0 56 56 / 0.62);
   backdrop-filter: blur(4px);
 }
 .frame.pop {
@@ -663,11 +669,11 @@ dialog.frame::backdrop {
   max-height: min(88vh, 860px);
   margin: auto;
   border-radius: 40px;
-  background: var(--lemon);
+  background: var(--sand);
 }
 .frame.drawer {
-  --close-bg: var(--lemon);
-  --close-fg: var(--midnight);
+  --close-bg: var(--sand);
+  --close-fg: var(--teal);
   width: min(720px, 100vw);
   height: 100dvh;
   max-height: 100dvh;
@@ -682,8 +688,8 @@ dialog.frame::backdrop {
   padding: 1.6rem clamp(1.25rem, 4vw, 2.2rem) 1.1rem;
 }
 .frame.drawer .frame-top {
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
   padding-block: 1.4rem;
 }
 .frame-top h2 {
@@ -818,7 +824,7 @@ dialog.frame.closing::backdrop {
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--lemon);
+  background: var(--sand);
 }
 .f-portrait img {
   width: 100%;
@@ -838,7 +844,7 @@ details > summary::-webkit-details-marker {
 .f-more {
   clear: both;
   margin-top: 1.2rem;
-  border-top: 2px solid var(--midnight);
+  border-top: 2px solid var(--teal);
 }
 .f-more > summary,
 .f-steps summary {
@@ -863,8 +869,8 @@ details > summary::-webkit-details-marker {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
   font-family: var(--sans);
   font-size: 1.1rem;
   font-weight: 700;
@@ -896,7 +902,7 @@ details[open] > :not(summary) {
 }
 .f-tags li {
   padding: 0.4em 0.8em;
-  background: var(--lemon);
+  background: var(--sand);
   font-weight: 600;
   font-size: 0.98rem;
   line-height: 1.3;
@@ -913,13 +919,13 @@ details[open] > :not(summary) {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--midnight);
+  border-top: 2px solid var(--teal);
 }
 .f-steps li {
   display: grid;
   grid-template-columns: 3rem 1fr;
   align-items: start;
-  border-bottom: 2px solid var(--midnight);
+  border-bottom: 2px solid var(--teal);
 }
 .f-step-num {
   padding-top: 0.55rem;
@@ -950,14 +956,14 @@ details[open] > :not(summary) {
   width: 2.8rem;
   height: 2.8rem;
   border-radius: 50%;
-  background: var(--midnight);
+  background: var(--teal);
 }
 .f-weten-icon .icon {
   width: 1.5rem;
   height: 1.5rem;
 }
 .f-weten-icon .icon path {
-  stroke: var(--lemon);
+  stroke: var(--sand);
 }
 .f-weten p {
   margin: 0.2rem 0 0;
@@ -966,10 +972,10 @@ details[open] > :not(summary) {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 2px solid var(--midnight);
+  border-top: 2px solid var(--teal);
 }
 .f-prices li {
-  border-bottom: 2px solid var(--midnight);
+  border-bottom: 2px solid var(--teal);
 }
 .f-prices summary {
   display: grid;
@@ -999,7 +1005,7 @@ details[open] > :not(summary) {
   margin: 0.4rem 0 1.4rem;
 }
 .frame .zones-link {
-  color: var(--midnight);
+  color: var(--teal);
   font-weight: 700;
 }
 /* Herken je dit? inside its pop */
@@ -1014,33 +1020,33 @@ details[open] > :not(summary) {
   gap: 1.2rem;
 }
 .frame .chip {
-  border: 2px solid var(--midnight);
+  border: 2px solid var(--teal);
   border-radius: 0;
   background: transparent;
-  color: var(--midnight);
+  color: var(--ink);
   font-weight: 600;
 }
 .frame .chip:hover {
-  border-color: var(--midnight);
-  background: color-mix(in srgb, var(--midnight) 8%, transparent);
+  border-color: var(--teal);
+  background: color-mix(in srgb, var(--teal) 8%, transparent);
 }
 .frame .chip[aria-pressed='true'] {
-  background: var(--midnight);
-  border-color: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  border-color: var(--teal);
+  color: var(--sand);
 }
 .frame .chip-mark {
-  border-color: var(--midnight);
+  border-color: var(--teal);
 }
 .frame .chip[aria-pressed='true'] .chip-mark {
-  background: var(--lemon);
-  border-color: var(--lemon);
+  background: var(--sand);
+  border-color: var(--sand);
 }
 .frame .chip-mark::after {
-  border-color: var(--midnight);
+  border-color: var(--teal);
 }
 .frame .herkenbaar-answer {
-  background: var(--midnight);
+  background: var(--teal);
   border: 0;
   border-radius: 26px;
   box-shadow: none;
@@ -1051,13 +1057,13 @@ details[open] > :not(summary) {
   text-transform: uppercase;
   font-size: clamp(1.4rem, 3vw, 1.9rem);
   line-height: 1.1;
-  color: var(--lemon);
+  color: var(--sand);
 }
 .frame .answer-list li::before {
-  background: var(--lemon);
+  background: var(--sand);
 }
 .frame .answer-link {
-  color: var(--paper);
+  color: #ffffff;
 }
 /* Vragen and Contact inside their drawers */
 .frame .section {
@@ -1065,10 +1071,10 @@ details[open] > :not(summary) {
 }
 .frame .faq {
   margin-top: 0;
-  border-top: 2px solid var(--midnight);
+  border-top: 2px solid var(--teal);
 }
 .frame .faq details {
-  border-bottom: 2px solid var(--midnight);
+  border-bottom: 2px solid var(--teal);
 }
 .frame .faq summary {
   font-family: var(--serif);
@@ -1076,7 +1082,7 @@ details[open] > :not(summary) {
   text-transform: uppercase;
   font-size: clamp(1.3rem, 2.6vw, 1.7rem);
   line-height: 1.1;
-  color: var(--midnight);
+  color: var(--teal);
 }
 .frame .faq summary::after {
   content: '+';
@@ -1085,8 +1091,8 @@ details[open] > :not(summary) {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--midnight);
-  color: var(--lemon);
+  background: var(--teal);
+  color: var(--sand);
   font-size: 1.1rem;
 }
 .frame .faq-antwoord {
@@ -1104,7 +1110,7 @@ details[open] > :not(summary) {
 }
 .contact-card {
   background: var(--surface);
-  border: 2px solid var(--midnight);
+  border: 2px solid var(--teal);
 }
 .label {
   text-transform: none;
@@ -1122,7 +1128,7 @@ details[open] > :not(summary) {
 .contact-form input,
 .contact-form textarea {
   border-radius: 0;
-  border: 2px solid var(--midnight);
+  border: 2px solid var(--teal);
   background: #fff;
 }
 
@@ -1136,11 +1142,11 @@ details[open] > :not(summary) {
 }
 .price-card {
   background: var(--surface);
-  border: 2px solid var(--midnight);
+  border: 2px solid var(--teal);
   border-radius: 0;
 }
 .price-card::before {
-  background: var(--lemon);
+  background: var(--sand);
   height: 8px;
 }
 .price {
@@ -1148,7 +1154,7 @@ details[open] > :not(summary) {
   font-weight: 900;
   font-size: clamp(2.6rem, 4vw, 3.4rem);
   letter-spacing: 0;
-  color: var(--midnight);
+  color: var(--teal);
 }
 
 /* ---------- Animations off ---------- */
