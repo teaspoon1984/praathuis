@@ -1,15 +1,9 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import Intro from '../components/home/Intro.astro';
-import Praten from '../components/home/Praten.astro';
-import Barbara from '../components/home/Barbara.astro';
-import Herkenbaar from '../components/sections/Herkenbaar.astro';
-import Stapel from '../components/home/Stapel.astro';
-import Stappen from '../components/home/Stappen.astro';
-import Prijzen from '../components/home/Prijzen.astro';
-import Woorden from '../components/home/Woorden.astro';
-import Vragen from '../components/sections/Vragen.astro';
-import Contact from '../components/sections/Contact.astro';
+import Hero from '../components/citroen/Hero.astro';
+import Bubbles from '../components/citroen/Bubbles.astro';
+import Band from '../components/citroen/Band.astro';
+import Slot from '../components/citroen/Slot.astro';
 import { ADDRESS, EMAIL, PHONE_LINK, SEO, tarieven, vragen, zones } from '../data/content';
 
 // What Google shows about the practice (name, address, phone …) in search results and on Maps.
@@ -59,14 +53,8 @@ const faq = {
 <Layout>
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(business)} />
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(faq)} />
-  <Intro />
-  <Praten />
-  <Barbara />
-  <Herkenbaar />
-  <Stapel />
-  <Stappen />
-  <Prijzen />
-  <Woorden />
-  <Vragen />
-  <Contact />
+  <Hero />
+  <Bubbles />
+  <Band />
+  <Slot />
 </Layout>

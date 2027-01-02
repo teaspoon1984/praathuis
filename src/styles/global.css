@@ -1,45 +1,41 @@
-@import '@fontsource-variable/newsreader/opsz.css';
-@import '@fontsource-variable/newsreader/opsz-italic.css';
-@import '@fontsource-variable/manrope';
+@import '@fontsource-variable/big-shoulders-display';
+@import '@fontsource-variable/figtree';
 
-/* Design: "Smaragd" (Jan 2027). Deep greens with champagne gold, ivory for reading.
-   Newsreader for headings, Manrope for text. Dark sections swap these tokens in smaragd.css. */
+/* Design: "Citroen" (Jan 2027). Lemon and Midnight, with a pale lemon paper for reading.
+   Big Shoulders Display for headings, Figtree for text. */
 :root {
   /* The palette */
-  --emerald: #0a5e4e;
-  --forest: #093b33;
-  --gold: #d8c08a;
-  --ivory: #f2ede1;
-  --teal: #103f46;
-  --dynasty: #071b1e;
+  --lemon: #fee715;
+  --midnight: #101820;
+  --paper: #fffdf0;
 
-  --bg: var(--ivory);
-  --surface: #f8f5ed;
-  --blush: color-mix(in srgb, var(--gold) 38%, var(--ivory));
-  --blush-soft: color-mix(in srgb, var(--gold) 16%, var(--ivory));
-  --terracotta: var(--gold);
-  --accent: var(--emerald);
-  --accent-hover: var(--forest);
-  --text: var(--dynasty);
-  --muted: color-mix(in srgb, var(--teal) 82%, var(--ivory));
-  --border: color-mix(in srgb, var(--gold) 45%, var(--ivory));
-  --logo-main: var(--ivory);
-  --logo-tag: var(--gold);
-  --footer-bg: var(--ivory);
-  --footer-text: var(--teal);
-  --band-bg: var(--forest);
-  --band-text: var(--ivory);
-  --blob-1: var(--gold);
-  --blob-2: var(--emerald);
-  --blob-3: var(--teal);
-  --radius: 4px;
+  --bg: var(--paper);
+  --surface: #ffffff;
+  --blush: color-mix(in srgb, var(--lemon) 45%, var(--paper));
+  --blush-soft: color-mix(in srgb, var(--lemon) 18%, var(--paper));
+  --terracotta: var(--lemon);
+  --accent: var(--midnight);
+  --accent-hover: #26323d;
+  --text: var(--midnight);
+  --muted: color-mix(in srgb, var(--midnight) 72%, var(--paper));
+  --border: color-mix(in srgb, var(--midnight) 18%, var(--paper));
+  --logo-main: var(--midnight);
+  --logo-tag: var(--midnight);
+  --footer-bg: var(--lemon);
+  --footer-text: var(--midnight);
+  --band-bg: var(--midnight);
+  --band-text: var(--lemon);
+  --blob-1: var(--lemon);
+  --blob-2: var(--lemon);
+  --blob-3: var(--lemon);
+  --radius: 22px;
   --btn-radius: 0;
-  --hero-bg: var(--dynasty);
+  --hero-bg: var(--lemon);
   --hero-img-radius: var(--radius);
-  --heading-weight: 500;
-  --max: 1180px;
-  --serif: 'Newsreader Variable', Georgia, serif;
-  --sans: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --heading-weight: 800;
+  --max: 1200px;
+  --serif: 'Big Shoulders Display Variable', Impact, 'Arial Narrow', sans-serif;
+  --sans: 'Figtree Variable', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --word-step: 2s;
   color-scheme: light;

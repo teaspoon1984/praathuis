@@ -3,13 +3,14 @@ import { vragen as v } from '../../data/content';
 
 interface Props {
   id?: string;
+  showHeading?: boolean;
 }
-const { id = 'vragen' } = Astro.props;
+const { id = 'vragen', showHeading = true } = Astro.props;
 ---
 
-<section id={id} class="container section">
-  {v.bovenkop && <p class="eyebrow" data-reveal>{v.bovenkop}</p>}
-  <h2 data-reveal>{v.titel}</h2>
+<section id={id || undefined} class="container section">
+  {showHeading && v.bovenkop && <p class="eyebrow" data-reveal>{v.bovenkop}</p>}
+  {showHeading && <h2 data-reveal>{v.titel}</h2>}
   <div class="faq" data-reveal>
     {
       v.vragen.map((q) => (

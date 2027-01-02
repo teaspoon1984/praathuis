@@ -1,0 +1,279 @@
+---
+// The bubble board. Each bubble carries two or three words and drifts at its own pace while you
+// scroll. A click opens its content: short things pop open out of the bubble, longer things
+// slide in as a drawer from the right. The menu links (/#aanbod …) open the same frames.
+import { Image } from 'astro:assets';
+import Icon from '../Icon.astro';
+import PrijsPer from '../PrijsPer.astro';
+import ZonesPopup from '../ZonesPopup.astro';
+import Herkenbaar from '../sections/Herkenbaar.astro';
+import Vragen from '../sections/Vragen.astro';
+import Contact from '../sections/Contact.astro';
+import {
+  BOOKING_URL,
+  aanbodSectie as a,
+  diensten,
+  eersteGesprekSectie as e,
+  gesprekspartner as g,
+  herkenbaarSectie as h,
+  tarieven,
+  vragen as v,
+} from '../../data/content';
+
+const links = (kaart: string) => diensten.filter((d) => d.kaart === kaart);
+
+// id, label, kind of frame, look, position (left %, top %), size, drift (y, x)
+const bubbles = [
+  { id: 'gesprekspartner', label: 'Wie ben ik', kind: 'drawer', look: 'photo', x: 8, y: 8, s: 20, py: -0.12, px: 0.05 },
+  { id: 'herkenbaar', label: 'Herken je dit?', kind: 'pop', look: 'lemon', x: 58, y: 4, s: 24, py: 0.08, px: -0.06 },
+  { id: 'aanbod', label: 'Waarvoor?', kind: 'drawer', look: 'ring', x: 36, y: 30, s: 15, py: -0.22, px: 0.1 },
+  { id: 'eerste-gesprek', label: 'Hoe begin je?', kind: 'pop', look: 'lemon', x: 76, y: 38, s: 16, py: -0.05, px: -0.12 },
+  { id: 'tarieven', label: 'Wat kost het?', kind: 'pop', look: 'ring', x: 10, y: 52, s: 17, py: 0.14, px: 0.08 },
+  { id: 'vragen', label: 'Vragen', kind: 'drawer', look: 'lemon', x: 46, y: 62, s: 13, py: -0.18, px: -0.04 },
+  { id: 'contact', label: 'Contact', kind: 'drawer', look: 'ring', x: 70, y: 74, s: 14, py: 0.1, px: 0.06 },
+];
+---
+
+<section class="c-board" aria-labelledby="board-title">
+  <h2 id="board-title" class="c-board-title">Waar wil je meer over weten?</h2>
+  <ul class="c-bubbles" role="list">
+    {
+      bubbles.map((b, i) => (
+        <li
+          class="c-bubble-spot"
+          style={`--x:${b.x}%;--y:${b.y}%;--s:${b.s};--i:${i}`}
+          data-parallax={b.py}
+          data-parallax-x={b.px}
+        >
+          <button type="button" class={`c-bubble look-${b.look}`} data-open={b.id} aria-haspopup="dialog">
+            {b.look === 'photo' && (
+              <Image src={g.foto} alt="" widths={[300, 500]} sizes="(min-width: 900px) 20vw, 40vw" class="c-bubble-img" />
+            )}
+            <span class="c-bubble-label">{b.label}</span>
+          </button>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<!-- ============ The frames ============ -->
+
+<dialog id="gesprekspartner" class="frame drawer" aria-labelledby="f-wie">
+  <div class="frame-top">
+    <h2 id="f-wie">{g.titel}</h2>
+    <button type="button" class="frame-close" aria-label="Sluiten"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="frame-body">
+    <div class="f-portrait">
+      <Image src={g.foto} alt={g.fotoOmschrijving} widths={[400, 700]} sizes="320px" />
+    </div>
+    <h3>{g.voorstellenTitel}</h3>
+    {g.voorstellen.map((t) => <p>{t}</p>)}
+    <details class="f-more">
+      <summary>{g.werkwijzeTitel}</summary>
+      {g.werkwijze.map((t) => <p>{t}</p>)}
+      <ul class="f-points" role="list">
+        {g.werkwijzePunten.map((w) => <li><strong>{w.vet}</strong> {w.tekst}</li>)}
+      </ul>
+    </details>
+    <details class="f-more">
+      <summary>{g.verwachtenTitel}</summary>
+      {g.verwachten.map((t) => <p>{t}</p>)}
+    </details>
+  </div>
+</dialog>
+
+<dialog id="herkenbaar" class="frame pop" aria-labelledby="f-herken">
+  <div class="frame-top">
+    <h2 id="f-herken">{h.titel}</h2>
+    <button type="button" class="frame-close" aria-label="Sluiten"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="frame-body">
+    <p class="f-lead">{h.intro}</p>
+    <Herkenbaar id="" showHeading={false} />
+  </div>
+</dialog>
+
+<dialog id="aanbod" class="frame drawer" aria-labelledby="f-aanbod">
+  <div class="frame-top">
+    <h2 id="f-aanbod">{a.titel}</h2>
+    <button type="button" class="frame-close" aria-label="Sluiten"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="frame-body">
+    <h3>{a.pratenTitel}</h3>
+    <ul class="f-tags" role="list">{a.praten.map((p) => <li>{p}</li>)}</ul>
+    {links('praten').length > 0 && (
+      <ul class="f-links" role="list">{links('praten').map((d) => <li><a href={d.href}>{d.linkTekst}</a></li>)}</ul>
+    )}
+    <h3>{a.coachingTitel}</h3>
+    {a.coachingIntro && <p>{a.coachingIntro}</p>}
+    <ul class="f-tags" role="list">{a.coaching.map((c) => <li>{c}</li>)}</ul>
+    {links('coaching').length > 0 && (
+      <ul class="f-links" role="list">{links('coaching').map((d) => <li><a href={d.href}>{d.linkTekst}</a></li>)}</ul>
+    )}
+  </div>
+</dialog>
+
+<dialog id="eerste-gesprek" class="frame pop" aria-labelledby="f-stappen">
+  <div class="frame-top">
+    <h2 id="f-stappen">{e.titel}</h2>
+    <button type="button" class="frame-close" aria-label="Sluiten"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="frame-body">
+    <ol class="f-steps" role="list">
+      {
+        e.stappen.map((s, i) => (
+          <li>
+            <span class="f-step-num" aria-hidden="true">{i + 1}</span>
+            <details>
+              <summary>{s.titel}</summary>
+              <p>{s.tekst}</p>
+            </details>
+          </li>
+        ))
+      }
+    </ol>
+    <details class="f-more">
+      <summary>{e.goedOmTeWetenTitel}</summary>
+      <ul class="f-weten" role="list">
+        {
+          e.goedOmTeWeten.map((w) => (
+            <li>
+              <span class="f-weten-icon" aria-hidden="true"><Icon name={w.icoon} /></span>
+              <div>
+                <strong>{w.titel}</strong>
+                <p>{w.tekst}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </details>
+  </div>
+</dialog>
+
+<dialog id="tarieven" class="frame pop" aria-labelledby="f-prijs">
+  <div class="frame-top">
+    <h2 id="f-prijs">Wat kost het?</h2>
+    <button type="button" class="frame-close" aria-label="Sluiten"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="frame-body">
+    <ul class="f-prices" role="list">
+      {
+        tarieven.map((t) => (
+          <li>
+            <details>
+              <summary>
+                <span class="f-price-name">{t.titel}</span>
+                <span class="f-price-amount">{t.prijs}</span>
+              </summary>
+              <p class="f-price-per">
+                <PrijsPer per={t.per} zonesKnop={t.zonesKnop} />
+              </p>
+              {t.tekst.map((p) => <p>{p}</p>)}
+              <a href={t.boeken} class="btn btn-dark">Maak een afspraak</a>
+            </details>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="f-small">Tik op een gesprek voor meer uitleg.</p>
+  </div>
+</dialog>
+{tarieven.some((t) => t.zonesKnop) && <ZonesPopup />}
+
+<dialog id="vragen" class="frame drawer" aria-labelledby="f-vragen">
+  <div class="frame-top">
+    <h2 id="f-vragen">{v.titel}</h2>
+    <button type="button" class="frame-close" aria-label="Sluiten"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="frame-body">
+    <Vragen id="" showHeading={false} />
+  </div>
+</dialog>
+
+<dialog id="contact" class="frame drawer" aria-labelledby="f-contact">
+  <div class="frame-top">
+    <h2 id="f-contact">Contact</h2>
+    <button type="button" class="frame-close" aria-label="Sluiten"><span aria-hidden="true"></span></button>
+  </div>
+  <div class="frame-body">
+    <Contact id="" showHeading={false} />
+  </div>
+</dialog>
+
+<script>
+  // Opens a frame from the bubble (or button) that was clicked: a pop grows out of it, a drawer
+  // slides in. Closing plays the same movement backwards. Links to /#<id> open the frame too.
+  const root = document.documentElement;
+  const still = () => root.classList.contains('no-motion');
+  let opener: HTMLElement | null = null;
+
+  function openFrame(id: string, from?: HTMLElement | null) {
+    const frame = document.getElementById(id);
+    if (!(frame instanceof HTMLDialogElement) || !frame.classList.contains('frame')) return false;
+    document.querySelectorAll<HTMLDialogElement>('dialog.frame[open]').forEach((d) => d.close());
+    document.querySelector<HTMLDialogElement>('#menu[open]')?.close();
+    opener = from ?? document.querySelector<HTMLElement>(`[data-open="${id}"]`);
+    // Where the frame grows from: the middle of the bubble, measured from the middle of the screen
+    const r = opener?.getBoundingClientRect();
+    const fx = r ? r.left + r.width / 2 - innerWidth / 2 : 0;
+    const fy = r ? r.top + r.height / 2 - innerHeight / 2 : 0;
+    frame.style.setProperty('--fx', `${fx.toFixed(0)}px`);
+    frame.style.setProperty('--fy', `${fy.toFixed(0)}px`);
+    frame.classList.remove('closing');
+    frame.showModal();
+    frame.querySelector<HTMLElement>('.frame-body')?.scrollTo(0, 0);
+    return true;
+  }
+
+  function closeFrame(frame: HTMLDialogElement) {
+    if (still() || frame.classList.contains('closing')) return frame.close();
+    frame.classList.add('closing');
+    frame.addEventListener(
+      'animationend',
+      () => {
+        frame.classList.remove('closing');
+        frame.close();
+      },
+      { once: true }
+    );
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-open]').forEach((b) =>
+    b.addEventListener('click', () => openFrame(b.dataset.open!, b))
+  );
+
+  document.querySelectorAll<HTMLDialogElement>('dialog.frame').forEach((frame) => {
+    frame.querySelector('.frame-close')?.addEventListener('click', () => closeFrame(frame));
+    // Esc: play the closing movement instead of vanishing
+    frame.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeFrame(frame);
+    });
+    // A click on the dimmed page beside the frame closes it
+    frame.addEventListener('click', (e) => {
+      if (e.target !== frame) return;
+      const r = frame.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeFrame(frame);
+    });
+    frame.addEventListener('close', () => {
+      if (location.hash === `#${frame.id}`) history.replaceState(null, '', location.pathname);
+      opener?.focus({ preventScroll: true });
+    });
+  });
+
+  // Links to /#aanbod, #contact … on this page open the frame instead of jumping
+  document.addEventListener('click', (e) => {
+    const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href*="#"]');
+    if (!a || a.pathname !== location.pathname) return;
+    const id = a.hash.slice(1);
+    if (id && openFrame(id)) {
+      e.preventDefault();
+      history.replaceState(null, '', `#${id}`);
+    }
+  });
+  // Arriving with /#contact (from another page, or a shared link)
+  if (location.hash) openFrame(location.hash.slice(1));
+</script>

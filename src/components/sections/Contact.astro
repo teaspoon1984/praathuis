@@ -9,7 +9,7 @@ interface Props {
 const { id = 'contact', showHeading = true } = Astro.props;
 ---
 
-<section id={id} class="container section contact">
+<section id={id || undefined} class="container section contact">
   {
     showHeading && (
       <>

@@ -1,16 +1,25 @@
 ---
 import { herkenbaar, herkenbaarSamen, herkenbaarSectie as h, BOOKING_URL } from '../../data/content';
+
+interface Props {
+  /** Leave empty when the section sits inside another element that has the id */
+  id?: string;
+  showHeading?: boolean;
+}
+const { id = 'herkenbaar', showHeading = true } = Astro.props;
 ---
 
 <!-- "Herken je dit?": visitors tap the statements that fit them and get an answer that
      matches exactly what they chose. Nothing is stored or sent anywhere. -->
-<section id="herkenbaar" class="herkenbaar" aria-labelledby="herkenbaar-title">
+<section id={id || undefined} class="herkenbaar" aria-labelledby={showHeading ? 'herkenbaar-title' : undefined}>
   <div class="container herkenbaar-inner">
+    {showHeading && (
     <div class="herkenbaar-head">
       {h.bovenkop && <p class="eyebrow" data-reveal>{h.bovenkop}</p>}
       <h2 id="herkenbaar-title" data-reveal>{h.titel}</h2>
       <p data-reveal>{h.intro}</p>
     </div>
+    )}
 
     <ul class="chips" role="list" data-reveal>
       {
@@ -38,7 +47,7 @@ import { herkenbaar, herkenbaarSamen, herkenbaarSectie as h, BOOKING_URL } from 
       </div>
       <div class="answer-actions">
         <a href={BOOKING_URL} class="btn">Plan een eerste gesprek</a>
-        <a href="#contact" class="answer-link">Of stel eerst een vraag</a>
+        <a href="/#contact" class="answer-link">Of stel eerst een vraag</a>
       </div>
     </div>
   </div>

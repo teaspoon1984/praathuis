@@ -1,0 +1,1183 @@
+/* =====================================================================
+   Citroen: the lemon and midnight redesign (Jan 2027).
+   Loaded after global.css and sections.css and overrides them.
+   Very little text on the page: the content sits in frames that pop open
+   from a bubble, or slide in as a drawer. Headings keep about 110% leading.
+   ===================================================================== */
+
+/* The same left and right edge as the header and footer (.container) */
+:root {
+  --edge: calc((100% - min(var(--max), 100% - 32px)) / 2);
+}
+
+/* ---------- Dark areas swap the tokens ---------- */
+.c-board,
+.c-band,
+.menu,
+.frame .herkenbaar-answer {
+  --bg: var(--midnight);
+  --surface: color-mix(in srgb, var(--lemon) 8%, var(--midnight));
+  --text: var(--paper);
+  --muted: color-mix(in srgb, var(--paper) 72%, var(--midnight));
+  --accent: var(--lemon);
+  --accent-hover: #fff27a;
+  --border: color-mix(in srgb, var(--lemon) 30%, transparent);
+  color: var(--text);
+}
+
+/* ---------- Type ---------- */
+body {
+  font-size: 1rem;
+  line-height: 1.6;
+  background: var(--paper);
+}
+h1,
+h2,
+h3 {
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0;
+}
+h1,
+h2 {
+  text-transform: uppercase;
+}
+h2 {
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+}
+h3 {
+  font-size: clamp(1.4rem, 2.4vw, 1.8rem);
+}
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+}
+a {
+  color: var(--midnight);
+  text-decoration-thickness: 1.5px;
+}
+:focus-visible {
+  outline: 3px solid var(--midnight);
+  outline-offset: 3px;
+}
+.c-board :focus-visible,
+.c-band :focus-visible,
+.menu :focus-visible {
+  outline-color: var(--lemon);
+}
+
+/* ---------- Buttons ----------
+   Main action: a solid rectangle with square corners; on hover a second colour wipes up.
+   Secondary action: no box, bold words with an underline that slides away and back. */
+.btn {
+  isolation: isolate;
+  overflow: hidden;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: 0 1.9rem;
+  border: 0;
+  border-radius: 0;
+  background: var(--midnight);
+  color: var(--lemon);
+  font-family: var(--sans);
+  font-weight: 700;
+  font-size: 1rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #2a3540;
+  transform: translateY(101%);
+  transition: transform 0.5s var(--ease);
+}
+.btn:hover {
+  background: var(--midnight);
+  color: var(--lemon);
+  transform: none;
+  box-shadow: none;
+}
+.btn:hover::before {
+  transform: none;
+}
+/* On a dark background the main button turns lemon */
+.c-board .btn:not(.btn-secondary),
+.menu .btn,
+.frame .herkenbaar-answer .btn:not(.btn-secondary) {
+  background: var(--lemon);
+  color: var(--midnight);
+}
+.c-board .btn:not(.btn-secondary)::before,
+.menu .btn::before,
+.frame .herkenbaar-answer .btn:not(.btn-secondary)::before {
+  background: var(--paper);
+}
+.btn.btn-secondary {
+  overflow: visible;
+  min-height: 44px;
+  padding: 0;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 2px no-repeat;
+  color: var(--midnight);
+  transition: background-size 0.45s var(--ease);
+}
+.btn.btn-secondary::before {
+  display: none;
+}
+.btn.btn-secondary:hover {
+  background-size: 0% 2px;
+  background-position: 100% calc(100% - 8px);
+  color: var(--midnight);
+  animation: underline-back 0.9s var(--ease) 0.45s forwards;
+}
+@keyframes underline-back {
+  from {
+    background-size: 0% 2px;
+    background-position: 0 calc(100% - 8px);
+  }
+  to {
+    background-size: 100% 2px;
+    background-position: 0 calc(100% - 8px);
+  }
+}
+.actions,
+.answer-actions {
+  align-items: center;
+  column-gap: 2rem;
+}
+
+/* ---------- Header: no bar ----------
+   Lemon over a dark section, midnight over a light one (html.header-light, set by the
+   layout script). It slides away while you scroll down and comes back on the way up. */
+:root .site-header.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  background: transparent;
+  backdrop-filter: none;
+  border: 0;
+  box-shadow: none;
+  color: var(--lemon);
+  transition:
+    color 0.4s var(--ease),
+    transform 0.5s var(--ease);
+}
+:root.header-light .site-header.site-header {
+  color: var(--midnight);
+}
+:root.header-away .site-header.site-header {
+  transform: translateY(-100%);
+}
+:root .site-header .inner {
+  min-height: 76px;
+}
+:root .site-header .home {
+  color: inherit;
+}
+:root .site-header .home .header-logo,
+:root .menu .home .header-logo {
+  --logo-main: currentColor;
+}
+:root .site-header .header-cta.header-cta,
+:root .site-header .menu-open.menu-open {
+  height: 44px;
+  padding: 0 0.2rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+:root .site-header .header-cta.header-cta {
+  margin-right: 1.2rem;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 100% 2px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+:root .site-header .header-cta.header-cta:hover {
+  background-size: 0% 2px;
+  background-position: 100% calc(100% - 8px);
+  color: inherit;
+}
+:root .site-header .menu-open.menu-open:hover {
+  background: transparent;
+  opacity: 0.7;
+}
+:root .menu.menu.menu {
+  background: var(--midnight);
+  border: 0;
+  border-radius: 0;
+  clip-path: none;
+  box-shadow: 0 40px 80px -30px rgb(0 0 0 / 0.6);
+}
+:root .menu.menu.menu[open] {
+  animation: menu-drop 0.5s var(--ease) both;
+}
+@keyframes menu-drop {
+  from {
+    clip-path: inset(0 0 100% 55%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+:root .menu.menu::backdrop {
+  background: rgb(16 24 32 / 0.5);
+}
+:root .menu .menu-close.menu-close {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--lemon);
+  font-weight: 700;
+}
+:root .menu .menu-links a {
+  font-family: var(--serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+:root .menu .menu-links a:hover {
+  color: var(--lemon);
+}
+:root .menu .menu-num {
+  color: var(--lemon);
+}
+
+/* =====================================================================
+   Hero: the poster
+   ===================================================================== */
+.c-hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  padding: 6.5rem var(--edge) 2.5rem;
+  background: var(--lemon);
+  color: var(--midnight);
+}
+.c-hero-title {
+  margin: 0;
+  max-width: none;
+  display: grid;
+  /* Fits the screen height too, so HELPT. is never cut off */
+  font-size: clamp(4.5rem, min(27vw, 33svh), 27rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.c-hero-word {
+  display: block;
+  will-change: transform;
+}
+.c-hero-word-b {
+  justify-self: end;
+}
+.c-hero-disc-wrap {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(150px, 21vw, 300px);
+  translate: -50% -50%;
+}
+.c-hero-disc {
+  display: grid;
+  place-content: center;
+  gap: 0.6rem;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 12%;
+  border: 0;
+  border-radius: 50%;
+  background: var(--midnight);
+  color: var(--lemon);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.6s var(--ease);
+}
+.c-hero-disc span {
+  font-family: var(--serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.2rem, 2.2vw, 2.1rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.c-hero-disc small {
+  justify-self: center;
+  font-size: clamp(0.8rem, 1vw, 0.95rem);
+  font-weight: 700;
+  color: var(--paper);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+}
+.c-hero-disc:hover {
+  transform: scale(1.06) rotate(-6deg);
+}
+.js .c-hero-disc {
+  animation: disc-in 1.1s 0.3s var(--ease) both;
+}
+@keyframes disc-in {
+  from {
+    transform: scale(0.2) rotate(-40deg);
+    opacity: 0;
+  }
+}
+.c-hero-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 1.5rem;
+  margin-top: clamp(1.5rem, 4vh, 3rem);
+}
+.c-hero-foot p {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* =====================================================================
+   Bubble board
+   ===================================================================== */
+.c-board {
+  position: relative;
+  overflow: hidden;
+  min-height: 150vh;
+  padding: clamp(5rem, 10vw, 8rem) var(--edge) 4rem;
+  background: var(--midnight);
+}
+.c-board-title {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  max-width: 20ch;
+  text-align: center;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  color: var(--lemon);
+}
+.c-bubbles {
+  position: absolute;
+  inset: clamp(13rem, 22vw, 17rem) var(--edge) 3rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.c-bubble-spot {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: calc(var(--s) * 1vw);
+  min-width: 128px;
+}
+.c-bubble {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 12%;
+  border: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: calc(var(--s) * 0.11vw + 0.7rem);
+  line-height: 1.1;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.55s var(--ease);
+}
+.js .c-bubble {
+  animation: bob 7s calc(var(--i) * -1.4s) ease-in-out infinite alternate;
+}
+@keyframes bob {
+  from {
+    translate: 0 -8px;
+  }
+  to {
+    translate: 0 8px;
+  }
+}
+.c-bubble:hover,
+.c-bubble:focus-visible {
+  transform: scale(1.07) rotate(-5deg);
+}
+/* A small + shows the bubble opens */
+.c-bubble::after {
+  content: '+';
+  position: absolute;
+  right: 16%;
+  top: 12%;
+  display: grid;
+  place-items: center;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 50%;
+  font-family: var(--sans);
+  font-size: 0.55em;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 0.4s var(--ease);
+}
+.c-bubble:hover::after {
+  transform: rotate(90deg);
+}
+.look-lemon {
+  background: var(--lemon);
+  color: var(--midnight);
+}
+.look-lemon::after {
+  background: var(--midnight);
+  color: var(--lemon);
+}
+.look-ring {
+  background: transparent;
+  color: var(--lemon);
+  box-shadow: inset 0 0 0 2px var(--lemon);
+}
+.look-ring::after {
+  background: var(--lemon);
+  color: var(--midnight);
+}
+.look-photo {
+  padding: 0;
+  background: var(--lemon);
+}
+.c-bubble-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: grayscale(1) contrast(1.05);
+  mix-blend-mode: multiply;
+}
+.look-photo .c-bubble-label {
+  position: absolute;
+  bottom: 14%;
+  left: 50%;
+  translate: -50% 0;
+  white-space: nowrap;
+  padding: 0.25em 0.6em;
+  background: var(--midnight);
+  color: var(--lemon);
+  font-size: 0.8em;
+}
+.look-photo::after {
+  background: var(--midnight);
+  color: var(--lemon);
+}
+@media (max-width: 760px) {
+  .c-board {
+    min-height: 0;
+    padding-bottom: 5rem;
+  }
+  .c-bubbles {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem 0.8rem;
+    margin-top: 2.5rem;
+  }
+  .c-bubble-spot {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: calc(var(--s) * 2.1vw);
+    min-width: 0;
+    max-width: 48vw;
+  }
+  .c-bubble-spot:nth-child(even) {
+    margin-top: 2.5rem;
+  }
+  .c-bubble {
+    font-size: calc(var(--s) * 0.26vw + 0.55rem);
+  }
+}
+
+/* =====================================================================
+   Band
+   ===================================================================== */
+.c-band {
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 4rem) 0;
+  background: var(--midnight);
+  border-top: 1px solid color-mix(in srgb, var(--lemon) 20%, transparent);
+}
+.c-band-row {
+  display: flex;
+  margin: 0 0 0 -30vw;
+  max-width: none;
+  white-space: nowrap;
+  font-family: var(--serif);
+  font-weight: 900;
+  text-transform: uppercase;
+  font-size: clamp(3rem, 10vw, 9rem);
+  line-height: 1.1;
+  color: var(--lemon);
+  will-change: transform;
+}
+.c-band-item {
+  display: inline-flex;
+  align-items: center;
+}
+.c-band-item::after {
+  content: '';
+  flex: none;
+  width: 0.28em;
+  height: 0.28em;
+  margin: 0 0.45em;
+  border-radius: 50%;
+  background: var(--lemon);
+}
+
+/* =====================================================================
+   Slot and footer: one lemon ending
+   ===================================================================== */
+.c-slot {
+  padding: clamp(6rem, 12vw, 10rem) var(--edge) clamp(3rem, 6vw, 5rem);
+  background: var(--lemon);
+  color: var(--midnight);
+}
+.c-slot-title {
+  margin: 0 0 2rem;
+  max-width: 9ch;
+  font-size: clamp(4rem, 15vw, 14rem);
+  font-weight: 900;
+  line-height: 1.1;
+}
+.c-slot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 2.2rem;
+}
+.c-slot-reach {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2.5rem;
+  margin: 3rem 0 0;
+  max-width: none;
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(1.6rem, 3.4vw, 2.8rem);
+  line-height: 1.1;
+}
+.c-slot-reach a {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0% 3px no-repeat;
+  transition: background-size 0.45s var(--ease);
+}
+.c-slot-reach a:hover {
+  background-size: 100% 3px;
+}
+:root footer {
+  background: var(--lemon);
+  color: var(--midnight);
+  border: 0;
+  padding: 0 0 2.5rem;
+}
+:root footer a {
+  color: var(--midnight);
+}
+.footer-mark {
+  border-top: 2px solid var(--midnight);
+  padding-top: clamp(2rem, 5vw, 4rem);
+  margin-bottom: clamp(1.5rem, 4vw, 3rem);
+}
+.footer-logo {
+  width: 100%;
+  --logo-main: var(--midnight);
+  --logo-tag: var(--midnight);
+}
+:root footer .motion-toggle {
+  color: var(--midnight);
+  border-radius: 0;
+  border: 2px solid var(--midnight);
+  font-weight: 600;
+}
+:root footer .motion-toggle:hover {
+  background: var(--midnight);
+  color: var(--lemon);
+}
+/* Other pages: the footer still gets a little room above */
+main:not(:has(.c-slot)) + footer {
+  padding-top: 3rem;
+}
+
+/* ---------- Floating booking button ---------- */
+.sticky-cta {
+  border-radius: 0;
+  background: var(--lemon);
+  color: var(--midnight);
+  box-shadow:
+    0 0 0 2px var(--midnight),
+    0 18px 40px -16px rgb(16 24 32 / 0.6);
+}
+.sticky-cta:hover {
+  background: #fff27a;
+  color: var(--midnight);
+}
+.sticky-cta svg {
+  stroke: var(--midnight);
+}
+
+/* =====================================================================
+   Frames: pop (grows out of its bubble) and drawer (slides in from the right)
+   ===================================================================== */
+dialog.frame {
+  --close-bg: var(--midnight);
+  --close-fg: var(--lemon);
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+  color: var(--midnight);
+}
+dialog.frame[open] {
+  display: flex;
+  flex-direction: column;
+}
+dialog.frame::backdrop {
+  background: rgb(16 24 32 / 0.62);
+  backdrop-filter: blur(4px);
+}
+.frame.pop {
+  width: min(680px, calc(100vw - 24px));
+  max-height: min(88vh, 860px);
+  margin: auto;
+  border-radius: 40px;
+  background: var(--lemon);
+}
+.frame.drawer {
+  --close-bg: var(--lemon);
+  --close-fg: var(--midnight);
+  width: min(720px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  background: var(--paper);
+}
+.frame-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.6rem clamp(1.25rem, 4vw, 2.2rem) 1.1rem;
+}
+.frame.drawer .frame-top {
+  background: var(--midnight);
+  color: var(--lemon);
+  padding-block: 1.4rem;
+}
+.frame-top h2 {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+}
+.frame-close {
+  flex: none;
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--close-bg);
+  cursor: pointer;
+  transition: transform 0.4s var(--ease);
+}
+.frame-close span::before,
+.frame-close span::after {
+  content: '';
+  position: absolute;
+  left: 15px;
+  top: 25px;
+  width: 22px;
+  height: 2.5px;
+  background: var(--close-fg);
+  transform: rotate(45deg);
+}
+.frame-close span::after {
+  transform: rotate(-45deg);
+}
+.frame-close:hover {
+  transform: rotate(90deg);
+}
+.frame-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.5rem clamp(1.25rem, 4vw, 2.2rem) 2.2rem;
+}
+.frame.drawer .frame-body {
+  padding-top: 1.8rem;
+}
+.frame-body > :last-child {
+  margin-bottom: 0;
+}
+.frame-body h3 {
+  margin: 1.8rem 0 0.6rem;
+}
+.frame-body h3:first-child,
+.frame-body .f-portrait + h3 {
+  margin-top: 0;
+}
+/* The movements */
+.frame.pop[open] {
+  animation: pop-in 0.65s cubic-bezier(0.2, 0.9, 0.25, 1.05) both;
+}
+.frame.pop.closing {
+  animation: pop-out 0.42s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes pop-in {
+  from {
+    transform: translate(var(--fx, 0), var(--fy, 0)) scale(0.12) rotate(-8deg);
+    border-radius: 50%;
+    opacity: 0;
+  }
+}
+@keyframes pop-out {
+  to {
+    transform: translate(var(--fx, 0), var(--fy, 0)) scale(0.12) rotate(-8deg);
+    border-radius: 50%;
+    opacity: 0;
+  }
+}
+.frame.drawer[open] {
+  animation: drawer-in 0.6s var(--ease) both;
+}
+.frame.drawer.closing {
+  animation: drawer-out 0.42s cubic-bezier(0.5, 0, 0.75, 0) both;
+}
+@keyframes drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+@keyframes drawer-out {
+  to {
+    transform: translateX(100%);
+  }
+}
+dialog.frame[open]::backdrop {
+  animation: fade-in 0.45s ease both;
+}
+dialog.frame.closing::backdrop {
+  animation: fade-out 0.42s ease both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes fade-out {
+  to {
+    opacity: 0;
+  }
+}
+/* The content slides in just after the frame opens */
+.frame[open] .frame-body > * {
+  animation: body-in 0.6s 0.2s var(--ease) both;
+}
+@keyframes body-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* ---------- What is inside the frames ---------- */
+.f-lead {
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin-top: 0;
+}
+.f-small {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.f-portrait {
+  float: right;
+  width: clamp(120px, 28%, 190px);
+  margin: 0 0 1rem 1.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--lemon);
+}
+.f-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: grayscale(1);
+  mix-blend-mode: multiply;
+}
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+.f-more {
+  clear: both;
+  margin-top: 1.2rem;
+  border-top: 2px solid var(--midnight);
+}
+.f-more > summary,
+.f-steps summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+  font-family: var(--serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  line-height: 1.1;
+}
+.f-more > summary::after,
+.f-steps summary::after,
+.f-prices summary::after {
+  content: '+';
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--midnight);
+  color: var(--lemon);
+  font-family: var(--sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  transition: transform 0.4s var(--ease);
+}
+details[open] > summary::after {
+  transform: rotate(45deg);
+}
+details[open] > :not(summary) {
+  animation: body-in 0.5s var(--ease) both;
+}
+.f-points {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 1.5rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.f-points strong {
+  display: block;
+}
+.f-tags {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.f-tags li {
+  padding: 0.4em 0.8em;
+  background: var(--lemon);
+  font-weight: 600;
+  font-size: 0.98rem;
+  line-height: 1.3;
+}
+.f-links {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.3rem;
+  font-weight: 700;
+}
+.f-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--midnight);
+}
+.f-steps li {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  align-items: start;
+  border-bottom: 2px solid var(--midnight);
+}
+.f-step-num {
+  padding-top: 0.55rem;
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: 2.4rem;
+  line-height: 1.1;
+}
+.f-steps p {
+  margin: 0 0 1.1rem;
+}
+.f-weten {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1rem;
+  display: grid;
+  gap: 1rem;
+}
+.f-weten li {
+  display: grid;
+  grid-template-columns: 2.8rem 1fr;
+  gap: 0.9rem;
+  align-items: start;
+}
+.f-weten-icon {
+  display: grid;
+  place-items: center;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: var(--midnight);
+}
+.f-weten-icon .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.f-weten-icon .icon path {
+  stroke: var(--lemon);
+}
+.f-weten p {
+  margin: 0.2rem 0 0;
+}
+.f-prices {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 2px solid var(--midnight);
+}
+.f-prices li {
+  border-bottom: 2px solid var(--midnight);
+}
+.f-prices summary {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+.f-price-name {
+  font-family: var(--serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  line-height: 1.1;
+}
+.f-price-amount {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2rem, 4.4vw, 2.8rem);
+  line-height: 1.1;
+}
+.f-price-per {
+  margin: 0 0 0.6rem;
+  font-weight: 600;
+}
+.f-prices details .btn {
+  margin: 0.4rem 0 1.4rem;
+}
+.frame .zones-link {
+  color: var(--midnight);
+  font-weight: 700;
+}
+/* Herken je dit? inside its pop */
+.frame .herkenbaar {
+  background: transparent;
+  padding: 0;
+}
+.frame .container {
+  width: auto;
+}
+.frame .herkenbaar-inner {
+  gap: 1.2rem;
+}
+.frame .chip {
+  border: 2px solid var(--midnight);
+  border-radius: 0;
+  background: transparent;
+  color: var(--midnight);
+  font-weight: 600;
+}
+.frame .chip:hover {
+  border-color: var(--midnight);
+  background: color-mix(in srgb, var(--midnight) 8%, transparent);
+}
+.frame .chip[aria-pressed='true'] {
+  background: var(--midnight);
+  border-color: var(--midnight);
+  color: var(--lemon);
+}
+.frame .chip-mark {
+  border-color: var(--midnight);
+}
+.frame .chip[aria-pressed='true'] .chip-mark {
+  background: var(--lemon);
+  border-color: var(--lemon);
+}
+.frame .chip-mark::after {
+  border-color: var(--midnight);
+}
+.frame .herkenbaar-answer {
+  background: var(--midnight);
+  border: 0;
+  border-radius: 26px;
+  box-shadow: none;
+}
+.frame .answer-text {
+  font-family: var(--serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  line-height: 1.1;
+  color: var(--lemon);
+}
+.frame .answer-list li::before {
+  background: var(--lemon);
+}
+.frame .answer-link {
+  color: var(--paper);
+}
+/* Vragen and Contact inside their drawers */
+.frame .section {
+  padding: 0;
+}
+.frame .faq {
+  margin-top: 0;
+  border-top: 2px solid var(--midnight);
+}
+.frame .faq details {
+  border-bottom: 2px solid var(--midnight);
+}
+.frame .faq summary {
+  font-family: var(--serif);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+  line-height: 1.1;
+  color: var(--midnight);
+}
+.frame .faq summary::after {
+  content: '+';
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--midnight);
+  color: var(--lemon);
+  font-size: 1.1rem;
+}
+.frame .faq-antwoord {
+  color: var(--text);
+}
+.frame .contact > p:first-child {
+  margin-top: 0;
+}
+.frame .contact-layout {
+  grid-template-columns: 1fr;
+}
+.contact-card,
+.contact-form {
+  border-radius: 0;
+}
+.contact-card {
+  background: var(--surface);
+  border: 2px solid var(--midnight);
+}
+.label {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+.choices label {
+  border-radius: 0;
+}
+.field input,
+.field textarea,
+.field select,
+.contact-form input,
+.contact-form textarea {
+  border-radius: 0;
+  border: 2px solid var(--midnight);
+  background: #fff;
+}
+
+/* ---------- Other pages ---------- */
+.text-page h1 {
+  font-size: clamp(3rem, 9vw, 6.5rem);
+  line-height: 1.1;
+}
+.text-page h2 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+.price-card {
+  background: var(--surface);
+  border: 2px solid var(--midnight);
+  border-radius: 0;
+}
+.price-card::before {
+  background: var(--lemon);
+  height: 8px;
+}
+.price {
+  font-family: var(--serif);
+  font-weight: 900;
+  font-size: clamp(2.6rem, 4vw, 3.4rem);
+  letter-spacing: 0;
+  color: var(--midnight);
+}
+
+/* ---------- Animations off ---------- */
+html.no-motion [data-parallax],
+html.no-motion [data-parallax-x] {
+  transform: none !important;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 760px) {
+  /* The circle sits under the words instead of on top of them */
+  .c-hero-title {
+    font-size: clamp(4.5rem, 30vw, 9rem);
+  }
+  .c-hero-disc-wrap {
+    position: relative;
+    left: auto;
+    top: auto;
+    translate: none;
+    width: min(46vw, 200px);
+    margin: 1.2rem 0 0 auto;
+  }
+  .c-bubble {
+    padding: 10%;
+    font-size: calc(var(--s) * 0.2vw + 0.6rem);
+  }
+  .f-portrait {
+    float: none;
+    width: 140px;
+    margin: 0 0 1.2rem;
+  }
+}

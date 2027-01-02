@@ -1,0 +1,12 @@
+---
+// One row of "praten …" phrases sliding sideways while you scroll.
+import { praatZinnen } from '../../data/content';
+const row = Array.from({ length: 4 }, () => praatZinnen).flat();
+---
+
+<section class="c-band" aria-label="Waarom praten helpt">
+  <p class="visually-hidden">{praatZinnen.map((z) => `Praten ${z}.`).join(' ')}</p>
+  <p class="c-band-row" aria-hidden="true" data-parallax-x="-0.6">
+    {row.map((z) => <span class="c-band-item">Praten {z}</span>)}
+  </p>
+</section>

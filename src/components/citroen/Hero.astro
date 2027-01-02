@@ -1,0 +1,22 @@
+---
+// Opening screen: PRATEN HELPT. as a lemon poster. The two words slide apart sideways as you
+// scroll; the midnight circle with "Soms zit je hoofd vol." drops down and opens "Herken je dit?".
+import { BOOKING_URL, hero } from '../../data/content';
+---
+
+<section class="c-hero">
+  <h1 class="c-hero-title">
+    <span class="c-hero-word" data-parallax-x="-0.5" data-pfrom="scroll">Praten</span>
+    <span class="c-hero-word c-hero-word-b" data-parallax-x="0.5" data-pfrom="scroll">helpt.</span>
+  </h1>
+  <div class="c-hero-disc-wrap" data-parallax="0.35" data-pfrom="scroll">
+    <button type="button" class="c-hero-disc" data-open="herkenbaar" aria-haspopup="dialog">
+      <span>{hero.regels[0]}</span>
+      <small>Herken je dit?</small>
+    </button>
+  </div>
+  <div class="c-hero-foot">
+    <p>{hero.ondertitel}</p>
+    <a href={BOOKING_URL} class="btn btn-dark">Maak een afspraak</a>
+  </div>
+</section>
